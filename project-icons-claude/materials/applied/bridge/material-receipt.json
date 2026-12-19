@@ -1,0 +1,736 @@
+{
+ "schema": "icons-claude.material-receipt.v1",
+ "landmark": "century-bridge",
+ "label": "OFFLINE asset build; not verified in game",
+ "geometry": "landmarks/fixed/bridge (FIX-B1..B3 on Dot R4); positions/normals/indices/nodes/collision unchanged",
+ "polyHavenSource": "assets/polyhaven-icons (repo manyIwant/hainan-online; directory extracted only, branch not merged)",
+ "assets": {
+  "asphalt_track": {
+   "asset": "asphalt_track",
+   "name": "Asphalt Track",
+   "author": "Dimitrios Savva",
+   "assetPage": "https://polyhaven.com/a/asphalt_track",
+   "license": "CC0-1.0",
+   "licenseURL": "https://polyhaven.com/license",
+   "realWorldRepeatM": 2.0,
+   "realWorldSizeSource": "Poly Haven API info.dimensions via Dot r5-installed-registry.json",
+   "version": "Poly Haven 1K JPEG as published on dl.polyhaven.org (files listed below by URL + sha256; Poly Haven does not version files)",
+   "maps": {
+    "diff": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/asphalt_track/asphalt_track_diff_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/asphalt_track/asphalt_track_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_diff_1k.jpg",
+     "sha256": "05c4e79cd99160075969d37bfc6ef72be262153a410bb45510b2c23f7303894c",
+     "bytes": 858925,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "nor_gl": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/asphalt_track/asphalt_track_nor_gl_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/asphalt_track/asphalt_track_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_nor_gl_1k.jpg",
+     "sha256": "18caf02427a7cd9cd577ceae5aa9daa7bb3ffba60598e2df8aaf75d1925a8a94",
+     "bytes": 832851,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "rough": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/asphalt_track/asphalt_track_rough_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/asphalt_track/asphalt_track_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_rough_1k.jpg",
+     "sha256": "0646d0cfbe6bf9ea4a8a9e43aec826e7ec32a10b8aff61bf5a4ec02b1bc3c363",
+     "bytes": 459197,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "ao": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/asphalt_track/asphalt_track_ao_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/asphalt_track/asphalt_track_ao_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_ao_1k.jpg",
+     "sha256": "7bced2814c5ff22c096446a15abe2fc714cf8321fb381f778be14f525e644ae7",
+     "bytes": 572610,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    }
+   },
+   "grain": {
+    "grainMean": 0.78,
+    "contrastOfScan": 0.45,
+    "hpSigma": 0.05,
+    "roughSpread": 0.05,
+    "aoGain": 1.0
+   }
+  },
+  "rough_concrete": {
+   "asset": "rough_concrete",
+   "name": "Rough Concrete",
+   "author": "Dimitrios Savva",
+   "assetPage": "https://polyhaven.com/a/rough_concrete",
+   "license": "CC0-1.0",
+   "licenseURL": "https://polyhaven.com/license",
+   "realWorldRepeatM": 1.23,
+   "realWorldSizeSource": "Poly Haven API info.dimensions via Dot r5-installed-registry.json",
+   "version": "Poly Haven 1K JPEG as published on dl.polyhaven.org (files listed below by URL + sha256; Poly Haven does not version files)",
+   "maps": {
+    "diff": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/rough_concrete/rough_concrete_diff_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/rough_concrete/rough_concrete_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_diff_1k.jpg",
+     "sha256": "dd7fc03e152eb8c2fd511248aa2e9bf7428a645bd0e0b74ac1d887ad136cb0bc",
+     "bytes": 1042065,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "nor_gl": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/rough_concrete/rough_concrete_nor_gl_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/rough_concrete/rough_concrete_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_nor_gl_1k.jpg",
+     "sha256": "54c85854ad5cafb16840df91a605c857bdf3d07fa79f11921c8327fccf6423ae",
+     "bytes": 1447537,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "rough": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/rough_concrete/rough_concrete_rough_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/rough_concrete/rough_concrete_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_rough_1k.jpg",
+     "sha256": "2d392a3e0d44087ddecc0cd3fd27367a6cc0c16f94bbba2e8fbfbdf77eb105be",
+     "bytes": 566436,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "ao": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/rough_concrete/rough_concrete_ao_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/rough_concrete/rough_concrete_ao_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_ao_1k.jpg",
+     "sha256": "d919230326488e9afaff43bccf3ef3620b4d9091fb4eb59fe3fd1f7ebc7eac6e",
+     "bytes": 925978,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    }
+   },
+   "grain": {
+    "grainMean": 0.8,
+    "contrastOfScan": 0.35,
+    "hpSigma": 0.06,
+    "roughSpread": 0.06,
+    "aoGain": 0.8
+   }
+  }
+ },
+ "colourSpaces": {
+  "albedo": "sRGB (glTF baseColorTexture, single-channel luminance grain JPEG; colour comes from baseColorFactor)",
+  "normal": "non-colour, OpenGL +Y tangent space (Poly Haven nor_gl, no channel flip)",
+  "orm": "non-colour linear: R = scan AO high-pass (occlusionTexture), G = roughness, B = 0 (metalness)"
+ },
+ "resolutionNote": "Near maps are the 1K sources at 1024 px (no upscale). 2K/4K are not on the transfer branch, so no 2K tier exists for these assets.",
+ "collision": {
+  "path": "game/collision.json",
+  "sha256": "4ce04ee6d0914b3e1ca56dbe411c53d926cb071329458568932936915ad2197b",
+  "note": "byte-identical to fixed and Dot R4/R5"
+ },
+ "deliverables": {
+  "geometry": {
+   "path": "game/century-bridge.glb",
+   "sha256": "0737d3a4900d3f1e7fc639d876ecf0739c8b1bd4d5d4b090a0e100f168d2bd6a",
+   "bytes": 8737816,
+   "fixedInput": {
+    "path": "landmarks/fixed/bridge/century-bridge.glb",
+    "sha256": "8bdfddf95b5480f0d9992a537e574acf5e661fbfce4b4154f5fbf33c51db1dcc"
+   },
+   "mapSize": {
+    "albedo": 1024,
+    "normal": 1024,
+    "orm": 512
+   },
+   "geometryUnchanged": true,
+   "triangles": 101324,
+   "images": 8,
+   "uv": [
+    {
+     "mesh": "ROADWAY_SURFACE_main__asphalt",
+     "material": "asphalt",
+     "metresPerUVMeasured": 4.0,
+     "metresPerUVUsed": 4.0,
+     "realRepeatM": 2.0,
+     "scale": 2.0
+    },
+    {
+     "mesh": "inherited_main__concrete_grey",
+     "material": "concrete_grey",
+     "metresPerUVMeasured": 5.0,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "ROADWAY_SURFACE_south__asphalt",
+     "material": "asphalt",
+     "metresPerUVMeasured": 4.0001,
+     "metresPerUVUsed": 4.0,
+     "realRepeatM": 2.0,
+     "scale": 2.0
+    },
+    {
+     "mesh": "inherited_south__concrete_grey",
+     "material": "concrete_grey",
+     "metresPerUVMeasured": 5.0001,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "ROADWAY_SURFACE_north__asphalt",
+     "material": "asphalt",
+     "metresPerUVMeasured": 4.0003,
+     "metresPerUVUsed": 4.0,
+     "realRepeatM": 2.0,
+     "scale": 2.0
+    },
+    {
+     "mesh": "inherited_north__concrete_grey",
+     "material": "concrete_grey",
+     "metresPerUVMeasured": 5.0001,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "tapered_diamond_pylons__mast",
+     "material": "mast",
+     "metresPerUVMeasured": 5.0046,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "recessed_arch_panel__mast_recess",
+     "material": "mast_recess",
+     "metresPerUVMeasured": 5.0007,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "stay_anchor_plinths__concrete_grey",
+     "material": "concrete_grey",
+     "metresPerUVMeasured": 5.0,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    }
+   ],
+   "calibration": {
+    "asphalt": {
+     "targetSRGB": "#545657",
+     "targetLinear": [
+      0.0887,
+      0.0931,
+      0.0953
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "aged dense asphalt albedo ~0.08-0.12 linear (typical pavement literature range; no Haikou measurement). R4/R5/fixed used 0.06-0.07 (fresh black); the deck carries heavy traffic in strong sun, so a slightly greyer aged value. Lane markings are a separate untextured material (lane_mark) and stay as built.",
+     "fixedBefore": {
+      "factor": [
+       0.0685,
+       0.0742,
+       0.0782
+      ],
+      "effectiveLinear": [
+       0.0603,
+       0.0656,
+       0.0691
+      ],
+      "effectiveSRGB": "#45484a"
+     },
+     "after": {
+      "factor": [
+       0.11652,
+       0.12231,
+       0.12527
+      ],
+      "grainMeanLinear": 0.7608,
+      "effectiveLinear": [
+       0.0887,
+       0.0931,
+       0.0953
+      ],
+      "effectiveSRGB": "#545657",
+      "readBackEffectiveLinear": [
+       0.0887,
+       0.0931,
+       0.0953
+      ]
+     },
+     "normalScale": 0.35,
+     "roughnessBase": 0.92,
+     "roughnessSpread": 0.05,
+     "occlusionStrength": 0.45,
+     "polyHaven": "asphalt_track"
+    },
+    "concrete_grey": {
+     "targetSRGB": "#a2a19a",
+     "targetLinear": [
+      0.3613,
+      0.3564,
+      0.3231
+     ],
+     "kind": "inferred",
+     "evidence": [
+      "facts.json bridge.structureType (concrete edge girders, piers)"
+     ],
+     "why": "Unpainted weathered girder/pier/plinth concrete. Value = R4/fixed effective albedo (Dot R4 choice, inferred), unchanged; only grain, pores and roughness added. Rougher and stronger relief than the painted towers.",
+     "fixedBefore": {
+      "factor": [
+       0.3968,
+       0.3916,
+       0.3564
+      ],
+      "effectiveLinear": [
+       0.3602,
+       0.3567,
+       0.3249
+      ],
+      "effectiveSRGB": "#a2a19a"
+     },
+     "after": {
+      "factor": [
+       0.45161,
+       0.44547,
+       0.40391
+      ],
+      "grainMeanLinear": 0.8,
+      "effectiveLinear": [
+       0.3613,
+       0.3564,
+       0.3231
+      ],
+      "effectiveSRGB": "#a2a19a",
+      "readBackEffectiveLinear": [
+       0.3613,
+       0.3564,
+       0.3231
+      ]
+     },
+     "normalScale": 0.3,
+     "roughnessBase": 0.88,
+     "roughnessSpread": 0.06,
+     "occlusionStrength": 0.5,
+     "polyHaven": "rough_concrete"
+    },
+    "mast": {
+     "targetSRGB": "#bfc4c4",
+     "targetLinear": [
+      0.521,
+      0.552,
+      0.552
+     ],
+     "kind": "evidence+inferred",
+     "evidence": [
+      "realism/bridge/evidence-r4.json: 2019 coating report \"两座钻石主塔混凝土外立面重新涂装 ... 清冷浅灰白、非实测色票\"",
+      "evidence-r4.json: 2024 Sina/南海网 aerial \"双白塔、浅色外漆\"",
+      "facts.json bridge.structureType (prestressed concrete)"
+     ],
+     "why": "Evidence says painted, cool light grey-white towers (stated, not a measured colour). Dot R4/R5 near-white (#dae0df eff.) lost contrast against the hazy horizon (landmarks/NOTES.md); FIX-B1 dropped to #b6bab7 eff. The value here sits between: light, slightly cool grey typical of a weathered coastal paint film (albedo ~0.53 linear, inferred). Low normal strength and lower roughness because a paint film fills the concrete pores.",
+     "fixedBefore": {
+      "factor": [
+       0.5149,
+       0.5395,
+       0.521
+      ],
+      "effectiveLinear": [
+       0.4675,
+       0.4914,
+       0.475
+      ],
+      "effectiveSRGB": "#b6bab7"
+     },
+     "after": {
+      "factor": [
+       0.65121,
+       0.68997,
+       0.68997
+      ],
+      "grainMeanLinear": 0.8,
+      "effectiveLinear": [
+       0.521,
+       0.552,
+       0.552
+      ],
+      "effectiveSRGB": "#bfc4c4",
+      "readBackEffectiveLinear": [
+       0.521,
+       0.552,
+       0.552
+      ]
+     },
+     "normalScale": 0.14,
+     "roughnessBase": 0.78,
+     "roughnessSpread": 0.06,
+     "occlusionStrength": 0.3,
+     "polyHaven": "rough_concrete"
+    },
+    "mast_recess": {
+     "targetSRGB": "#abafaf",
+     "targetLinear": [
+      0.4064,
+      0.4306,
+      0.4306
+     ],
+     "kind": "inferred",
+     "evidence": [
+      "evidence-r4.json 2023 海口日报: \"长竖向凹槽\""
+     ],
+     "why": "Same paint as the mast; kept 22 % darker like R4/FIX-B1 (0.73 ratio) to read the long vertical groove in flat light (inferred).",
+     "fixedBefore": {
+      "factor": [
+       0.3763,
+       0.4072,
+       0.402
+      ],
+      "effectiveLinear": [
+       0.3416,
+       0.3709,
+       0.3665
+      ],
+      "effectiveSRGB": "#9ea4a3"
+     },
+     "after": {
+      "factor": [
+       0.50794,
+       0.53818,
+       0.53818
+      ],
+      "grainMeanLinear": 0.8,
+      "effectiveLinear": [
+       0.4064,
+       0.4306,
+       0.4306
+      ],
+      "effectiveSRGB": "#abafaf",
+      "readBackEffectiveLinear": [
+       0.4064,
+       0.4306,
+       0.4306
+      ]
+     },
+     "normalScale": 0.14,
+     "roughnessBase": 0.8,
+     "roughnessSpread": 0.06,
+     "occlusionStrength": 0.3,
+     "polyHaven": "rough_concrete"
+    }
+   },
+   "textureBytes": {
+    "road": {
+     "albedo": 492411,
+     "normal": 488989
+    },
+    "stone": {
+     "albedo": 303523,
+     "normal": 1205307
+    }
+   }
+  },
+  "farGeometry": {
+   "path": "game/century-bridge-far.glb",
+   "sha256": "669e01a9888199afd19922755665e178f4665009bd9f40451a9caa8f72c19cbc",
+   "bytes": 1223936,
+   "fixedInput": {
+    "path": "landmarks/fixed/bridge/century-bridge-far.glb",
+    "sha256": "746cc28266dadb46968691a1f8aae937692c964cfb9ab22f240db130e0643308"
+   },
+   "mapSize": {
+    "albedo": 256,
+    "normal": 256,
+    "orm": 128
+   },
+   "geometryUnchanged": true,
+   "triangles": 17874,
+   "images": 8,
+   "uv": [
+    {
+     "mesh": "ROADWAY_SURFACE_main__asphalt",
+     "material": "asphalt",
+     "metresPerUVMeasured": 4.0,
+     "metresPerUVUsed": 4.0,
+     "realRepeatM": 2.0,
+     "scale": 2.0
+    },
+    {
+     "mesh": "inherited_main__concrete_grey",
+     "material": "concrete_grey",
+     "metresPerUVMeasured": 5.0,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "ROADWAY_SURFACE_south__asphalt",
+     "material": "asphalt",
+     "metresPerUVMeasured": 4.0004,
+     "metresPerUVUsed": 4.0,
+     "realRepeatM": 2.0,
+     "scale": 2.0
+    },
+    {
+     "mesh": "inherited_south__concrete_grey",
+     "material": "concrete_grey",
+     "metresPerUVMeasured": 5.0,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "ROADWAY_SURFACE_north__asphalt",
+     "material": "asphalt",
+     "metresPerUVMeasured": 4.0009,
+     "metresPerUVUsed": 4.0,
+     "realRepeatM": 2.0,
+     "scale": 2.0
+    },
+    {
+     "mesh": "inherited_north__concrete_grey",
+     "material": "concrete_grey",
+     "metresPerUVMeasured": 5.0,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "tapered_diamond_pylons__mast",
+     "material": "mast",
+     "metresPerUVMeasured": 5.0046,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    },
+    {
+     "mesh": "recessed_arch_panel__mast_recess",
+     "material": "mast_recess",
+     "metresPerUVMeasured": 5.0007,
+     "metresPerUVUsed": 5.0,
+     "realRepeatM": 1.23,
+     "scale": 4.06504
+    }
+   ],
+   "calibration": {
+    "asphalt": {
+     "targetSRGB": "#545657",
+     "targetLinear": [
+      0.0887,
+      0.0931,
+      0.0953
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "aged dense asphalt albedo ~0.08-0.12 linear (typical pavement literature range; no Haikou measurement). R4/R5/fixed used 0.06-0.07 (fresh black); the deck carries heavy traffic in strong sun, so a slightly greyer aged value. Lane markings are a separate untextured material (lane_mark) and stay as built.",
+     "fixedBefore": {
+      "factor": [
+       0.0685,
+       0.0742,
+       0.0782
+      ],
+      "effectiveLinear": [
+       0.0603,
+       0.0656,
+       0.0691
+      ],
+      "effectiveSRGB": "#45484a"
+     },
+     "after": {
+      "factor": [
+       0.11637,
+       0.12215,
+       0.1251
+      ],
+      "grainMeanLinear": 0.7619,
+      "effectiveLinear": [
+       0.0887,
+       0.0931,
+       0.0953
+      ],
+      "effectiveSRGB": "#545657",
+      "readBackEffectiveLinear": [
+       0.0887,
+       0.0931,
+       0.0953
+      ]
+     },
+     "normalScale": 0.35,
+     "roughnessBase": 0.92,
+     "roughnessSpread": 0.05,
+     "occlusionStrength": 0.45,
+     "polyHaven": "asphalt_track"
+    },
+    "concrete_grey": {
+     "targetSRGB": "#a2a19a",
+     "targetLinear": [
+      0.3613,
+      0.3564,
+      0.3231
+     ],
+     "kind": "inferred",
+     "evidence": [
+      "facts.json bridge.structureType (concrete edge girders, piers)"
+     ],
+     "why": "Unpainted weathered girder/pier/plinth concrete. Value = R4/fixed effective albedo (Dot R4 choice, inferred), unchanged; only grain, pores and roughness added. Rougher and stronger relief than the painted towers.",
+     "fixedBefore": {
+      "factor": [
+       0.3968,
+       0.3916,
+       0.3564
+      ],
+      "effectiveLinear": [
+       0.3605,
+       0.357,
+       0.3252
+      ],
+      "effectiveSRGB": "#a2a19a"
+     },
+     "after": {
+      "factor": [
+       0.45163,
+       0.4455,
+       0.40393
+      ],
+      "grainMeanLinear": 0.8,
+      "effectiveLinear": [
+       0.3613,
+       0.3564,
+       0.3231
+      ],
+      "effectiveSRGB": "#a2a19a",
+      "readBackEffectiveLinear": [
+       0.3613,
+       0.3564,
+       0.3231
+      ]
+     },
+     "normalScale": 0.3,
+     "roughnessBase": 0.88,
+     "roughnessSpread": 0.06,
+     "occlusionStrength": 0.5,
+     "polyHaven": "rough_concrete"
+    },
+    "mast": {
+     "targetSRGB": "#bfc4c4",
+     "targetLinear": [
+      0.521,
+      0.552,
+      0.552
+     ],
+     "kind": "evidence+inferred",
+     "evidence": [
+      "realism/bridge/evidence-r4.json: 2019 coating report \"两座钻石主塔混凝土外立面重新涂装 ... 清冷浅灰白、非实测色票\"",
+      "evidence-r4.json: 2024 Sina/南海网 aerial \"双白塔、浅色外漆\"",
+      "facts.json bridge.structureType (prestressed concrete)"
+     ],
+     "why": "Evidence says painted, cool light grey-white towers (stated, not a measured colour). Dot R4/R5 near-white (#dae0df eff.) lost contrast against the hazy horizon (landmarks/NOTES.md); FIX-B1 dropped to #b6bab7 eff. The value here sits between: light, slightly cool grey typical of a weathered coastal paint film (albedo ~0.53 linear, inferred). Low normal strength and lower roughness because a paint film fills the concrete pores.",
+     "fixedBefore": {
+      "factor": [
+       0.5149,
+       0.5395,
+       0.521
+      ],
+      "effectiveLinear": [
+       0.4679,
+       0.4918,
+       0.4754
+      ],
+      "effectiveSRGB": "#b6bab7"
+     },
+     "after": {
+      "factor": [
+       0.65125,
+       0.69002,
+       0.69002
+      ],
+      "grainMeanLinear": 0.8,
+      "effectiveLinear": [
+       0.521,
+       0.552,
+       0.552
+      ],
+      "effectiveSRGB": "#bfc4c4",
+      "readBackEffectiveLinear": [
+       0.521,
+       0.552,
+       0.552
+      ]
+     },
+     "normalScale": 0.14,
+     "roughnessBase": 0.78,
+     "roughnessSpread": 0.06,
+     "occlusionStrength": 0.3,
+     "polyHaven": "rough_concrete"
+    },
+    "mast_recess": {
+     "targetSRGB": "#abafaf",
+     "targetLinear": [
+      0.4064,
+      0.4306,
+      0.4306
+     ],
+     "kind": "inferred",
+     "evidence": [
+      "evidence-r4.json 2023 海口日报: \"长竖向凹槽\""
+     ],
+     "why": "Same paint as the mast; kept 22 % darker like R4/FIX-B1 (0.73 ratio) to read the long vertical groove in flat light (inferred).",
+     "fixedBefore": {
+      "factor": [
+       0.3763,
+       0.4072,
+       0.402
+      ],
+      "effectiveLinear": [
+       0.3419,
+       0.3712,
+       0.3668
+      ],
+      "effectiveSRGB": "#9ea4a3"
+     },
+     "after": {
+      "factor": [
+       0.50797,
+       0.53821,
+       0.53821
+      ],
+      "grainMeanLinear": 0.8,
+      "effectiveLinear": [
+       0.4064,
+       0.4306,
+       0.4306
+      ],
+      "effectiveSRGB": "#abafaf",
+      "readBackEffectiveLinear": [
+       0.4064,
+       0.4306,
+       0.4306
+      ]
+     },
+     "normalScale": 0.14,
+     "roughnessBase": 0.8,
+     "roughnessSpread": 0.06,
+     "occlusionStrength": 0.3,
+     "polyHaven": "rough_concrete"
+    }
+   },
+   "textureBytes": {
+    "road": {
+     "albedo": 18363,
+     "normal": 9532
+    },
+    "stone": {
+     "albedo": 14094,
+     "normal": 79481
+    }
+   }
+  }
+ },
+ "notAdded": [
+  "red tower-top bridge name (unverified; the existing name_red calligraphy material is unchanged)",
+  "no displacement, no scan albedo colour, no AO overpaint of other materials"
+ ]
+}

@@ -1,0 +1,764 @@
+{
+ "schema": "icons-claude.material-receipt.v1",
+ "landmark": "sky-mountain",
+ "label": "OFFLINE asset build; not verified in game",
+ "geometry": "landmarks/fixed/sky (FIX-S1 on Dot R4). Only change to vertex data: 08_Courtyard_paving/Paving clipped at the glass lines into an outside and an inside primitive (same surface, area checked).",
+ "polyHavenSource": "assets/polyhaven-icons (repo manyIwant/hainan-online; directory extracted only, branch not merged)",
+ "assets": {
+  "concrete_wall_009": {
+   "asset": "concrete_wall_009",
+   "name": "Concrete Wall 009",
+   "author": "Charlotte Baglioni",
+   "assetPage": "https://polyhaven.com/a/concrete_wall_009",
+   "license": "CC0-1.0",
+   "licenseURL": "https://polyhaven.com/license",
+   "realWorldRepeatM": 1.805,
+   "realWorldSizeSource": "Poly Haven API info.dimensions via Dot r5-installed-registry.json",
+   "version": "Poly Haven 1K JPEG as published on dl.polyhaven.org (files listed below by URL + sha256; Poly Haven does not version files)",
+   "maps": {
+    "diff": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_diff_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_diff_1k.jpg",
+     "sha256": "59811fad71658323462287b072eef22ebb857c13bba63eeff34842a4d4dba8fe",
+     "bytes": 626688,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "nor_gl": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_nor_gl_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_nor_gl_1k.jpg",
+     "sha256": "0caa2f8681b5c81de775d32deb6ad0644e9f943015faf42e1e7cccfbd6c5c04f",
+     "bytes": 518536,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "rough": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_rough_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_rough_1k.jpg",
+     "sha256": "109424f91c6c385b7c2b5791e2d9f8c9d082d9d5665dae42c35df96410ea05d1",
+     "bytes": 766943,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "ao": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_ao_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/concrete_wall_009/concrete_wall_009_ao_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_ao_1k.jpg",
+     "sha256": "4a17193181ba8131bbe5f122e0eef3f21ab4de9a4a47dd7f51e10537b8b6f96f",
+     "bytes": 410540,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    }
+   }
+  },
+  "smooth_concrete_floor": {
+   "asset": "smooth_concrete_floor",
+   "name": "Smooth Concrete Floor",
+   "author": "Dimitrios Savva",
+   "assetPage": "https://polyhaven.com/a/smooth_concrete_floor",
+   "license": "CC0-1.0",
+   "licenseURL": "https://polyhaven.com/license",
+   "realWorldRepeatM": 2.0,
+   "realWorldSizeSource": "Poly Haven API info.dimensions via Dot r5-installed-registry.json",
+   "version": "Poly Haven 1K JPEG as published on dl.polyhaven.org (files listed below by URL + sha256; Poly Haven does not version files)",
+   "maps": {
+    "diff": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_diff_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/smooth_concrete_floor/smooth_concrete_floor_diff_1k.jpg",
+     "sha256": "079587ae48fb3e2bfb0d0f9209eb75dc26ee30e213403d96377a30f6f6955092",
+     "bytes": 861674,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "nor_gl": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_nor_gl_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/smooth_concrete_floor/smooth_concrete_floor_nor_gl_1k.jpg",
+     "sha256": "588bdbcc16b8dfa2869a2c154c076a419abb8ed83284691c2dffdddfcf20cc0c",
+     "bytes": 529251,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "rough": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_rough_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/smooth_concrete_floor/smooth_concrete_floor_rough_1k.jpg",
+     "sha256": "89082ede1efd3a60fd600a49e381a5822c89ee3bf75456ad883b3057190042a5",
+     "bytes": 488628,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "ao": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_ao_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/smooth_concrete_floor/smooth_concrete_floor_ao_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/smooth_concrete_floor/smooth_concrete_floor_ao_1k.jpg",
+     "sha256": "8cff430f78e39328e12454f9932e89b49430288875d36a72a5ea2adce19f10c4",
+     "bytes": 634750,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    }
+   }
+  }
+ },
+ "colourSpaces": {
+  "albedo": "sRGB luminance grain (colour from baseColorFactor)",
+  "normal": "non-colour OpenGL +Y",
+  "orm": "non-colour: R AO high-pass, G roughness, B 0"
+ },
+ "resolutionNote": "lod0 1024 px (1K sources, no upscale), lod2 256 px. No 2K on the transfer branch.",
+ "collision": {
+  "path": "game/collision.native.json",
+  "sha256": "5f194b315be36edbc78c3bcc751bb3a9bc1b9697ce5d3fede90134a4d66d5091",
+  "source": "landmarks/fixed/sky/collision-without-park.native.json (FIX-S1 east roof deck; park excluded as in Dot R4/R5 runtime)"
+ },
+ "deliverables": {
+  "geometry": {
+   "path": "game/sky-mountain-lod0.glb",
+   "sha256": "56199e262e66da1918c012f97cd92224fc438f0a48a5188a5a90281b1533e557",
+   "bytes": 6295084,
+   "fixedInput": {
+    "path": "landmarks/fixed/sky/sky-mountain-lod0.glb",
+    "sha256": "d8799aae447f3c9f7dd69913f14bed931c88bc433a438c0bcc067240ac2f3c5f"
+   },
+   "optionalParkRemoved": true,
+   "sceneTriangles": 73446,
+   "mapSize": 1024,
+   "patches": [
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Ivory",
+     "role": "shell",
+     "vertices": 3072,
+     "triangles": 1536
+    },
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Soffit",
+     "role": "shell",
+     "vertices": 5376,
+     "triangles": 2688
+    },
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Porcelain",
+     "role": "shell",
+     "vertices": 3840,
+     "triangles": 1920
+    },
+    {
+     "mesh": "02_Public_roof_contour_stair",
+     "material": "Porcelain",
+     "role": "shell",
+     "vertices": 7312,
+     "triangles": 3280
+    },
+    {
+     "mesh": "02_Public_roof_contour_stair",
+     "material": "Ivory",
+     "role": "shell",
+     "vertices": 5056,
+     "triangles": 2528
+    },
+    {
+     "mesh": "08_Courtyard_paving",
+     "material": "Paving",
+     "role": "floor split at glass lines",
+     "trianglesBefore": 384,
+     "trianglesOutside": 708,
+     "trianglesInside": 312,
+     "areaBeforeM2": 9236.4,
+     "areaInsideM2": 1678.84,
+     "areaOutsideM2": 7557.55
+    }
+   ],
+   "calibration": {
+    "Ivory__CC0_shell": {
+     "targetSRGB": "#dcdad3",
+     "targetLinear": [
+      0.7159,
+      0.7011,
+      0.6539
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "Inner walking band: R4 ratio to Porcelain kept per channel (Dot R4 design choice).",
+     "before": {
+      "fixedFactorLinear": [
+       0.81,
+       0.795,
+       0.75
+      ],
+      "fixedEffectiveSRGB": "#e8e6e1",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.79153,
+       0.77521,
+       0.72296
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.7159,
+       0.7011,
+       0.6539
+      ],
+      "effectiveSRGB": "#dcdad3"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Soffit__CC0_shell": {
+     "targetSRGB": "#d2cec4",
+     "targetLinear": [
+      0.6452,
+      0.6173,
+      0.5492
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "Underside of the shell: R4 ratio to Porcelain kept per channel (Dot R4 design choice).",
+     "before": {
+      "fixedFactorLinear": [
+       0.73,
+       0.7,
+       0.63
+      ],
+      "fixedEffectiveSRGB": "#dedad0",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.71335,
+       0.68258,
+       0.60729
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.6452,
+       0.6173,
+       0.5492
+      ],
+      "effectiveSRGB": "#d2cec4"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Porcelain__CC0_shell": {
+     "targetSRGB": "#ebe8e0",
+     "targetLinear": [
+      0.8308,
+      0.807,
+      0.7454
+     ],
+     "kind": "evidence(colour word)+inferred(value)",
+     "evidence": [
+      "facts.json sky.structure: 异型双曲面薄壳混凝土（清水混凝土），白色 (stated)",
+      "realism/evidence/02-天空之山.md: 白色薄壳深挑"
+     ],
+     "why": "Evidence states a white thin concrete shell. R4/R5 effective albedo ~0.92 linear is paper-white; weathered white concrete/coating is ~0.75-0.85 (inferred typical range), so 0.82 linear keeps it clearly the whitest thing in frame without clipping in sun.",
+     "before": {
+      "fixedFactorLinear": [
+       0.94,
+       0.915,
+       0.855
+      ],
+      "fixedEffectiveSRGB": "#f8f5ee",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.91856,
+       0.89223,
+       0.82418
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.8308,
+       0.807,
+       0.7454
+      ],
+      "effectiveSRGB": "#ebe8e0"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Paving__CC0_floor": {
+     "targetSRGB": "#d8d6cb",
+     "targetLinear": [
+      0.69,
+      0.67,
+      0.6
+     ],
+     "kind": "inferred",
+     "evidence": [
+      "Dot library PLAN intent: 只给玻璃以内，保留外露广场"
+     ],
+     "why": "No evidence for the interior floor colour: keep Dot R4 Paving tone (her R5 floor kept it too) and only add smooth-concrete grain and a sealed-floor roughness; brown scan colour removed.",
+     "before": {
+      "fixedFactorLinear": [
+       0.69,
+       0.67,
+       0.6
+      ],
+      "fixedEffectiveSRGB": "#d8d6cb",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.86295,
+       0.83794,
+       0.75039
+      ],
+      "grainMeanLinear": 0.7996,
+      "effectiveLinear": [
+       0.69,
+       0.67,
+       0.6
+      ],
+      "effectiveSRGB": "#d8d6cb"
+     },
+     "normalScale": 0.35,
+     "roughnessBase": 0.62,
+     "occlusionStrength": 0.25
+    }
+   },
+   "shellHoleStats": {
+    "holePixelFraction": 0.2685,
+    "holeWeaken": 0.85
+   }
+  },
+  "farGeometry": {
+   "path": "game/sky-mountain-lod2.glb",
+   "sha256": "beb7c45b74830c65e3a26ea8ab4bc136c78fd7e7d6ad5b16b8cda780a38567cb",
+   "bytes": 1118304,
+   "fixedInput": {
+    "path": "landmarks/fixed/sky/sky-mountain-lod2.glb",
+    "sha256": "c8096be506883aaef7548eabd8e7831c59266b6bafc23efdd5ac2eab0b275940"
+   },
+   "optionalParkRemoved": true,
+   "sceneTriangles": 15784,
+   "mapSize": 256,
+   "patches": [
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Ivory",
+     "role": "shell",
+     "vertices": 864,
+     "triangles": 432
+    },
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Soffit",
+     "role": "shell",
+     "vertices": 1152,
+     "triangles": 576
+    },
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Porcelain",
+     "role": "shell",
+     "vertices": 864,
+     "triangles": 432
+    },
+    {
+     "mesh": "08_Courtyard_paving",
+     "material": "Paving",
+     "role": "floor split at glass lines",
+     "trianglesBefore": 144,
+     "trianglesOutside": 284,
+     "trianglesInside": 122,
+     "areaBeforeM2": 9226.48,
+     "areaInsideM2": 1677.21,
+     "areaOutsideM2": 7549.28
+    }
+   ],
+   "calibration": {
+    "Ivory__CC0_shell": {
+     "targetSRGB": "#dcdad3",
+     "targetLinear": [
+      0.7159,
+      0.7011,
+      0.6539
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "Inner walking band: R4 ratio to Porcelain kept per channel (Dot R4 design choice).",
+     "before": {
+      "fixedFactorLinear": [
+       0.81,
+       0.795,
+       0.75
+      ],
+      "fixedEffectiveSRGB": "#e8e6e1",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.79153,
+       0.77522,
+       0.72296
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.7159,
+       0.7011,
+       0.6539
+      ],
+      "effectiveSRGB": "#dcdad3"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Soffit__CC0_shell": {
+     "targetSRGB": "#d2cec4",
+     "targetLinear": [
+      0.6452,
+      0.6173,
+      0.5492
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "Underside of the shell: R4 ratio to Porcelain kept per channel (Dot R4 design choice).",
+     "before": {
+      "fixedFactorLinear": [
+       0.73,
+       0.7,
+       0.63
+      ],
+      "fixedEffectiveSRGB": "#dedad0",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.71335,
+       0.68258,
+       0.60729
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.6452,
+       0.6173,
+       0.5492
+      ],
+      "effectiveSRGB": "#d2cec4"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Porcelain__CC0_shell": {
+     "targetSRGB": "#ebe8e0",
+     "targetLinear": [
+      0.8308,
+      0.807,
+      0.7454
+     ],
+     "kind": "evidence(colour word)+inferred(value)",
+     "evidence": [
+      "facts.json sky.structure: 异型双曲面薄壳混凝土（清水混凝土），白色 (stated)",
+      "realism/evidence/02-天空之山.md: 白色薄壳深挑"
+     ],
+     "why": "Evidence states a white thin concrete shell. R4/R5 effective albedo ~0.92 linear is paper-white; weathered white concrete/coating is ~0.75-0.85 (inferred typical range), so 0.82 linear keeps it clearly the whitest thing in frame without clipping in sun.",
+     "before": {
+      "fixedFactorLinear": [
+       0.94,
+       0.915,
+       0.855
+      ],
+      "fixedEffectiveSRGB": "#f8f5ee",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.91856,
+       0.89223,
+       0.82418
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.8308,
+       0.807,
+       0.7454
+      ],
+      "effectiveSRGB": "#ebe8e0"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Paving__CC0_floor": {
+     "targetSRGB": "#d8d6cb",
+     "targetLinear": [
+      0.69,
+      0.67,
+      0.6
+     ],
+     "kind": "inferred",
+     "evidence": [
+      "Dot library PLAN intent: 只给玻璃以内，保留外露广场"
+     ],
+     "why": "No evidence for the interior floor colour: keep Dot R4 Paving tone (her R5 floor kept it too) and only add smooth-concrete grain and a sealed-floor roughness; brown scan colour removed.",
+     "before": {
+      "fixedFactorLinear": [
+       0.69,
+       0.67,
+       0.6
+      ],
+      "fixedEffectiveSRGB": "#d8d6cb",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.86288,
+       0.83787,
+       0.75033
+      ],
+      "grainMeanLinear": 0.7996,
+      "effectiveLinear": [
+       0.69,
+       0.67,
+       0.6
+      ],
+      "effectiveSRGB": "#d8d6cb"
+     },
+     "normalScale": 0.35,
+     "roughnessBase": 0.62,
+     "occlusionStrength": 0.25
+    }
+   },
+   "shellHoleStats": {
+    "holePixelFraction": 0.2685,
+    "holeWeaken": 0.85
+   }
+  },
+  "reviewOnlyWithPark": {
+   "path": "game/sky-mountain-lod0.with-park.glb",
+   "sha256": "3d9f17899d46a7bece5c85354f5895471edf725386505698a120b5d00cd89bbc",
+   "bytes": 6295088,
+   "fixedInput": {
+    "path": "landmarks/fixed/sky/sky-mountain-lod0.glb",
+    "sha256": "d8799aae447f3c9f7dd69913f14bed931c88bc433a438c0bcc067240ac2f3c5f"
+   },
+   "optionalParkRemoved": false,
+   "sceneTriangles": 88424,
+   "mapSize": 1024,
+   "patches": [
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Ivory",
+     "role": "shell",
+     "vertices": 3072,
+     "triangles": 1536
+    },
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Soffit",
+     "role": "shell",
+     "vertices": 5376,
+     "triangles": 2688
+    },
+    {
+     "mesh": "01_Valley_roof_shell",
+     "material": "Porcelain",
+     "role": "shell",
+     "vertices": 3840,
+     "triangles": 1920
+    },
+    {
+     "mesh": "02_Public_roof_contour_stair",
+     "material": "Porcelain",
+     "role": "shell",
+     "vertices": 7312,
+     "triangles": 3280
+    },
+    {
+     "mesh": "02_Public_roof_contour_stair",
+     "material": "Ivory",
+     "role": "shell",
+     "vertices": 5056,
+     "triangles": 2528
+    },
+    {
+     "mesh": "08_Courtyard_paving",
+     "material": "Paving",
+     "role": "floor split at glass lines",
+     "trianglesBefore": 384,
+     "trianglesOutside": 708,
+     "trianglesInside": 312,
+     "areaBeforeM2": 9236.4,
+     "areaInsideM2": 1678.84,
+     "areaOutsideM2": 7557.55
+    }
+   ],
+   "calibration": {
+    "Ivory__CC0_shell": {
+     "targetSRGB": "#dcdad3",
+     "targetLinear": [
+      0.7159,
+      0.7011,
+      0.6539
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "Inner walking band: R4 ratio to Porcelain kept per channel (Dot R4 design choice).",
+     "before": {
+      "fixedFactorLinear": [
+       0.81,
+       0.795,
+       0.75
+      ],
+      "fixedEffectiveSRGB": "#e8e6e1",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.79153,
+       0.77521,
+       0.72296
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.7159,
+       0.7011,
+       0.6539
+      ],
+      "effectiveSRGB": "#dcdad3"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Soffit__CC0_shell": {
+     "targetSRGB": "#d2cec4",
+     "targetLinear": [
+      0.6452,
+      0.6173,
+      0.5492
+     ],
+     "kind": "inferred",
+     "evidence": [],
+     "why": "Underside of the shell: R4 ratio to Porcelain kept per channel (Dot R4 design choice).",
+     "before": {
+      "fixedFactorLinear": [
+       0.73,
+       0.7,
+       0.63
+      ],
+      "fixedEffectiveSRGB": "#dedad0",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.71335,
+       0.68258,
+       0.60729
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.6452,
+       0.6173,
+       0.5492
+      ],
+      "effectiveSRGB": "#d2cec4"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Porcelain__CC0_shell": {
+     "targetSRGB": "#ebe8e0",
+     "targetLinear": [
+      0.8308,
+      0.807,
+      0.7454
+     ],
+     "kind": "evidence(colour word)+inferred(value)",
+     "evidence": [
+      "facts.json sky.structure: 异型双曲面薄壳混凝土（清水混凝土），白色 (stated)",
+      "realism/evidence/02-天空之山.md: 白色薄壳深挑"
+     ],
+     "why": "Evidence states a white thin concrete shell. R4/R5 effective albedo ~0.92 linear is paper-white; weathered white concrete/coating is ~0.75-0.85 (inferred typical range), so 0.82 linear keeps it clearly the whitest thing in frame without clipping in sun.",
+     "before": {
+      "fixedFactorLinear": [
+       0.94,
+       0.915,
+       0.855
+      ],
+      "fixedEffectiveSRGB": "#f8f5ee",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.91856,
+       0.89223,
+       0.82418
+      ],
+      "grainMeanLinear": 0.9044,
+      "effectiveLinear": [
+       0.8308,
+       0.807,
+       0.7454
+      ],
+      "effectiveSRGB": "#ebe8e0"
+     },
+     "normalScale": 0.5,
+     "roughnessBase": 0.82,
+     "occlusionStrength": 0.3
+    },
+    "Paving__CC0_floor": {
+     "targetSRGB": "#d8d6cb",
+     "targetLinear": [
+      0.69,
+      0.67,
+      0.6
+     ],
+     "kind": "inferred",
+     "evidence": [
+      "Dot library PLAN intent: 只给玻璃以内，保留外露广场"
+     ],
+     "why": "No evidence for the interior floor colour: keep Dot R4 Paving tone (her R5 floor kept it too) and only add smooth-concrete grain and a sealed-floor roughness; brown scan colour removed.",
+     "before": {
+      "fixedFactorLinear": [
+       0.69,
+       0.67,
+       0.6
+      ],
+      "fixedEffectiveSRGB": "#d8d6cb",
+      "dotR5EffectiveNote": "R5 multiplied the same factor by a ~0.98 grain (shell) / ~0.99 (floor)"
+     },
+     "after": {
+      "factor": [
+       0.86295,
+       0.83794,
+       0.75039
+      ],
+      "grainMeanLinear": 0.7996,
+      "effectiveLinear": [
+       0.69,
+       0.67,
+       0.6
+      ],
+      "effectiveSRGB": "#d8d6cb"
+     },
+     "normalScale": 0.35,
+     "roughnessBase": 0.62,
+     "occlusionStrength": 0.25
+    }
+   },
+   "shellHoleStats": {
+    "holePixelFraction": 0.2685,
+    "holeWeaken": 0.85
+   }
+  }
+ },
+ "shellTreatment": "luminance high-pass (stains removed), tie holes inpainted to 85 %, full-width formwork lines removed (row/column mean), white kept by calibration"
+}

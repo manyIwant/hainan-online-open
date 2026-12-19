@@ -1,0 +1,387 @@
+[
+ {
+  "landmark": "Century Bridge",
+  "material": "asphalt",
+  "polyHaven": "asphalt_track",
+  "target": "#545657",
+  "kind": "inferred",
+  "evidence": [],
+  "before": "fixed #45484a",
+  "after": "#545657",
+  "tint": [
+   0.11652,
+   0.12231,
+   0.12527
+  ],
+  "normal": 0.35,
+  "rough": 0.92,
+  "why": "aged dense asphalt albedo ~0.08-0.12 linear (typical pavement literature range; no Haikou measurement). R4/R5/fixed used 0.06-0.07 (fresh black); the deck carries heavy traffic in strong sun, so a slightly greyer aged value. Lane markings are a separate untextured material (lane_mark) and stay as built."
+ },
+ {
+  "landmark": "Century Bridge",
+  "material": "concrete_grey",
+  "polyHaven": "rough_concrete",
+  "target": "#a2a19a",
+  "kind": "inferred",
+  "evidence": [
+   "facts.json bridge.structureType (concrete edge girders, piers)"
+  ],
+  "before": "fixed #a2a19a",
+  "after": "#a2a19a",
+  "tint": [
+   0.45161,
+   0.44547,
+   0.40391
+  ],
+  "normal": 0.3,
+  "rough": 0.88,
+  "why": "Unpainted weathered girder/pier/plinth concrete. Value = R4/fixed effective albedo (Dot R4 choice, inferred), unchanged; only grain, pores and roughness added. Rougher and stronger relief than the painted towers."
+ },
+ {
+  "landmark": "Century Bridge",
+  "material": "mast",
+  "polyHaven": "rough_concrete",
+  "target": "#bfc4c4",
+  "kind": "evidence+inferred",
+  "evidence": [
+   "realism/bridge/evidence-r4.json: 2019 coating report \"两座钻石主塔混凝土外立面重新涂装 ... 清冷浅灰白、非实测色票\"",
+   "evidence-r4.json: 2024 Sina/南海网 aerial \"双白塔、浅色外漆\"",
+   "facts.json bridge.structureType (prestressed concrete)"
+  ],
+  "before": "fixed #b6bab7",
+  "after": "#bfc4c4",
+  "tint": [
+   0.65121,
+   0.68997,
+   0.68997
+  ],
+  "normal": 0.14,
+  "rough": 0.78,
+  "why": "Evidence says painted, cool light grey-white towers (stated, not a measured colour). Dot R4/R5 near-white (#dae0df eff.) lost contrast against the hazy horizon (landmarks/NOTES.md); FIX-B1 dropped to #b6bab7 eff. The value here sits between: light, slightly cool grey typical of a weathered coastal paint film (albedo ~0.53 linear, inferred). Low normal strength and lower roughness because a paint film fills the concrete pores."
+ },
+ {
+  "landmark": "Century Bridge",
+  "material": "mast_recess",
+  "polyHaven": "rough_concrete",
+  "target": "#abafaf",
+  "kind": "inferred",
+  "evidence": [
+   "evidence-r4.json 2023 海口日报: \"长竖向凹槽\""
+  ],
+  "before": "fixed #9ea4a3",
+  "after": "#abafaf",
+  "tint": [
+   0.50794,
+   0.53818,
+   0.53818
+  ],
+  "normal": 0.14,
+  "rough": 0.8,
+  "why": "Same paint as the mast; kept 22 % darker like R4/FIX-B1 (0.73 ratio) to read the long vertical groove in flat light (inferred)."
+ },
+ {
+  "landmark": "Sky Mountain",
+  "material": "Ivory__CC0_shell",
+  "polyHaven": "concrete_wall_009",
+  "target": "#dcdad3",
+  "kind": "inferred",
+  "evidence": [],
+  "before": "fixed #e8e6e1",
+  "after": "#dcdad3",
+  "tint": [
+   0.79153,
+   0.77521,
+   0.72296
+  ],
+  "normal": 0.5,
+  "rough": 0.82,
+  "why": "Inner walking band: R4 ratio to Porcelain kept per channel (Dot R4 design choice)."
+ },
+ {
+  "landmark": "Sky Mountain",
+  "material": "Soffit__CC0_shell",
+  "polyHaven": "concrete_wall_009",
+  "target": "#d2cec4",
+  "kind": "inferred",
+  "evidence": [],
+  "before": "fixed #dedad0",
+  "after": "#d2cec4",
+  "tint": [
+   0.71335,
+   0.68258,
+   0.60729
+  ],
+  "normal": 0.5,
+  "rough": 0.82,
+  "why": "Underside of the shell: R4 ratio to Porcelain kept per channel (Dot R4 design choice)."
+ },
+ {
+  "landmark": "Sky Mountain",
+  "material": "Porcelain__CC0_shell",
+  "polyHaven": "concrete_wall_009",
+  "target": "#ebe8e0",
+  "kind": "evidence(colour word)+inferred(value)",
+  "evidence": [
+   "facts.json sky.structure: 异型双曲面薄壳混凝土（清水混凝土），白色 (stated)",
+   "realism/evidence/02-天空之山.md: 白色薄壳深挑"
+  ],
+  "before": "fixed #f8f5ee",
+  "after": "#ebe8e0",
+  "tint": [
+   0.91856,
+   0.89223,
+   0.82418
+  ],
+  "normal": 0.5,
+  "rough": 0.82,
+  "why": "Evidence states a white thin concrete shell. R4/R5 effective albedo ~0.92 linear is paper-white; weathered white concrete/coating is ~0.75-0.85 (inferred typical range), so 0.82 linear keeps it clearly the whitest thing in frame without clipping in sun."
+ },
+ {
+  "landmark": "Sky Mountain",
+  "material": "Paving__CC0_floor",
+  "polyHaven": "smooth_concrete_floor",
+  "target": "#d8d6cb",
+  "kind": "inferred",
+  "evidence": [
+   "Dot library PLAN intent: 只给玻璃以内，保留外露广场"
+  ],
+  "before": "fixed #d8d6cb",
+  "after": "#d8d6cb",
+  "tint": [
+   0.86295,
+   0.83794,
+   0.75039
+  ],
+  "normal": 0.35,
+  "rough": 0.62,
+  "why": "No evidence for the interior floor colour: keep Dot R4 Paving tone (her R5 floor kept it too) and only add smooth-concrete grain and a sealed-floor roughness; brown scan colour removed."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "gray4",
+  "polyHaven": "granite_tile_03",
+  "target": "#706d67",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #706d67",
+  "after": "#706d67",
+  "tint": [
+   0.20273,
+   0.19134,
+   0.1697
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "gray2",
+  "polyHaven": "granite_tile_03",
+  "target": "#656460",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #656460",
+  "after": "#656460",
+  "tint": [
+   0.16282,
+   0.15945,
+   0.14635
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "gray1",
+  "polyHaven": "granite_tile_03",
+  "target": "#5c5a57",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #5c5a57",
+  "after": "#5c5a57",
+  "tint": [
+   0.13391,
+   0.12792,
+   0.11925
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "gray3",
+  "polyHaven": "granite_tile_03",
+  "target": "#686765",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #686765",
+  "after": "#686765",
+  "tint": [
+   0.1732,
+   0.1697,
+   0.16282
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "stripe2",
+  "polyHaven": "granite_tile_03",
+  "target": "#91908a",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #91908a",
+  "after": "#91908a",
+  "tint": [
+   0.35303,
+   0.34773,
+   0.31688
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "stripe1",
+  "polyHaven": "granite_tile_03",
+  "target": "#94928c",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #94928c",
+  "after": "#94928c",
+  "tint": [
+   0.36923,
+   0.35839,
+   0.32698
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "warm2",
+  "polyHaven": "granite_tile_03",
+  "target": "#a69a80",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #a69a80",
+  "after": "#a69a80",
+  "tint": [
+   0.4751,
+   0.40261,
+   0.26895
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "warm1",
+  "polyHaven": "granite_tile_03",
+  "target": "#9a8b73",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #9a8b73",
+  "after": "#9a8b73",
+  "tint": [
+   0.40261,
+   0.32168,
+   0.2136
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "warm4",
+  "polyHaven": "granite_tile_03",
+  "target": "#ad9f87",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #ad9f87",
+  "after": "#ad9f87",
+  "tint": [
+   0.52065,
+   0.43197,
+   0.30186
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "warm3",
+  "polyHaven": "granite_tile_03",
+  "target": "#a1927b",
+  "kind": "evidence pattern + inferred value",
+  "evidence": [
+   "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+   "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+  ],
+  "before": "fixed #a1927b",
+  "after": "#a1927b",
+  "tint": [
+   0.44405,
+   0.35813,
+   0.24678
+  ],
+  "normal": 0.45,
+  "rough": 0.86,
+  "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+ },
+ {
+  "landmark": "Clock Tower",
+  "material": "brick (tile facing)",
+  "polyHaven": "red_brick (normal/rough only)",
+  "target": "#98523d (facts.json clock.structureAndFacing vsDotModel note, Dot R4 brick + light joints)",
+  "kind": "evidence colour kept as built",
+  "evidence": [
+   "facts.json clock.structureAndFacing: 外墙仿红砖瓷片贴面 (DOT-SKC, CL-TOUR)",
+   "realism/evidence/03-海口钟楼.md C007/C008: 暖红面砖/浅色勾缝",
+   "fixed/clock/FIXES.md FIX-C1 brick-red finials/balusters"
+  ],
+  "before": "R4 map face mean #874b39",
+  "after": "#874b39 (unchanged)",
+  "tint": "none (R4 facing-brick map, factor 1)",
+  "normal": 0.9,
+  "rough": "0.7 face / 0.95 joint",
+  "why": "Ceramic facing tile, not clay brick: tile-grid joints from the model, flattened brick-face micro relief, matte-ceramic roughness (inferred values). R4 tile-face mean is a little darker than the #98523d quoted for Dot R4 in facts.json (where that value came from is not in git); left unchanged and flagged."
+ }
+]

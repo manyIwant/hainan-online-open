@@ -1,0 +1,29 @@
+# validation (offline; not in-game) 2026-12-19T03:22:50Z
+## gltf-validator: errors/warnings/infos, then every issue code with its count (severity 0 error, 1 warning, 2 info)
+## MESH_PRIMITIVE_GENERATED_TANGENT_SPACE = no TANGENT attribute; three.js derives tangents in the shader (same as Dot R5)
+game/century-bridge-far.glb errors 0 warnings 8 infos 0
+game/century-bridge.glb errors 0 warnings 9 infos 0
+game/clock-lod2.glb errors 0 warnings 18 infos 32
+game/clock.glb errors 0 warnings 18 infos 32
+game/sky-mountain-lod0.glb errors 0 warnings 6 infos 7
+game/sky-mountain-lod0.with-park.glb errors 0 warnings 6 infos 5
+game/sky-mountain-lod2.glb errors 0 warnings 4 infos 6
+bridge/game/century-bridge-far.glb {"1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":8}
+bridge/game/century-bridge.glb {"1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":9}
+clock/game/clock-lod2.glb {"2:UNUSED_OBJECT":37,"1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":18}
+clock/game/clock.glb {"2:UNUSED_OBJECT":49,"1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":18}
+sky/game/sky-mountain-lod0.glb {"1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":6,"2:UNUSED_OBJECT":7}
+sky/game/sky-mountain-lod0.with-park.glb {"1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":6,"2:UNUSED_OBJECT":5}
+sky/game/sky-mountain-lod2.glb {"1:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE":4,"2:UNUSED_OBJECT":6}
+## three.js GLTFLoader parse
+game/century-bridge-far.glb meshes 22 tris 17874 materials 14 map 4 normalMap 4 roughnessMap 4 aoMap 4 warnings 0 
+game/century-bridge.glb meshes 40 tris 101324 materials 22 map 4 normalMap 4 roughnessMap 4 aoMap 4 warnings 0 
+game/clock-lod2.glb meshes 56 tris 5636 materials 28 map 12 normalMap 11 roughnessMap 11 aoMap 11 warnings 0 
+game/clock.glb meshes 68 tris 17906 materials 30 map 12 normalMap 11 roughnessMap 11 aoMap 11 warnings 0 
+game/sky-mountain-lod0.glb meshes 49 tris 73446 materials 31 map 4 normalMap 4 roughnessMap 4 aoMap 4 warnings 0 
+game/sky-mountain-lod0.with-park.glb meshes 55 tris 88424 materials 31 map 4 normalMap 4 roughnessMap 4 aoMap 4 warnings 0 
+game/sky-mountain-lod2.glb meshes 36 tris 15784 materials 27 map 4 normalMap 4 roughnessMap 4 aoMap 4 warnings 0 
+## game core.mjs nativeCollision() on the collision files
+bridge/game/collision.json ok surfaces,buildings,water,decks,spawnLines 228443
+clock/game/collision.json ok surfaces,buildings,water,decks,spawnLines 1666
+sky/game/collision.native.json ok surfaces,buildings,water,decks,spawnLines 725974

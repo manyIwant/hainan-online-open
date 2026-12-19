@@ -1,0 +1,1005 @@
+{
+ "schema": "icons-claude.material-receipt.v1",
+ "landmark": "clock-tower",
+ "label": "OFFLINE asset build; not verified in game",
+ "geometry": "landmarks/fixed/clock (FIX-C1 on Dot R4); positions/normals/indices/nodes/hand pivots/collision unchanged",
+ "polyHavenSource": "assets/polyhaven-icons (repo manyIwant/hainan-online; directory extracted only, branch not merged)",
+ "assets": {
+  "red_brick": {
+   "asset": "red_brick",
+   "name": "Red Brick",
+   "author": "Rob Tuytel",
+   "assetPage": "https://polyhaven.com/a/red_brick",
+   "license": "CC0-1.0",
+   "licenseURL": "https://polyhaven.com/license",
+   "realWorldRepeatM": 1.4,
+   "realWorldSizeSource": "Poly Haven API info.dimensions via Dot r5-installed-registry.json",
+   "version": "Poly Haven 1K JPEG as published on dl.polyhaven.org (files listed below by URL + sha256; Poly Haven does not version files)",
+   "maps": {
+    "diff (used only to find brick-face windows; no scan colour used)": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/red_brick/red_brick_diff_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/red_brick/red_brick_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_diff_1k.jpg",
+     "sha256": "6dea3a2b5a3185ff48d299d182c405a9f787129d79677792db6de4afd81c47f6",
+     "bytes": 766044,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "nor_gl": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/red_brick/red_brick_nor_gl_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/red_brick/red_brick_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_nor_gl_1k.jpg",
+     "sha256": "99bd2c60dfdb02b011cc3551bd9ab51d9b0be2807e3ba8f7a53c8a4c945b2f87",
+     "bytes": 1052038,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "rough": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/red_brick/red_brick_rough_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/red_brick/red_brick_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_rough_1k.jpg",
+     "sha256": "9bc9ece8264eb53d6f290bd2950ece5e462f83ce9e65b945fb1caf9972973ab9",
+     "bytes": 178614,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "ao": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/red_brick/red_brick_ao_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/red_brick/red_brick_ao_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_ao_1k.jpg",
+     "sha256": "cce94207a108753618c7b44fd8298eef0390764235529c8fbff3d92f2075d48b",
+     "bytes": 749544,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    }
+   }
+  },
+  "granite_tile_03": {
+   "asset": "granite_tile_03",
+   "name": "Granite Tile 03",
+   "author": "Charlotte Baglioni",
+   "assetPage": "https://polyhaven.com/a/granite_tile_03",
+   "license": "CC0-1.0",
+   "licenseURL": "https://polyhaven.com/license",
+   "realWorldRepeatM": 1.802,
+   "realWorldSizeSource": "Poly Haven API info.dimensions via Dot r5-installed-registry.json",
+   "version": "Poly Haven 1K JPEG as published on dl.polyhaven.org (files listed below by URL + sha256; Poly Haven does not version files)",
+   "maps": {
+    "diff": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/granite_tile_03/granite_tile_03_diff_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/granite_tile_03/granite_tile_03_diff_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile_03/granite_tile_03_diff_1k.jpg",
+     "sha256": "bdb28bea17413f1a05b0498b43e9f61f253bb72d753d3bf6b555cbf5f3c9b1b4",
+     "bytes": 1056664,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "nor_gl": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/granite_tile_03/granite_tile_03_nor_gl_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/granite_tile_03/granite_tile_03_nor_gl_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile_03/granite_tile_03_nor_gl_1k.jpg",
+     "sha256": "016a678038f885f58fdb2ab642835dddd5a4d1302dbec8cb656e37ddd17dbbff",
+     "bytes": 778769,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "rough": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/granite_tile_03/granite_tile_03_rough_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/granite_tile_03/granite_tile_03_rough_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile_03/granite_tile_03_rough_1k.jpg",
+     "sha256": "2ba3725af246e0f4a07ca7c23500fbc05f2f7961bdb055dfb95442f2d99a4a84",
+     "bytes": 375664,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    },
+    "ao": {
+     "file": "/home/claude/work/ph/assets/polyhaven-icons/granite_tile_03/granite_tile_03_ao_1k.jpg",
+     "branchPath": "assets/polyhaven-icons/granite_tile_03/granite_tile_03_ao_1k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile_03/granite_tile_03_ao_1k.jpg",
+     "sha256": "0d507ea8de822de5a2f7bf7ee26271b1a3a27da7f1f7ad58ebc721a6d5ca560d",
+     "bytes": 514635,
+     "license": "CC0-1.0",
+     "resolution": "1k"
+    }
+   }
+  }
+ },
+ "colourSpaces": {
+  "brick base": "unchanged R4 facing-brick (sRGB)",
+  "paving albedo grain": "sRGB luminance grain",
+  "normal": "non-colour OpenGL +Y",
+  "orm": "non-colour: R AO, G roughness, B 0"
+ },
+ "resolutionNote": "near 1024 px normal (1K sources), 512 px ORM; far 256/128. No 2K on the transfer branch.",
+ "collision": {
+  "path": "game/collision.json",
+  "sha256": "2d7c08d6b802a3e4f4a2aa44425c6dcd27ffdbd1010a87dfdbd655d0d672d135"
+ },
+ "deliverables": {
+  "geometry": {
+   "path": "game/clock.glb",
+   "sha256": "ddfdbe22240cdcc83e900434799fdad7c3c16dd4a244aa28090b4ddc4482570c",
+   "bytes": 4109912,
+   "fixedInput": {
+    "path": "landmarks/fixed/clock/runtime/clock.glb",
+    "sha256": "17ca390a9884f54f885059f1fb5b2da0394e7ddecc08d9836bb8398a724543c0"
+   },
+   "mapSize": {
+    "normal": 1024,
+    "orm": 512
+   },
+   "geometryAndNodesUnchanged": true,
+   "uv": [
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray4",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray2",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray3",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "stripe2",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "stripe1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm2",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm4",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm3",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "05__Low_gate_ramp",
+     "material": "warm1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    }
+   ],
+   "calibration": {
+    "gray4": {
+     "targetSRGB": "#706d67",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.162,
+       0.1529,
+       0.1356
+      ],
+      "effectiveSRGB": "#706d67",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.20273,
+       0.19134,
+       0.1697
+      ],
+      "grainMeanLinear": 0.7992,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#706d67",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "gray2": {
+     "targetSRGB": "#656460",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.1301,
+       0.1274,
+       0.117
+      ],
+      "effectiveSRGB": "#656460",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.16282,
+       0.15945,
+       0.14635
+      ],
+      "grainMeanLinear": 0.7992,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#656460",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "gray1": {
+     "targetSRGB": "#5c5a57",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.107,
+       0.1022,
+       0.0953
+      ],
+      "effectiveSRGB": "#5c5a57",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.13391,
+       0.12792,
+       0.11925
+      ],
+      "grainMeanLinear": 0.7992,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#5c5a57",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "gray3": {
+     "targetSRGB": "#686765",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.1384,
+       0.1356,
+       0.1301
+      ],
+      "effectiveSRGB": "#686765",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.1732,
+       0.1697,
+       0.16282
+      ],
+      "grainMeanLinear": 0.7992,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#686765",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "stripe2": {
+     "targetSRGB": "#91908a",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.2831,
+       0.2789,
+       0.2542
+      ],
+      "effectiveSRGB": "#91908a",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.35303,
+       0.34773,
+       0.31688
+      ],
+      "grainMeanLinear": 0.802,
+      "speckleContrastOfScan": 0.44,
+      "effectiveSRGB": "#91908a",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "stripe1": {
+     "targetSRGB": "#94928c",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.2961,
+       0.2874,
+       0.2623
+      ],
+      "effectiveSRGB": "#94928c",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.36923,
+       0.35839,
+       0.32698
+      ],
+      "grainMeanLinear": 0.802,
+      "speckleContrastOfScan": 0.44,
+      "effectiveSRGB": "#94928c",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm2": {
+     "targetSRGB": "#a69a80",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.3813,
+       0.3231,
+       0.2159
+      ],
+      "effectiveSRGB": "#a69a80",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.4751,
+       0.40261,
+       0.26895
+      ],
+      "grainMeanLinear": 0.8026,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#a69a80",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm1": {
+     "targetSRGB": "#9a8b73",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.3231,
+       0.2582,
+       0.1714
+      ],
+      "effectiveSRGB": "#9a8b73",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.40261,
+       0.32168,
+       0.2136
+      ],
+      "grainMeanLinear": 0.8026,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#9a8b73",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm4": {
+     "targetSRGB": "#ad9f87",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.4179,
+       0.3467,
+       0.2423
+      ],
+      "effectiveSRGB": "#ad9f87",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.52065,
+       0.43197,
+       0.30186
+      ],
+      "grainMeanLinear": 0.8026,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#ad9f87",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm3": {
+     "targetSRGB": "#a1927b",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.3564,
+       0.2874,
+       0.1981
+      ],
+      "effectiveSRGB": "#a1927b",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.44405,
+       0.35813,
+       0.24678
+      ],
+      "grainMeanLinear": 0.8026,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#a1927b",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "brick": {
+     "targetSRGB": "#98523d (facts.json clock.structureAndFacing vsDotModel note, Dot R4 brick + light joints)",
+     "kind": "evidence colour kept as built",
+     "evidence": [
+      "facts.json clock.structureAndFacing: 外墙仿红砖瓷片贴面 (DOT-SKC, CL-TOUR)",
+      "realism/evidence/03-海口钟楼.md C007/C008: 暖红面砖/浅色勾缝",
+      "fixed/clock/FIXES.md FIX-C1 brick-red finials/balusters"
+     ],
+     "before": {
+      "baseColorTexture": "facing-brick (R4 make_maps.py, unchanged)",
+      "tileFaceMeanSRGB": "#874b39",
+      "wholeMapMeanSRGB": "#884e3c",
+      "roughness": 0.89,
+      "normal": null
+     },
+     "after": {
+      "albedo": "unchanged (brief: red_brick normal/rough only under the existing evidence colours)",
+      "tileFaceMeanSRGB": "#874b39",
+      "roughnessFace": 0.7,
+      "roughnessJoint": 0.95,
+      "normalScale": 0.9,
+      "occlusionStrength": 0.55
+     },
+     "note": "R4 tile-face mean is a little darker than the #98523d quoted for Dot R4 in facts.json (where that value came from is not in git); left unchanged and flagged.",
+     "why": "Ceramic facing tile, not clay brick: tile-grid joints from the model, flattened brick-face micro relief, matte-ceramic roughness (inferred values)."
+    }
+   },
+   "brickStats": {
+    "sourceBrickFaceWindows": 90,
+    "tiles": 160,
+    "cropStretchXYMedian": [
+     0.999,
+     1.042
+    ],
+    "cropStretchXYMax": [
+     0.999,
+     1.102
+    ]
+   },
+   "graniteStats": {
+    "jointColumnsPx": [
+     0,
+     1,
+     341,
+     342,
+     682,
+     683,
+     1023
+    ],
+    "jointRowsPx": [
+     0,
+     510,
+     511,
+     512,
+     1022,
+     1023
+    ],
+    "inpaintHalfWidthPx": 5
+   }
+  },
+  "farGeometry": {
+   "path": "game/clock-lod2.glb",
+   "sha256": "44483b120ea16cbdc279820e6bd99c6232b2ee2f154f0246380974c58ad98170",
+   "bytes": 914580,
+   "fixedInput": {
+    "path": "landmarks/fixed/clock/runtime/clock-lod2.glb",
+    "sha256": "33e6bf87e1a4efcbd6248cad15cb09b7d8b6185c06964f5e2cc1a8d0e364ce95"
+   },
+   "mapSize": {
+    "normal": 256,
+    "orm": 128
+   },
+   "geometryAndNodesUnchanged": true,
+   "uv": [
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray4",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray2",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "gray3",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "stripe2",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "02__Striped_dark_gray_stone",
+     "material": "stripe1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm4",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm3",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm2",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "03__Warm_stone_perimeter",
+     "material": "warm1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    },
+    {
+     "mesh": "05__Low_gate_ramp",
+     "material": "warm1",
+     "metresPerUVMeasured": 2.1,
+     "horizontalVertexFraction": 1.0
+    }
+   ],
+   "calibration": {
+    "gray4": {
+     "targetSRGB": "#706d67",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.162,
+       0.1529,
+       0.1356
+      ],
+      "effectiveSRGB": "#706d67",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.20145,
+       0.19014,
+       0.16864
+      ],
+      "grainMeanLinear": 0.8043,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#706d67",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "gray2": {
+     "targetSRGB": "#656460",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.1301,
+       0.1274,
+       0.117
+      ],
+      "effectiveSRGB": "#656460",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.1618,
+       0.15845,
+       0.14543
+      ],
+      "grainMeanLinear": 0.8043,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#656460",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "gray1": {
+     "targetSRGB": "#5c5a57",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.107,
+       0.1022,
+       0.0953
+      ],
+      "effectiveSRGB": "#5c5a57",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.13306,
+       0.12712,
+       0.1185
+      ],
+      "grainMeanLinear": 0.8043,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#5c5a57",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "gray3": {
+     "targetSRGB": "#686765",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.1384,
+       0.1356,
+       0.1301
+      ],
+      "effectiveSRGB": "#686765",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.17211,
+       0.16864,
+       0.1618
+      ],
+      "grainMeanLinear": 0.8043,
+      "speckleContrastOfScan": 0.55,
+      "effectiveSRGB": "#686765",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "stripe2": {
+     "targetSRGB": "#91908a",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.2831,
+       0.2789,
+       0.2542
+      ],
+      "effectiveSRGB": "#91908a",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.35223,
+       0.34694,
+       0.31616
+      ],
+      "grainMeanLinear": 0.8039,
+      "speckleContrastOfScan": 0.44,
+      "effectiveSRGB": "#91908a",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "stripe1": {
+     "targetSRGB": "#94928c",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.2961,
+       0.2874,
+       0.2623
+      ],
+      "effectiveSRGB": "#94928c",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.36839,
+       0.35757,
+       0.32623
+      ],
+      "grainMeanLinear": 0.8039,
+      "speckleContrastOfScan": 0.44,
+      "effectiveSRGB": "#94928c",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm4": {
+     "targetSRGB": "#ad9f87",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.4179,
+       0.3467,
+       0.2423
+      ],
+      "effectiveSRGB": "#ad9f87",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.52059,
+       0.43192,
+       0.30183
+      ],
+      "grainMeanLinear": 0.8027,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#ad9f87",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm3": {
+     "targetSRGB": "#a1927b",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.3564,
+       0.2874,
+       0.1981
+      ],
+      "effectiveSRGB": "#a1927b",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.444,
+       0.35809,
+       0.24675
+      ],
+      "grainMeanLinear": 0.8027,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#a1927b",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm2": {
+     "targetSRGB": "#a69a80",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.3813,
+       0.3231,
+       0.2159
+      ],
+      "effectiveSRGB": "#a69a80",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.47505,
+       0.40257,
+       0.26892
+      ],
+      "grainMeanLinear": 0.8027,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#a69a80",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "warm1": {
+     "targetSRGB": "#9a8b73",
+     "kind": "evidence pattern + inferred value",
+     "evidence": [
+      "realism/evidence/03-海口钟楼.md C007: 灰/浅灰线性铺地及入口路缘",
+      "Dot library PLAN: 钟楼深浅灰铺带与窄暖边"
+     ],
+     "before": {
+      "factorLinear": [
+       0.3231,
+       0.2582,
+       0.1714
+      ],
+      "effectiveSRGB": "#9a8b73",
+      "roughness": null
+     },
+     "after": {
+      "factor": [
+       0.40257,
+       0.32164,
+       0.21358
+      ],
+      "grainMeanLinear": 0.8027,
+      "speckleContrastOfScan": 0.303,
+      "effectiveSRGB": "#9a8b73",
+      "roughnessBase": 0.86,
+      "normalScale": 0.45
+     },
+     "why": "R4 band colour kept as the mean (Dot R4 values from 2026 photo notes); flamed-granite speckle and roughness added; warm edges get weaker speckle (inferred)."
+    },
+    "brick": {
+     "targetSRGB": "#98523d (facts.json clock.structureAndFacing vsDotModel note, Dot R4 brick + light joints)",
+     "kind": "evidence colour kept as built",
+     "evidence": [
+      "facts.json clock.structureAndFacing: 外墙仿红砖瓷片贴面 (DOT-SKC, CL-TOUR)",
+      "realism/evidence/03-海口钟楼.md C007/C008: 暖红面砖/浅色勾缝",
+      "fixed/clock/FIXES.md FIX-C1 brick-red finials/balusters"
+     ],
+     "before": {
+      "baseColorTexture": "facing-brick (R4 make_maps.py, unchanged)",
+      "tileFaceMeanSRGB": "#874b39",
+      "wholeMapMeanSRGB": "#884e3c",
+      "roughness": 0.89,
+      "normal": null
+     },
+     "after": {
+      "albedo": "unchanged (brief: red_brick normal/rough only under the existing evidence colours)",
+      "tileFaceMeanSRGB": "#874b39",
+      "roughnessFace": 0.7,
+      "roughnessJoint": 0.95,
+      "normalScale": 0.9,
+      "occlusionStrength": 0.55
+     },
+     "note": "R4 tile-face mean is a little darker than the #98523d quoted for Dot R4 in facts.json (where that value came from is not in git); left unchanged and flagged.",
+     "why": "Ceramic facing tile, not clay brick: tile-grid joints from the model, flattened brick-face micro relief, matte-ceramic roughness (inferred values)."
+    }
+   },
+   "brickStats": {
+    "sourceBrickFaceWindows": 90,
+    "tiles": 160,
+    "cropStretchXYMedian": [
+     0.999,
+     1.042
+    ],
+    "cropStretchXYMax": [
+     0.999,
+     1.102
+    ]
+   },
+   "graniteStats": {
+    "jointColumnsPx": [
+     0,
+     1,
+     341,
+     342,
+     682,
+     683,
+     1023
+    ],
+    "jointRowsPx": [
+     0,
+     510,
+     511,
+     512,
+     1022,
+     1023
+    ],
+    "inpaintHalfWidthPx": 5
+   }
+  }
+ },
+ "notChanged": "brick colour, dial, glass, metal, mortarstone/sand trims, roof, hands"
+}
