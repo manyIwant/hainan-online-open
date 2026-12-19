@@ -1,0 +1,211 @@
+{
+  "title": "椰城 · 配送三轮",
+  "rig": "delta",
+  "axleEvidence": "design approximation",
+  "powertrain": "unspecified",
+  "measured": false,
+  "units": "design metres XYZ, +Y up, -Z forward",
+  "traffic": true,
+  "bounds": [
+    [
+      -0.6995,
+      -0.001,
+      -1.43437
+    ],
+    [
+      0.6995,
+      1.87157,
+      1.6435
+    ]
+  ],
+  "anchors": {
+    "Seat": [
+      0,
+      0.79,
+      -0.29
+    ],
+    "Passenger0": [
+      0,
+      0.77,
+      0.99
+    ],
+    "Step": [
+      0.632,
+      0.286,
+      0.451
+    ],
+    "Entry": [
+      1.054,
+      0,
+      0.451
+    ],
+    "GripL": [
+      -0.31,
+      1.055,
+      -0.69
+    ],
+    "GripR": [
+      0.31,
+      1.055,
+      -0.69
+    ],
+    "FootL": [
+      -0.2,
+      0.43,
+      -0.42
+    ],
+    "FootR": [
+      0.2,
+      0.43,
+      -0.42
+    ]
+  },
+  "contacts": {
+    "Wheel0": [
+      0,
+      0.29,
+      -1.12
+    ],
+    "Wheel2": [
+      -0.575,
+      0.29,
+      0.73
+    ],
+    "Wheel3": [
+      0.575,
+      0.29,
+      0.73
+    ]
+  },
+  "collision": {
+    "nativeSlot": "guangxi-sanmazi",
+    "mass": 390,
+    "circles": [
+      [
+        1.04,
+        0.23
+      ],
+      [
+        0.48,
+        0.32
+      ],
+      [
+        -0.12,
+        0.68
+      ],
+      [
+        -0.77,
+        0.7
+      ],
+      [
+        -1.29,
+        0.43
+      ]
+    ]
+  },
+  "pivots": {
+    "Hull": [
+      0,
+      0,
+      0
+    ],
+    "driver_seat": [
+      0,
+      0,
+      0
+    ],
+    "Fork": [
+      0,
+      0.29,
+      -1.12
+    ],
+    "passenger_bay": [
+      0,
+      0,
+      0
+    ],
+    "handrails": [
+      0,
+      0,
+      0
+    ],
+    "uprights": [
+      0,
+      0,
+      0
+    ],
+    "canopy": [
+      0,
+      0,
+      0
+    ],
+    "chassis": [
+      0,
+      0,
+      0
+    ],
+    "visor": [
+      0,
+      0,
+      0
+    ],
+    "parcel_locker": [
+      0,
+      0,
+      0
+    ],
+    "Wheel0": [
+      0,
+      0.29,
+      -1.12
+    ],
+    "Wheel2": [
+      -0.575,
+      0.29,
+      0.73
+    ],
+    "Wheel3": [
+      0.575,
+      0.29,
+      0.73
+    ]
+  },
+  "lod": [
+    {
+      "file": "delivery.glb",
+      "triangles": 87768,
+      "bytes": 3448476,
+      "gzip": 900066,
+      "transport": {
+        "file": "delivery.meshopt.glb",
+        "bytes": 1016244,
+        "gzip": 406455,
+        "maxAxisError": 0
+      }
+    },
+    {
+      "file": "delivery.mid.glb",
+      "bytes": 1087272,
+      "gzip": 234327,
+      "triangles": 20631,
+      "transport": {
+        "file": "delivery.mid.meshopt.glb",
+        "bytes": 268780,
+        "gzip": 115857,
+        "maxAxisError": 0
+      }
+    },
+    {
+      "file": "delivery.far.glb",
+      "triangles": 9072,
+      "bytes": 600672,
+      "gzip": 107691,
+      "transport": {
+        "file": "delivery.far.meshopt.glb",
+        "bytes": 201896,
+        "gzip": 63140,
+        "maxAxisError": 0
+      }
+    }
+  ]
+}

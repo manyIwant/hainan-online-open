@@ -1,0 +1,2493 @@
+{
+  "schema": "hn.library/1",
+  "version": "1.0.0",
+  "license": "LicenseRef-Hainan-Project",
+  "source": "7029620622b9cfbdc8774f01a8b047dd92f2871e",
+  "units": "m",
+  "up": "+Y",
+  "forward": "-Z",
+  "right": "+X",
+  "measured": false,
+  "assets": {
+    "fleet_bus": {
+      "category": "vehicle",
+      "blend": "fleet/bus/bus.blend",
+      "title": "海口低地板纯电公交",
+      "traffic": true,
+      "bounds": [
+        [
+          -1.515,
+          -0.0017,
+          -6.074
+        ],
+        [
+          1.515,
+          3.1275,
+          6.025
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          -0.82,
+          1.17,
+          -4.42
+        ],
+        "Passenger0": [
+          -0.93,
+          0.835,
+          -1.1
+        ],
+        "Passenger1": [
+          -0.2,
+          0.835,
+          -1.1
+        ],
+        "Passenger2": [
+          -0.93,
+          0.835,
+          0.78
+        ],
+        "Passenger3": [
+          -0.2,
+          0.835,
+          0.78
+        ],
+        "Passenger4": [
+          -0.93,
+          0.835,
+          2.58
+        ],
+        "Passenger5": [
+          -0.2,
+          0.835,
+          2.58
+        ],
+        "Passenger6": [
+          -0.93,
+          0.835,
+          4.25
+        ],
+        "Passenger7": [
+          -0.2,
+          0.835,
+          4.25
+        ],
+        "Passenger8": [
+          0.95,
+          0.835,
+          -2.27
+        ],
+        "Passenger9": [
+          0.95,
+          0.835,
+          -0.18
+        ],
+        "Passenger10": [
+          0.95,
+          0.835,
+          2.86
+        ],
+        "Passenger11": [
+          0.95,
+          0.835,
+          4.42
+        ],
+        "Passenger12": [
+          -0.84,
+          0.835,
+          5.08
+        ],
+        "Passenger13": [
+          0.28,
+          0.835,
+          5.08
+        ],
+        "Passenger14": [
+          0.84,
+          0.835,
+          5.08
+        ],
+        "eye": [
+          -0.82,
+          1.85,
+          -4.34
+        ],
+        "wheel": [
+          -0.82,
+          1.45,
+          -4.72
+        ],
+        "ankles0": [
+          -1.03,
+          0.64,
+          -4.84
+        ],
+        "ankles1": [
+          -0.61,
+          0.64,
+          -4.84
+        ],
+        "pedals0": [
+          -1.03,
+          0.47,
+          -4.98
+        ],
+        "pedals1": [
+          -0.61,
+          0.47,
+          -4.98
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "DriverA": [
+          0,
+          0,
+          -4.95
+        ],
+        "FrontA": [
+          0,
+          0,
+          -4.115
+        ],
+        "FrontB": [
+          0,
+          0,
+          -3.445
+        ],
+        "MiddleA": [
+          0,
+          0,
+          0.9850000000000001
+        ],
+        "MiddleB": [
+          0,
+          0,
+          1.655
+        ],
+        "Helm": [
+          -0.82,
+          1.45,
+          -4.72
+        ],
+        "Wheel0": [
+          -1.02,
+          0.51,
+          -3.45
+        ],
+        "Wheel1": [
+          1.02,
+          0.51,
+          -3.45
+        ],
+        "Wheel2": [
+          -1.02,
+          0.51,
+          2.55
+        ],
+        "Wheel3": [
+          1.02,
+          0.51,
+          2.55
+        ]
+      },
+      "rig": "bus",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            5.18,
+            1.08
+          ],
+          [
+            0,
+            3.38,
+            1.18
+          ],
+          [
+            0,
+            1.4,
+            1.27
+          ],
+          [
+            0,
+            -0.55,
+            1.29
+          ],
+          [
+            0,
+            -2.43,
+            1.28
+          ],
+          [
+            0,
+            -4.42,
+            1.18
+          ],
+          [
+            0,
+            -5.25,
+            1.02
+          ]
+        ],
+        "massKg": 12500
+      },
+      "wheelRadius": 0.27,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 115096,
+          "url": "fleet/bus/bus.meshopt.glb",
+          "plain": "fleet/bus/bus.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 27878,
+          "url": "fleet/bus/bus.mid.meshopt.glb",
+          "plain": "fleet/bus/bus.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 12376,
+          "url": "fleet/bus/bus.far.meshopt.glb",
+          "plain": "fleet/bus/bus.far.glb"
+        }
+      ]
+    },
+    "fleet_cycle": {
+      "category": "vehicle",
+      "blend": "fleet/cycle/cycle.blend",
+      "title": "钢架菜篮自行车",
+      "traffic": true,
+      "bounds": [
+        [
+          -0.33288,
+          0,
+          -0.93376
+        ],
+        [
+          0.33288,
+          1.09625,
+          0.95086
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.93,
+          0.14
+        ],
+        "Passenger0": [
+          0,
+          0.81,
+          0.68
+        ],
+        "crank": [
+          0,
+          0.295,
+          0.025
+        ],
+        "ankles0": [
+          0.146,
+          0.533,
+          0.071
+        ],
+        "ankles1": [
+          -0.146,
+          0.217,
+          0.071
+        ],
+        "grips0": [
+          0.292,
+          1.075,
+          -0.209
+        ],
+        "grips1": [
+          -0.292,
+          1.075,
+          -0.209
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "Crank": [
+          0,
+          0.295,
+          0.025
+        ],
+        "Pedal1": [
+          -0.146,
+          0.13699999999999998,
+          0.025
+        ],
+        "Pedal0": [
+          0.146,
+          0.45299999999999996,
+          0.025
+        ],
+        "Fork": [
+          0,
+          0.35,
+          -0.565
+        ],
+        "Wheel0": [
+          0,
+          0.35,
+          -0.565
+        ],
+        "Wheel1": [
+          0,
+          0.35,
+          0.565
+        ]
+      },
+      "rig": "cycle",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -0.565,
+            0.4
+          ],
+          [
+            0,
+            0.565,
+            0.4
+          ],
+          [
+            0,
+            0,
+            0.4
+          ]
+        ],
+        "massKg": null
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 15700,
+          "url": "fleet/cycle/cycle.meshopt.glb",
+          "plain": "fleet/cycle/cycle.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 4983,
+          "url": "fleet/cycle/cycle.mid.meshopt.glb",
+          "plain": "fleet/cycle/cycle.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 2876,
+          "url": "fleet/cycle/cycle.far.meshopt.glb",
+          "plain": "fleet/cycle/cycle.far.glb"
+        }
+      ]
+    },
+    "fleet_delivery": {
+      "category": "vehicle",
+      "blend": "fleet/delivery/delivery.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "title": "椰城 · 配送三轮",
+      "traffic": true,
+      "bounds": [
+        [
+          -0.6995,
+          -0.001,
+          -1.43437
+        ],
+        [
+          0.6995,
+          1.87157,
+          1.6435
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.79,
+          -0.29
+        ],
+        "Passenger0": [
+          0,
+          0.77,
+          0.99
+        ],
+        "Step": [
+          0.632,
+          0.286,
+          0.451
+        ],
+        "Entry": [
+          1.054,
+          0,
+          0.451
+        ],
+        "GripL": [
+          -0.31,
+          1.055,
+          -0.69
+        ],
+        "GripR": [
+          0.31,
+          1.055,
+          -0.69
+        ],
+        "FootL": [
+          -0.2,
+          0.43,
+          -0.42
+        ],
+        "FootR": [
+          0.2,
+          0.43,
+          -0.42
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "driver_seat": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "passenger_bay": [
+          0,
+          0,
+          0
+        ],
+        "handrails": [
+          0,
+          0,
+          0
+        ],
+        "uprights": [
+          0,
+          0,
+          0
+        ],
+        "canopy": [
+          0,
+          0,
+          0
+        ],
+        "chassis": [
+          0,
+          0,
+          0
+        ],
+        "visor": [
+          0,
+          0,
+          0
+        ],
+        "parcel_locker": [
+          0,
+          0,
+          0
+        ],
+        "Wheel0": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "Wheel2": [
+          -0.575,
+          0.29,
+          0.73
+        ],
+        "Wheel3": [
+          0.575,
+          0.29,
+          0.73
+        ]
+      },
+      "rig": "delta",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -1.04,
+            0.23
+          ],
+          [
+            0,
+            -0.48,
+            0.32
+          ],
+          [
+            0,
+            0.12,
+            0.68
+          ],
+          [
+            0,
+            0.77,
+            0.7
+          ],
+          [
+            0,
+            1.29,
+            0.43
+          ]
+        ],
+        "massKg": 390
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 87768,
+          "url": "fleet/delivery/delivery.meshopt.glb",
+          "plain": "fleet/delivery/delivery.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 20631,
+          "url": "fleet/delivery/delivery.mid.meshopt.glb",
+          "plain": "fleet/delivery/delivery.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 9072,
+          "url": "fleet/delivery/delivery.far.meshopt.glb",
+          "plain": "fleet/delivery/delivery.far.glb"
+        }
+      ]
+    },
+    "fleet_family": {
+      "category": "vehicle",
+      "blend": "fleet/family/family.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "title": "雾蓝微型家用车",
+      "traffic": true,
+      "bounds": [
+        [
+          -0.9535,
+          -0.0017,
+          -1.58282
+        ],
+        [
+          0.9535,
+          1.594,
+          1.546
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          -0.37,
+          0.66,
+          0.12
+        ],
+        "Passenger0": [
+          0.37,
+          0.66,
+          0.12
+        ],
+        "eye": [
+          -0.37,
+          1.16,
+          0.1
+        ],
+        "wheel": [
+          -0.37,
+          0.93,
+          -0.22
+        ],
+        "ankles0": [
+          -0.47,
+          0.37,
+          -0.38
+        ],
+        "ankles1": [
+          -0.27,
+          0.37,
+          -0.38
+        ],
+        "pedals0": [
+          -0.36,
+          0.34,
+          -0.47
+        ],
+        "pedals1": [
+          -0.26,
+          0.34,
+          -0.47
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "DoorL": [
+          -0.754,
+          0,
+          -0.54
+        ],
+        "DoorR": [
+          0.754,
+          0,
+          -0.54
+        ],
+        "Roof": [
+          0,
+          1.566,
+          0.971
+        ],
+        "Helm": [
+          -0.37,
+          0.93,
+          -0.22
+        ],
+        "Wheel0": [
+          -0.62,
+          0.262,
+          -1
+        ],
+        "Wheel1": [
+          0.62,
+          0.262,
+          -1
+        ],
+        "Wheel2": [
+          -0.62,
+          0.262,
+          1
+        ],
+        "Wheel3": [
+          0.62,
+          0.262,
+          1
+        ]
+      },
+      "rig": "family",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            0,
+            0.74
+          ],
+          [
+            0,
+            -1,
+            0.7
+          ],
+          [
+            0,
+            1,
+            0.7
+          ],
+          [
+            0,
+            -1.38,
+            0.55
+          ],
+          [
+            0,
+            1.4,
+            0.55
+          ]
+        ],
+        "massKg": 925
+      },
+      "wheelRadius": 0.17,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 78428,
+          "url": "fleet/family/family.meshopt.glb",
+          "plain": "fleet/family/family.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 27490,
+          "url": "fleet/family/family.mid.meshopt.glb",
+          "plain": "fleet/family/family.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 17640,
+          "url": "fleet/family/family.far.meshopt.glb",
+          "plain": "fleet/family/family.far.glb"
+        }
+      ]
+    },
+    "fleet_foluo": {
+      "category": "vehicle",
+      "blend": "fleet/foluo/foluo.blend",
+      "title": "佛罗 · 棚布边斗",
+      "traffic": false,
+      "bounds": [
+        [
+          -0.43863,
+          -0.001,
+          -1.30534
+        ],
+        [
+          1.44741,
+          1.88458,
+          1.01
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.79,
+          -0.29
+        ],
+        "Passenger0": [
+          0.84,
+          0.714,
+          0.417
+        ],
+        "Step": [
+          1.33,
+          0.282,
+          -0.191
+        ],
+        "Entry": [
+          1.81,
+          0,
+          -0.191
+        ],
+        "GripL": [
+          -0.31,
+          1.055,
+          -0.69
+        ],
+        "GripR": [
+          0.31,
+          1.055,
+          -0.69
+        ],
+        "FootL": [
+          -0.2,
+          0.43,
+          -0.42
+        ],
+        "FootR": [
+          0.2,
+          0.43,
+          -0.42
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "driver_seat": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.306,
+          -0.976
+        ],
+        "passenger_bay": [
+          0,
+          0,
+          0
+        ],
+        "handrails": [
+          0,
+          0,
+          0
+        ],
+        "uprights": [
+          0,
+          0,
+          0
+        ],
+        "canopy": [
+          0,
+          0,
+          0
+        ],
+        "chassis": [
+          0,
+          0,
+          0
+        ],
+        "Wheel0": [
+          0,
+          0.306,
+          -0.976
+        ],
+        "Wheel2": [
+          0,
+          0.306,
+          0.492
+        ],
+        "side_wheel": [
+          1.355,
+          0.283,
+          0.262
+        ]
+      },
+      "rig": "sidecar",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -0.976,
+            0.244
+          ],
+          [
+            0,
+            -0.57,
+            0.279
+          ],
+          [
+            0,
+            -0.111,
+            0.261
+          ],
+          [
+            0,
+            0.263,
+            0.22
+          ],
+          [
+            0,
+            0.604,
+            0.211
+          ],
+          [
+            0.551,
+            -0.462,
+            0.235
+          ],
+          [
+            0.551,
+            -0.079,
+            0.235
+          ],
+          [
+            0.551,
+            0.282,
+            0.235
+          ],
+          [
+            0.551,
+            0.616,
+            0.235
+          ],
+          [
+            0.935,
+            -0.462,
+            0.235
+          ],
+          [
+            0.935,
+            -0.079,
+            0.235
+          ],
+          [
+            0.935,
+            0.282,
+            0.235
+          ],
+          [
+            0.935,
+            0.616,
+            0.235
+          ],
+          [
+            1.082,
+            -0.462,
+            0.235
+          ],
+          [
+            1.082,
+            -0.079,
+            0.235
+          ],
+          [
+            1.082,
+            0.282,
+            0.235
+          ],
+          [
+            1.082,
+            0.616,
+            0.235
+          ],
+          [
+            1.333,
+            0.256,
+            0.164
+          ]
+        ],
+        "massKg": 271
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 74484,
+          "url": "fleet/foluo/foluo.meshopt.glb",
+          "plain": "fleet/foluo/foluo.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 17264,
+          "url": "fleet/foluo/foluo.mid.meshopt.glb",
+          "plain": "fleet/foluo/foluo.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 7444,
+          "url": "fleet/foluo/foluo.far.meshopt.glb",
+          "plain": "fleet/foluo/foluo.far.glb"
+        }
+      ]
+    },
+    "fleet_haifu": {
+      "category": "vehicle",
+      "blend": "fleet/haifu/haifu.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "title": "海府路 1988 · 三脚猫",
+      "traffic": false,
+      "bounds": [
+        [
+          -0.43863,
+          -0.001,
+          -1.30534
+        ],
+        [
+          1.44741,
+          1.30163,
+          0.842
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.79,
+          -0.29
+        ],
+        "Passenger0": [
+          0.84,
+          0.714,
+          0.417
+        ],
+        "Step": [
+          1.33,
+          0.282,
+          -0.191
+        ],
+        "Entry": [
+          1.81,
+          0,
+          -0.191
+        ],
+        "GripL": [
+          -0.31,
+          1.055,
+          -0.69
+        ],
+        "GripR": [
+          0.31,
+          1.055,
+          -0.69
+        ],
+        "FootL": [
+          -0.2,
+          0.43,
+          -0.42
+        ],
+        "FootR": [
+          0.2,
+          0.43,
+          -0.42
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "driver_seat": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.306,
+          -0.976
+        ],
+        "passenger_bay": [
+          0,
+          0,
+          0
+        ],
+        "handrails": [
+          0,
+          0,
+          0
+        ],
+        "chassis": [
+          0,
+          0,
+          0
+        ],
+        "Wheel0": [
+          0,
+          0.306,
+          -0.976
+        ],
+        "Wheel2": [
+          0,
+          0.306,
+          0.492
+        ],
+        "side_wheel": [
+          1.355,
+          0.283,
+          0.262
+        ]
+      },
+      "rig": "sidecar",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -0.976,
+            0.244
+          ],
+          [
+            0,
+            -0.57,
+            0.279
+          ],
+          [
+            0,
+            -0.111,
+            0.261
+          ],
+          [
+            0,
+            0.263,
+            0.22
+          ],
+          [
+            0,
+            0.604,
+            0.211
+          ],
+          [
+            0.551,
+            -0.462,
+            0.235
+          ],
+          [
+            0.551,
+            -0.079,
+            0.235
+          ],
+          [
+            0.551,
+            0.282,
+            0.235
+          ],
+          [
+            0.551,
+            0.616,
+            0.235
+          ],
+          [
+            0.935,
+            -0.462,
+            0.235
+          ],
+          [
+            0.935,
+            -0.079,
+            0.235
+          ],
+          [
+            0.935,
+            0.282,
+            0.235
+          ],
+          [
+            0.935,
+            0.616,
+            0.235
+          ],
+          [
+            1.082,
+            -0.462,
+            0.235
+          ],
+          [
+            1.082,
+            -0.079,
+            0.235
+          ],
+          [
+            1.082,
+            0.282,
+            0.235
+          ],
+          [
+            1.082,
+            0.616,
+            0.235
+          ],
+          [
+            1.333,
+            0.256,
+            0.164
+          ]
+        ],
+        "massKg": 241
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 56852,
+          "url": "fleet/haifu/haifu.meshopt.glb",
+          "plain": "fleet/haifu/haifu.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 13366,
+          "url": "fleet/haifu/haifu.mid.meshopt.glb",
+          "plain": "fleet/haifu/haifu.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 5864,
+          "url": "fleet/haifu/haifu.far.meshopt.glb",
+          "plain": "fleet/haifu/haifu.far.glb"
+        }
+      ]
+    },
+    "fleet_jade": {
+      "category": "vehicle",
+      "blend": "fleet/jade/jade.blend",
+      "title": "万城 · 风采青绿",
+      "traffic": false,
+      "bounds": [
+        [
+          -0.767,
+          -0.001,
+          -1.43437
+        ],
+        [
+          0.767,
+          1.87558,
+          1.45
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.79,
+          -0.29
+        ],
+        "Passenger0": [
+          0,
+          0.77,
+          0.99
+        ],
+        "Step": [
+          0.632,
+          0.286,
+          0.451
+        ],
+        "Entry": [
+          1.054,
+          0,
+          0.451
+        ],
+        "GripL": [
+          -0.31,
+          1.055,
+          -0.69
+        ],
+        "GripR": [
+          0.31,
+          1.055,
+          -0.69
+        ],
+        "FootL": [
+          -0.2,
+          0.43,
+          -0.42
+        ],
+        "FootR": [
+          0.2,
+          0.43,
+          -0.42
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "driver_seat": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "passenger_bay": [
+          0,
+          0,
+          0
+        ],
+        "handrails": [
+          0,
+          0,
+          0
+        ],
+        "uprights": [
+          0,
+          0,
+          0
+        ],
+        "chassis": [
+          0,
+          0,
+          0
+        ],
+        "windshield": [
+          0,
+          0,
+          0
+        ],
+        "curtains_optional": [
+          0,
+          0,
+          0
+        ],
+        "canopy": [
+          0,
+          0,
+          0
+        ],
+        "Wheel0": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "Wheel2": [
+          -0.575,
+          0.29,
+          0.73
+        ],
+        "Wheel3": [
+          0.575,
+          0.29,
+          0.73
+        ]
+      },
+      "rig": "delta",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -1.04,
+            0.23
+          ],
+          [
+            0,
+            -0.48,
+            0.32
+          ],
+          [
+            0,
+            0.12,
+            0.68
+          ],
+          [
+            0,
+            0.77,
+            0.7
+          ],
+          [
+            0,
+            1.17,
+            0.43
+          ]
+        ],
+        "massKg": 390
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 76820,
+          "url": "fleet/jade/jade.meshopt.glb",
+          "plain": "fleet/jade/jade.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 18210,
+          "url": "fleet/jade/jade.mid.meshopt.glb",
+          "plain": "fleet/jade/jade.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 8100,
+          "url": "fleet/jade/jade.far.meshopt.glb",
+          "plain": "fleet/jade/jade.far.glb"
+        }
+      ]
+    },
+    "fleet_liangpeng": {
+      "category": "vehicle",
+      "blend": "fleet/liangpeng/liangpeng.blend",
+      "title": "凉棚 · 客运三轮",
+      "traffic": false,
+      "bounds": [
+        [
+          -0.6995,
+          -0.001,
+          -1.43437
+        ],
+        [
+          0.6995,
+          1.87157,
+          1.535
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.79,
+          -0.29
+        ],
+        "Passenger0": [
+          0,
+          0.77,
+          0.99
+        ],
+        "Step": [
+          0.632,
+          0.286,
+          0.451
+        ],
+        "Entry": [
+          1.054,
+          0,
+          0.451
+        ],
+        "GripL": [
+          -0.31,
+          1.055,
+          -0.69
+        ],
+        "GripR": [
+          0.31,
+          1.055,
+          -0.69
+        ],
+        "FootL": [
+          -0.2,
+          0.43,
+          -0.42
+        ],
+        "FootR": [
+          0.2,
+          0.43,
+          -0.42
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "driver_seat": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "passenger_bay": [
+          0,
+          0,
+          0
+        ],
+        "handrails": [
+          0,
+          0,
+          0
+        ],
+        "uprights": [
+          0,
+          0,
+          0
+        ],
+        "canopy": [
+          0,
+          0,
+          0
+        ],
+        "chassis": [
+          0,
+          0,
+          0
+        ],
+        "visor": [
+          0,
+          0,
+          0
+        ],
+        "Wheel0": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "Wheel2": [
+          -0.575,
+          0.29,
+          0.73
+        ],
+        "Wheel3": [
+          0.575,
+          0.29,
+          0.73
+        ]
+      },
+      "rig": "delta",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -1.04,
+            0.23
+          ],
+          [
+            0,
+            -0.48,
+            0.32
+          ],
+          [
+            0,
+            0.12,
+            0.68
+          ],
+          [
+            0,
+            0.77,
+            0.7
+          ],
+          [
+            0,
+            1.17,
+            0.43
+          ]
+        ],
+        "massKg": 390
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 86040,
+          "url": "fleet/liangpeng/liangpeng.meshopt.glb",
+          "plain": "fleet/liangpeng/liangpeng.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 20126,
+          "url": "fleet/liangpeng/liangpeng.mid.meshopt.glb",
+          "plain": "fleet/liangpeng/liangpeng.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 8800,
+          "url": "fleet/liangpeng/liangpeng.far.meshopt.glb",
+          "plain": "fleet/liangpeng/liangpeng.far.glb"
+        }
+      ]
+    },
+    "fleet_scooter": {
+      "category": "vehicle",
+      "blend": "fleet/scooter/scooter.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "title": "踏板通勤电动车",
+      "traffic": true,
+      "bounds": [
+        [
+          -0.43863,
+          -0.0017,
+          -0.89969
+        ],
+        [
+          0.43851,
+          1.363,
+          0.915
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.91,
+          0.22
+        ],
+        "grips0": [
+          0.29,
+          1.1,
+          -0.515
+        ],
+        "grips1": [
+          -0.29,
+          1.1,
+          -0.515
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.255,
+          -0.58
+        ],
+        "Wheel0": [
+          0,
+          0.255,
+          -0.58
+        ],
+        "Wheel1": [
+          0,
+          0.255,
+          0.58
+        ]
+      },
+      "rig": "scooter",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -0.58,
+            0.42
+          ],
+          [
+            0,
+            0.58,
+            0.42
+          ],
+          [
+            0,
+            0,
+            0.42
+          ]
+        ],
+        "massKg": null
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 35688,
+          "url": "fleet/scooter/scooter.meshopt.glb",
+          "plain": "fleet/scooter/scooter.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 8942,
+          "url": "fleet/scooter/scooter.mid.meshopt.glb",
+          "plain": "fleet/scooter/scooter.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 4108,
+          "url": "fleet/scooter/scooter.far.meshopt.glb",
+          "plain": "fleet/scooter/scooter.far.glb"
+        }
+      ]
+    },
+    "fleet_shuttle": {
+      "category": "vehicle",
+      "blend": "fleet/shuttle/shuttle.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "title": "海口 · 8米级纯电公交",
+      "traffic": true,
+      "bounds": [
+        [
+          -1.25,
+          -0.0017,
+          -4.0725
+        ],
+        [
+          1.25,
+          3.2,
+          4.0725
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          -0.713,
+          1.054,
+          -2.938
+        ],
+        "Entry": [
+          1.78,
+          0,
+          -3.32
+        ],
+        "Passenger2": [
+          -0.816,
+          0.882,
+          -1.429
+        ],
+        "Passenger3": [
+          0.841,
+          0.882,
+          -1.429
+        ],
+        "Passenger4": [
+          -0.816,
+          0.882,
+          -0.516
+        ],
+        "Passenger5": [
+          0.841,
+          0.882,
+          -0.516
+        ],
+        "Passenger6": [
+          -0.816,
+          0.882,
+          0.383
+        ],
+        "Passenger7": [
+          -0.816,
+          0.882,
+          1.339
+        ],
+        "Passenger8": [
+          0.841,
+          0.882,
+          1.339
+        ],
+        "Passenger9": [
+          -0.816,
+          0.882,
+          2.285
+        ],
+        "Passenger10": [
+          0.841,
+          0.882,
+          2.285
+        ],
+        "Passenger11": [
+          -0.816,
+          0.882,
+          3.241
+        ],
+        "Passenger12": [
+          0.841,
+          0.882,
+          3.241
+        ],
+        "Passenger0": [
+          0.841,
+          0.882,
+          -1.429
+        ],
+        "Step": [
+          1.14,
+          0.444,
+          -3.32
+        ],
+        "Helm": [
+          -0.713,
+          1.338,
+          -3.238
+        ]
+      },
+      "pivots": {
+        "Chassis": [
+          0,
+          0,
+          0
+        ],
+        "ShuttleDoor0": [
+          1.212,
+          0,
+          -3.32
+        ],
+        "ShuttleDoor1": [
+          1.212,
+          0,
+          0.669
+        ],
+        "Cab": [
+          0,
+          0,
+          0
+        ],
+        "Helm": [
+          -0.713,
+          1.338,
+          -3.238
+        ],
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "Wheel0": [
+          -1.01,
+          0.418,
+          -2.26
+        ],
+        "Wheel1": [
+          1.01,
+          0.418,
+          -2.26
+        ],
+        "Wheel2": [
+          -1.01,
+          0.418,
+          1.94
+        ],
+        "Wheel3": [
+          1.01,
+          0.418,
+          1.94
+        ]
+      },
+      "rig": "bus",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            2.97,
+            1.235
+          ],
+          [
+            0,
+            1.6,
+            1.235
+          ],
+          [
+            0,
+            0,
+            1.235
+          ],
+          [
+            0,
+            -1.6,
+            1.235
+          ],
+          [
+            0,
+            -2.97,
+            1.235
+          ]
+        ],
+        "massKg": 8600
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 87340,
+          "url": "fleet/shuttle/shuttle.meshopt.glb",
+          "plain": "fleet/shuttle/shuttle.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 24201,
+          "url": "fleet/shuttle/shuttle.mid.meshopt.glb",
+          "plain": "fleet/shuttle/shuttle.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 12300,
+          "url": "fleet/shuttle/shuttle.far.meshopt.glb",
+          "plain": "fleet/shuttle/shuttle.far.glb"
+        }
+      ]
+    },
+    "fleet_taxi": {
+      "category": "vehicle",
+      "blend": "fleet/taxi/taxi.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "title": "金色沙滩巡游出租",
+      "traffic": true,
+      "bounds": [
+        [
+          -1.1115,
+          -0.0017,
+          -2.5355
+        ],
+        [
+          1.1115,
+          1.666,
+          2.523
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          -0.365,
+          0.425,
+          0.2
+        ],
+        "Passenger0": [
+          0.365,
+          0.425,
+          0.2
+        ],
+        "Passenger1": [
+          -0.365,
+          0.43,
+          1.05
+        ],
+        "Passenger2": [
+          0,
+          0.43,
+          1.05
+        ],
+        "Passenger3": [
+          0.365,
+          0.43,
+          1.05
+        ],
+        "eye": [
+          -0.365,
+          1.205,
+          0.31
+        ],
+        "wheel": [
+          -0.365,
+          0.925,
+          -0.17
+        ],
+        "ankles0": [
+          -0.454,
+          0.22,
+          -0.463
+        ],
+        "ankles1": [
+          -0.272,
+          0.225,
+          -0.465
+        ],
+        "pedals0": [
+          -0.37,
+          0.17,
+          -0.54
+        ],
+        "pedals1": [
+          -0.265,
+          0.17,
+          -0.55
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "DoorL": [
+          -0.912,
+          0,
+          -0.91
+        ],
+        "DoorR": [
+          0.912,
+          0,
+          -0.91
+        ],
+        "Roof": [
+          0,
+          1.466,
+          0.897
+        ],
+        "Meter": [
+          0,
+          0.889,
+          -0.53
+        ],
+        "Helm": [
+          -0.365,
+          0.925,
+          -0.17
+        ],
+        "Wheel0": [
+          -0.792,
+          0.334,
+          -1.435
+        ],
+        "Wheel1": [
+          0.792,
+          0.334,
+          -1.435
+        ],
+        "Wheel2": [
+          -0.792,
+          0.334,
+          1.436
+        ],
+        "Wheel3": [
+          0.792,
+          0.334,
+          1.436
+        ]
+      },
+      "rig": "taxi",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            0,
+            0.94
+          ],
+          [
+            0,
+            -1.18,
+            0.89
+          ],
+          [
+            0,
+            1.22,
+            0.89
+          ],
+          [
+            0,
+            -1.88,
+            0.7
+          ],
+          [
+            0,
+            1.92,
+            0.7
+          ]
+        ],
+        "massKg": 1500
+      },
+      "wheelRadius": 0.184,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 89096,
+          "url": "fleet/taxi/taxi.meshopt.glb",
+          "plain": "fleet/taxi/taxi.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 30809,
+          "url": "fleet/taxi/taxi.mid.meshopt.glb",
+          "plain": "fleet/taxi/taxi.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 19496,
+          "url": "fleet/taxi/taxi.far.meshopt.glb",
+          "plain": "fleet/taxi/taxi.far.glb"
+        }
+      ]
+    },
+    "fleet_trike": {
+      "category": "vehicle",
+      "blend": "fleet/trike/trike.blend",
+      "title": "蓝棚客货三轮",
+      "traffic": false,
+      "bounds": [
+        [
+          -0.66952,
+          -0.0017,
+          -1.47231
+        ],
+        [
+          0.66952,
+          1.726,
+          1.376
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.79,
+          -0.29
+        ],
+        "Passenger0": [
+          0,
+          0.77,
+          0.99
+        ],
+        "eye": [
+          0,
+          1.38,
+          -0.43
+        ],
+        "wheel": [
+          0,
+          1.055,
+          -0.69
+        ],
+        "ankles0": [
+          -0.2,
+          0.43,
+          -0.42
+        ],
+        "ankles1": [
+          0.2,
+          0.43,
+          -0.42
+        ],
+        "pedals0": [
+          0.2,
+          0.43,
+          -0.42
+        ],
+        "grips0": [
+          0.31,
+          1.055,
+          -0.69
+        ],
+        "grips1": [
+          -0.31,
+          1.055,
+          -0.69
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "Wheel0": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "Wheel2": [
+          -0.575,
+          0.29,
+          0.73
+        ],
+        "Wheel3": [
+          0.575,
+          0.29,
+          0.73
+        ]
+      },
+      "rig": "trike",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -1.04,
+            0.23
+          ],
+          [
+            0,
+            -0.48,
+            0.32
+          ],
+          [
+            0,
+            0.12,
+            0.68
+          ],
+          [
+            0,
+            0.77,
+            0.7
+          ],
+          [
+            0,
+            1.17,
+            0.43
+          ]
+        ],
+        "massKg": 390
+      },
+      "wheelRadius": 0.31,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 39260,
+          "url": "fleet/trike/trike.meshopt.glb",
+          "plain": "fleet/trike/trike.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 10176,
+          "url": "fleet/trike/trike.mid.meshopt.glb",
+          "plain": "fleet/trike/trike.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 4820,
+          "url": "fleet/trike/trike.far.meshopt.glb",
+          "plain": "fleet/trike/trike.far.glb"
+        }
+      ]
+    },
+    "fleet_wancheng": {
+      "category": "vehicle",
+      "blend": "fleet/wancheng/wancheng.blend",
+      "title": "万城 · 风采红",
+      "traffic": false,
+      "bounds": [
+        [
+          -0.767,
+          -0.001,
+          -1.43437
+        ],
+        [
+          0.767,
+          1.87558,
+          1.45
+        ]
+      ],
+      "anchors": {
+        "Seat": [
+          0,
+          0.79,
+          -0.29
+        ],
+        "Passenger0": [
+          0,
+          0.77,
+          0.99
+        ],
+        "Step": [
+          0.632,
+          0.286,
+          0.451
+        ],
+        "Entry": [
+          1.054,
+          0,
+          0.451
+        ],
+        "GripL": [
+          -0.31,
+          1.055,
+          -0.69
+        ],
+        "GripR": [
+          0.31,
+          1.055,
+          -0.69
+        ],
+        "FootL": [
+          -0.2,
+          0.43,
+          -0.42
+        ],
+        "FootR": [
+          0.2,
+          0.43,
+          -0.42
+        ]
+      },
+      "pivots": {
+        "Hull": [
+          0,
+          0,
+          0
+        ],
+        "driver_seat": [
+          0,
+          0,
+          0
+        ],
+        "Fork": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "passenger_bay": [
+          0,
+          0,
+          0
+        ],
+        "handrails": [
+          0,
+          0,
+          0
+        ],
+        "uprights": [
+          0,
+          0,
+          0
+        ],
+        "chassis": [
+          0,
+          0,
+          0
+        ],
+        "windshield": [
+          0,
+          0,
+          0
+        ],
+        "curtains_optional": [
+          0,
+          0,
+          0
+        ],
+        "canopy": [
+          0,
+          0,
+          0
+        ],
+        "Wheel0": [
+          0,
+          0.29,
+          -1.12
+        ],
+        "Wheel2": [
+          -0.575,
+          0.29,
+          0.73
+        ],
+        "Wheel3": [
+          0.575,
+          0.29,
+          0.73
+        ]
+      },
+      "rig": "delta",
+      "collision": {
+        "circlesXZ": [
+          [
+            0,
+            -1.04,
+            0.23
+          ],
+          [
+            0,
+            -0.48,
+            0.32
+          ],
+          [
+            0,
+            0.12,
+            0.68
+          ],
+          [
+            0,
+            0.77,
+            0.7
+          ],
+          [
+            0,
+            1.17,
+            0.43
+          ]
+        ],
+        "massKg": 390
+      },
+      "wheelRadius": 0.19,
+      "lods": [
+        {
+          "distance": 0,
+          "triangles": 76820,
+          "url": "fleet/wancheng/wancheng.meshopt.glb",
+          "plain": "fleet/wancheng/wancheng.glb"
+        },
+        {
+          "distance": 32,
+          "triangles": 18210,
+          "url": "fleet/wancheng/wancheng.mid.meshopt.glb",
+          "plain": "fleet/wancheng/wancheng.mid.glb"
+        },
+        {
+          "distance": 90,
+          "triangles": 8100,
+          "url": "fleet/wancheng/wancheng.far.meshopt.glb",
+          "plain": "fleet/wancheng/wancheng.far.glb"
+        }
+      ]
+    },
+    "street_coconut": {
+      "category": "prop",
+      "blend": "street/coconut/coconut.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "bounds": [
+        [
+          -0.98,
+          0.011,
+          -0.593
+        ],
+        [
+          0.98,
+          2.0675,
+          0.589
+        ]
+      ],
+      "anchors": {},
+      "url": "street/coconut/coconut.glb"
+    },
+    "street_shade": {
+      "category": "prop",
+      "blend": "street/shade/shade.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "bounds": [
+        [
+          -1.19258,
+          0.0,
+          -1.19258
+        ],
+        [
+          1.19258,
+          2.37994,
+          1.19258
+        ]
+      ],
+      "anchors": {},
+      "url": "street/shade/shade.glb"
+    },
+    "street_shelter": {
+      "category": "prop",
+      "blend": "street/shelter/shelter.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "bounds": [
+        [
+          -4.4,
+          -0.001,
+          -1.433
+        ],
+        [
+          4.4,
+          3.063,
+          1.1205
+        ]
+      ],
+      "anchors": {
+        "Seat0": [
+          -2,
+          0.48,
+          0.278
+        ],
+        "Seat1": [
+          -1,
+          0.48,
+          0.278
+        ],
+        "Seat2": [
+          1,
+          0.48,
+          0.278
+        ],
+        "Seat3": [
+          2,
+          0.48,
+          0.278
+        ]
+      },
+      "url": "street/shelter/shelter.glb"
+    },
+    "street_tea": {
+      "category": "prop",
+      "blend": "street/tea/tea.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "bounds": [
+        [
+          -0.99834,
+          -0.0058,
+          -0.99833
+        ],
+        [
+          0.99834,
+          0.81073,
+          0.99833
+        ]
+      ],
+      "anchors": {
+        "Seat0": [
+          0.08631250145531086,
+          0.323,
+          0.7158150264506375
+        ],
+        "Seat1": [
+          0.7158150264506375,
+          0.323,
+          -0.08631250145531089
+        ],
+        "Seat2": [
+          -0.08631250145531084,
+          0.323,
+          -0.7158150264506375
+        ],
+        "Seat3": [
+          -0.7158150264506375,
+          0.323,
+          0.0863125014553108
+        ]
+      },
+      "url": "street/tea/tea.glb"
+    },
+    "street_utility": {
+      "category": "prop",
+      "blend": "street/utility/utility.blend",
+      "auroraNotice": "MIT (Aurora II ledger, existing meshopt or street GLB only)",
+      "bounds": [
+        [
+          -2.713,
+          0.0,
+          -0.35
+        ],
+        [
+          2.611,
+          0.9205,
+          0.35
+        ]
+      ],
+      "anchors": {},
+      "url": "street/utility/utility.glb"
+    }
+  }
+}

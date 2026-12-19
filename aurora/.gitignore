@@ -1,0 +1,4 @@
+node_modules/
+build/reports/
+*.log
+.DS_Store

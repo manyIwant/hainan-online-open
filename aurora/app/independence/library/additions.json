@@ -1,0 +1,170 @@
+{
+  "adult_lin": {
+    "url": "adult/lin/lin.glb",
+    "blend": "adult/lin/lin.blend",
+    "category": "person",
+    "bounds": [
+      [
+        -0.2721,
+        0.012,
+        -0.2
+      ],
+      [
+        0.2721,
+        1.745,
+        0.17
+      ]
+    ],
+    "anchors": {},
+    "rig": "island-1"
+  },
+  "adult_chen": {
+    "url": "adult/chen/chen.glb",
+    "blend": "adult/chen/chen.blend",
+    "category": "person",
+    "bounds": [
+      [
+        -0.3008,
+        0.012,
+        -0.2
+      ],
+      [
+        0.3008,
+        1.745,
+        0.1289
+      ]
+    ],
+    "anchors": {},
+    "rig": "island-1"
+  },
+  "adult_wu": {
+    "url": "adult/wu/wu.glb",
+    "blend": "adult/wu/wu.blend",
+    "category": "person",
+    "bounds": [
+      [
+        -0.2876,
+        0.012,
+        -0.2
+      ],
+      [
+        0.2876,
+        1.745,
+        0.1289
+      ]
+    ],
+    "anchors": {},
+    "rig": "island-1"
+  },
+  "street_areca": {
+    "url": "street/areca/areca.glb",
+    "blend": "street/areca/areca.blend",
+    "category": "prop",
+    "bounds": [
+      [
+        -1.2661,
+        -0.0033,
+        -1.2747
+      ],
+      [
+        1.2736,
+        2.9622,
+        1.2477
+      ]
+    ],
+    "anchors": {},
+    "rig": null
+  },
+  "street_booth": {
+    "url": "street/booth/booth.glb",
+    "blend": "street/booth/booth.blend",
+    "category": "prop",
+    "bounds": [
+      [
+        -0.975,
+        0.0,
+        -0.75
+      ],
+      [
+        0.975,
+        0.96,
+        0.814
+      ]
+    ],
+    "anchors": {
+      "Seat0": [
+        -0.55,
+        0.49,
+        0.57
+      ],
+      "Seat1": [
+        0,
+        0.49,
+        0.57
+      ],
+      "Seat2": [
+        0.55,
+        0.49,
+        0.57
+      ]
+    },
+    "rig": null
+  },
+  "street_shophouse": {
+    "url": "street/shophouse/shophouse.glb",
+    "blend": "street/shophouse/shophouse.blend",
+    "category": "prop",
+    "bounds": [
+      [
+        -2.005,
+        0.0,
+        -0.632
+      ],
+      [
+        2.005,
+        3.28,
+        0.65
+      ]
+    ],
+    "anchors": {},
+    "rig": null
+  },
+  "street_bollards": {
+    "url": "street/bollards/bollards.glb",
+    "blend": "street/bollards/bollards.blend",
+    "category": "prop",
+    "bounds": [
+      [
+        -1.1,
+        0,
+        -0.1
+      ],
+      [
+        1.1,
+        0.75,
+        0.1
+      ]
+    ],
+    "anchors": {},
+    "rig": null
+  },
+  "street_market": {
+    "url": "street/market/market.glb",
+    "blend": "street/market/market.blend",
+    "category": "prop",
+    "bounds": [
+      [
+        -0.619,
+        0.001,
+        -0.279
+      ],
+      [
+        0.619,
+        0.353,
+        0.279
+      ]
+    ],
+    "anchors": {},
+    "rig": null
+  }
+}

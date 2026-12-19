@@ -1,0 +1,835 @@
+{
+  "schema": "aurora-city-v2",
+  "id": "haikou-zhonglou-qilou-1km",
+  "name": "海口钟楼 · 长堤路 · 骑楼老街（1.05 km² 多瓦片实景城区）",
+  "crs": {
+    "originLonLat": [
+      110.3919995,
+      20.0293935
+    ],
+    "localCenterWorld": [
+      -5660.0,
+      -1805.0
+    ],
+    "axis": "+X East, +Y Up, +Z South",
+    "units": "meters"
+  },
+  "worldBounds": {
+    "minX": -512.0,
+    "maxX": 512.0,
+    "minZ": -512.0,
+    "maxZ": 512.0
+  },
+  "tileGrid": {
+    "tileSizeM": 256.0,
+    "gridCountX": 4,
+    "gridCountZ": 4,
+    "totalAreaKm2": 1.049,
+    "preloadRadiusM": 270.0,
+    "unloadRadiusM": 350.0
+  },
+  "waterLevelY": 0.85,
+  "clockTowerLocal": [
+    -68.75,
+    -111.1
+  ],
+  "spawn": {
+    "x": -50.75,
+    "z": -97.6,
+    "yaw": 0.927
+  },
+  "assets": {
+    "haikou_clock_tower": {
+      "url": "/assets/glb/haikou_clock_tower.glb",
+      "category": "landmark",
+      "source": "Aurora II (Dot landmark-references.json)",
+      "license": "MIT",
+      "triangles": [
+        13982
+      ],
+      "lodDistances": [
+        0,
+        320,
+        900
+      ],
+      "castShadow": true
+    },
+    "coconut_palm": {
+      "url": "/assets/glb/coconut_palm_lod0.glb",
+      "lods": [
+        {
+          "url": "/assets/glb/coconut_palm_lod0.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/glb/coconut_palm_lod1.glb",
+          "distance": 95
+        }
+      ],
+      "category": "vegetation",
+      "source": "Aurora II Botanical Flora",
+      "license": "MIT",
+      "triangles": [
+        5114,
+        1412
+      ],
+      "lodDistances": [
+        0,
+        95,
+        360
+      ],
+      "castShadow": true
+    },
+    "banyan_tree": {
+      "url": "/assets/glb/banyan_tree_lod0.glb",
+      "lods": [
+        {
+          "url": "/assets/glb/banyan_tree_lod0.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/glb/banyan_tree_lod1.glb",
+          "distance": 105
+        }
+      ],
+      "category": "vegetation",
+      "source": "Aurora II Botanical Flora",
+      "license": "MIT",
+      "triangles": [
+        4763,
+        1800
+      ],
+      "lodDistances": [
+        0,
+        105,
+        380
+      ],
+      "castShadow": true
+    },
+    "street_lamp_classic": {
+      "url": "/assets/glb/street_lamp_classic.glb",
+      "category": "street_light",
+      "source": "Aurora II Street Kit",
+      "license": "MIT",
+      "triangles": [
+        1086
+      ],
+      "lodDistances": [
+        0,
+        140,
+        260
+      ],
+      "castShadow": false
+    },
+    "fleet_taxi": {
+      "url": "/assets/fleet/taxi/taxi.meshopt.glb",
+      "lods": [
+        {
+          "url": "/assets/fleet/taxi/taxi.meshopt.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/fleet/taxi/taxi.mid.meshopt.glb",
+          "distance": 28
+        },
+        {
+          "url": "/assets/fleet/taxi/taxi.far.meshopt.glb",
+          "distance": 75
+        }
+      ],
+      "category": "vehicle",
+      "source": "Codex assets/haikou-fleet (7029620)",
+      "license": "MIT",
+      "triangles": [
+        89096,
+        30809,
+        19496
+      ],
+      "lodDistances": [
+        0,
+        28,
+        185
+      ],
+      "castShadow": true
+    },
+    "fleet_family": {
+      "url": "/assets/fleet/family/family.meshopt.glb",
+      "lods": [
+        {
+          "url": "/assets/fleet/family/family.meshopt.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/fleet/family/family.mid.meshopt.glb",
+          "distance": 28
+        },
+        {
+          "url": "/assets/fleet/family/family.far.meshopt.glb",
+          "distance": 75
+        }
+      ],
+      "category": "vehicle",
+      "source": "Codex assets/haikou-fleet (7029620)",
+      "license": "MIT",
+      "triangles": [
+        78428,
+        27490,
+        17640
+      ],
+      "lodDistances": [
+        0,
+        28,
+        185
+      ],
+      "castShadow": true
+    },
+    "fleet_shuttle": {
+      "url": "/assets/fleet/shuttle/shuttle.meshopt.glb",
+      "lods": [
+        {
+          "url": "/assets/fleet/shuttle/shuttle.meshopt.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/fleet/shuttle/shuttle.mid.meshopt.glb",
+          "distance": 35
+        },
+        {
+          "url": "/assets/fleet/shuttle/shuttle.far.meshopt.glb",
+          "distance": 90
+        }
+      ],
+      "category": "vehicle",
+      "source": "Codex assets/haikou-fleet (7029620)",
+      "license": "MIT",
+      "triangles": [
+        87340,
+        24201,
+        12300
+      ],
+      "lodDistances": [
+        0,
+        35,
+        220
+      ],
+      "castShadow": true
+    },
+    "fleet_scooter": {
+      "url": "/assets/fleet/scooter/scooter.meshopt.glb",
+      "lods": [
+        {
+          "url": "/assets/fleet/scooter/scooter.meshopt.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/fleet/scooter/scooter.mid.meshopt.glb",
+          "distance": 22
+        },
+        {
+          "url": "/assets/fleet/scooter/scooter.far.meshopt.glb",
+          "distance": 60
+        }
+      ],
+      "category": "vehicle",
+      "source": "Codex assets/haikou-fleet (7029620)",
+      "license": "MIT",
+      "triangles": [
+        35688,
+        8942,
+        4108
+      ],
+      "lodDistances": [
+        0,
+        22,
+        140
+      ],
+      "castShadow": true
+    },
+    "fleet_delivery": {
+      "url": "/assets/fleet/delivery/delivery.meshopt.glb",
+      "lods": [
+        {
+          "url": "/assets/fleet/delivery/delivery.meshopt.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/fleet/delivery/delivery.mid.meshopt.glb",
+          "distance": 26
+        },
+        {
+          "url": "/assets/fleet/delivery/delivery.far.meshopt.glb",
+          "distance": 70
+        }
+      ],
+      "category": "vehicle",
+      "source": "Codex assets/haikou-fleet (7029620)",
+      "license": "MIT",
+      "triangles": [
+        87768,
+        20631,
+        9072
+      ],
+      "lodDistances": [
+        0,
+        26,
+        165
+      ],
+      "castShadow": true
+    },
+    "fleet_haifu": {
+      "url": "/assets/fleet/haifu/haifu.meshopt.glb",
+      "lods": [
+        {
+          "url": "/assets/fleet/haifu/haifu.meshopt.glb",
+          "distance": 0
+        },
+        {
+          "url": "/assets/fleet/haifu/haifu.mid.meshopt.glb",
+          "distance": 26
+        },
+        {
+          "url": "/assets/fleet/haifu/haifu.far.meshopt.glb",
+          "distance": 70
+        }
+      ],
+      "category": "vehicle",
+      "source": "Codex assets/haikou-fleet (7029620)",
+      "license": "MIT",
+      "triangles": [
+        56852,
+        13366,
+        5864
+      ],
+      "lodDistances": [
+        0,
+        26,
+        165
+      ],
+      "castShadow": true
+    },
+    "street_shelter": {
+      "url": "/assets/fleet/street/shelter.glb",
+      "category": "prop",
+      "source": "Codex assets/haikou-fleet street kit (7029620)",
+      "license": "MIT",
+      "triangles": [
+        21652
+      ],
+      "lodDistances": [
+        0,
+        120,
+        240
+      ],
+      "castShadow": true
+    },
+    "street_tea": {
+      "url": "/assets/fleet/street/tea.glb",
+      "category": "prop",
+      "source": "Codex assets/haikou-fleet street kit (7029620)",
+      "license": "MIT",
+      "triangles": [
+        20856
+      ],
+      "lodDistances": [
+        0,
+        95,
+        180
+      ],
+      "castShadow": false
+    },
+    "street_coconut": {
+      "url": "/assets/fleet/street/coconut.glb",
+      "category": "prop",
+      "source": "Codex assets/haikou-fleet street kit (7029620)",
+      "license": "MIT",
+      "triangles": [
+        21028
+      ],
+      "lodDistances": [
+        0,
+        95,
+        180
+      ],
+      "castShadow": true
+    },
+    "street_shade": {
+      "url": "/assets/fleet/street/shade.glb",
+      "category": "prop",
+      "source": "Codex assets/haikou-fleet street kit (7029620)",
+      "license": "MIT",
+      "triangles": [
+        1952
+      ],
+      "lodDistances": [
+        0,
+        95,
+        180
+      ],
+      "castShadow": true
+    },
+    "street_utility": {
+      "url": "/assets/fleet/street/utility.glb",
+      "category": "prop",
+      "source": "Codex assets/haikou-fleet street kit (7029620)",
+      "license": "MIT",
+      "triangles": [
+        5392
+      ],
+      "lodDistances": [
+        0,
+        85,
+        160
+      ],
+      "castShadow": false
+    }
+  },
+  "tiles": [
+    {
+      "id": "tile_0_0",
+      "tx": 0,
+      "tz": 0,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_0_0.aurora.json",
+      "bounds": {
+        "minX": -512.0,
+        "maxX": -256.0,
+        "minZ": -512.0,
+        "maxZ": -256.0
+      },
+      "bytes": 15778,
+      "counts": {
+        "buildings": 10,
+        "qilouArcades": 0,
+        "roads": 6,
+        "vegetation": 2,
+        "vehicles": 1,
+        "streetLights": 3,
+        "props": 0
+      }
+    },
+    {
+      "id": "tile_0_1",
+      "tx": 0,
+      "tz": 1,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_0_1.aurora.json",
+      "bounds": {
+        "minX": -512.0,
+        "maxX": -256.0,
+        "minZ": -256.0,
+        "maxZ": 0.0
+      },
+      "bytes": 10150,
+      "counts": {
+        "buildings": 0,
+        "qilouArcades": 0,
+        "roads": 3,
+        "vegetation": 18,
+        "vehicles": 1,
+        "streetLights": 2,
+        "props": 0
+      }
+    },
+    {
+      "id": "tile_0_2",
+      "tx": 0,
+      "tz": 2,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_0_2.aurora.json",
+      "bounds": {
+        "minX": -512.0,
+        "maxX": -256.0,
+        "minZ": 0.0,
+        "maxZ": 256.0
+      },
+      "bytes": 50631,
+      "counts": {
+        "buildings": 81,
+        "qilouArcades": 29,
+        "roads": 9,
+        "vegetation": 38,
+        "vehicles": 25,
+        "streetLights": 22,
+        "props": 8
+      }
+    },
+    {
+      "id": "tile_0_3",
+      "tx": 0,
+      "tz": 3,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_0_3.aurora.json",
+      "bounds": {
+        "minX": -512.0,
+        "maxX": -256.0,
+        "minZ": 256.0,
+        "maxZ": 512.0
+      },
+      "bytes": 44122,
+      "counts": {
+        "buildings": 87,
+        "qilouArcades": 21,
+        "roads": 6,
+        "vegetation": 6,
+        "vehicles": 2,
+        "streetLights": 0,
+        "props": 0
+      }
+    },
+    {
+      "id": "tile_1_0",
+      "tx": 1,
+      "tz": 0,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_1_0.aurora.json",
+      "bounds": {
+        "minX": -256.0,
+        "maxX": 0.0,
+        "minZ": -512.0,
+        "maxZ": -256.0
+      },
+      "bytes": 16197,
+      "counts": {
+        "buildings": 6,
+        "qilouArcades": 0,
+        "roads": 2,
+        "vegetation": 7,
+        "vehicles": 4,
+        "streetLights": 6,
+        "props": 1
+      }
+    },
+    {
+      "id": "tile_1_1",
+      "tx": 1,
+      "tz": 1,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_1_1.aurora.json",
+      "bounds": {
+        "minX": -256.0,
+        "maxX": 0.0,
+        "minZ": -256.0,
+        "maxZ": 0.0
+      },
+      "bytes": 16966,
+      "counts": {
+        "buildings": 1,
+        "qilouArcades": 0,
+        "roads": 7,
+        "vegetation": 34,
+        "vehicles": 14,
+        "streetLights": 14,
+        "props": 8
+      }
+    },
+    {
+      "id": "tile_1_2",
+      "tx": 1,
+      "tz": 2,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_1_2.aurora.json",
+      "bounds": {
+        "minX": -256.0,
+        "maxX": 0.0,
+        "minZ": 0.0,
+        "maxZ": 256.0
+      },
+      "bytes": 59008,
+      "counts": {
+        "buildings": 118,
+        "qilouArcades": 117,
+        "roads": 12,
+        "vegetation": 16,
+        "vehicles": 7,
+        "streetLights": 9,
+        "props": 5
+      }
+    },
+    {
+      "id": "tile_1_3",
+      "tx": 1,
+      "tz": 3,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_1_3.aurora.json",
+      "bounds": {
+        "minX": -256.0,
+        "maxX": 0.0,
+        "minZ": 256.0,
+        "maxZ": 512.0
+      },
+      "bytes": 50049,
+      "counts": {
+        "buildings": 106,
+        "qilouArcades": 80,
+        "roads": 6,
+        "vegetation": 2,
+        "vehicles": 2,
+        "streetLights": 0,
+        "props": 0
+      }
+    },
+    {
+      "id": "tile_2_0",
+      "tx": 2,
+      "tz": 0,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_2_0.aurora.json",
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 256.0,
+        "minZ": -512.0,
+        "maxZ": -256.0
+      },
+      "bytes": 18983,
+      "counts": {
+        "buildings": 5,
+        "qilouArcades": 0,
+        "roads": 13,
+        "vegetation": 20,
+        "vehicles": 16,
+        "streetLights": 14,
+        "props": 5
+      }
+    },
+    {
+      "id": "tile_2_1",
+      "tx": 2,
+      "tz": 1,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_2_1.aurora.json",
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 256.0,
+        "minZ": -256.0,
+        "maxZ": 0.0
+      },
+      "bytes": 15771,
+      "counts": {
+        "buildings": 3,
+        "qilouArcades": 3,
+        "roads": 10,
+        "vegetation": 28,
+        "vehicles": 7,
+        "streetLights": 10,
+        "props": 3
+      }
+    },
+    {
+      "id": "tile_2_2",
+      "tx": 2,
+      "tz": 2,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_2_2.aurora.json",
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 256.0,
+        "minZ": 0.0,
+        "maxZ": 256.0
+      },
+      "bytes": 57219,
+      "counts": {
+        "buildings": 123,
+        "qilouArcades": 123,
+        "roads": 4,
+        "vegetation": 7,
+        "vehicles": 6,
+        "streetLights": 8,
+        "props": 3
+      }
+    },
+    {
+      "id": "tile_2_3",
+      "tx": 2,
+      "tz": 3,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_2_3.aurora.json",
+      "bounds": {
+        "minX": 0.0,
+        "maxX": 256.0,
+        "minZ": 256.0,
+        "maxZ": 512.0
+      },
+      "bytes": 52288,
+      "counts": {
+        "buildings": 107,
+        "qilouArcades": 40,
+        "roads": 7,
+        "vegetation": 10,
+        "vehicles": 10,
+        "streetLights": 4,
+        "props": 3
+      }
+    },
+    {
+      "id": "tile_3_0",
+      "tx": 3,
+      "tz": 0,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_3_0.aurora.json",
+      "bounds": {
+        "minX": 256.0,
+        "maxX": 512.0,
+        "minZ": -512.0,
+        "maxZ": -256.0
+      },
+      "bytes": 15289,
+      "counts": {
+        "buildings": 5,
+        "qilouArcades": 0,
+        "roads": 5,
+        "vegetation": 19,
+        "vehicles": 6,
+        "streetLights": 12,
+        "props": 1
+      }
+    },
+    {
+      "id": "tile_3_1",
+      "tx": 3,
+      "tz": 1,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_3_1.aurora.json",
+      "bounds": {
+        "minX": 256.0,
+        "maxX": 512.0,
+        "minZ": -256.0,
+        "maxZ": 0.0
+      },
+      "bytes": 13395,
+      "counts": {
+        "buildings": 2,
+        "qilouArcades": 0,
+        "roads": 8,
+        "vegetation": 19,
+        "vehicles": 5,
+        "streetLights": 7,
+        "props": 2
+      }
+    },
+    {
+      "id": "tile_3_2",
+      "tx": 3,
+      "tz": 2,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_3_2.aurora.json",
+      "bounds": {
+        "minX": 256.0,
+        "maxX": 512.0,
+        "minZ": 0.0,
+        "maxZ": 256.0
+      },
+      "bytes": 41986,
+      "counts": {
+        "buildings": 80,
+        "qilouArcades": 24,
+        "roads": 6,
+        "vegetation": 13,
+        "vehicles": 7,
+        "streetLights": 8,
+        "props": 3
+      }
+    },
+    {
+      "id": "tile_3_3",
+      "tx": 3,
+      "tz": 3,
+      "url": "/assets/scenes/haikou-1km/tiles/tile_3_3.aurora.json",
+      "bounds": {
+        "minX": 256.0,
+        "maxX": 512.0,
+        "minZ": 256.0,
+        "maxZ": 512.0
+      },
+      "bytes": 74599,
+      "counts": {
+        "buildings": 170,
+        "qilouArcades": 10,
+        "roads": 3,
+        "vegetation": 5,
+        "vehicles": 5,
+        "streetLights": 4,
+        "props": 0
+      }
+    }
+  ],
+  "totals": {
+    "buildings": 904,
+    "qilouArcades": 447,
+    "roads": 107,
+    "vegetation": 244,
+    "vehicles": 118,
+    "streetLights": 123,
+    "props": 42
+  },
+  "cameraPresets": [
+    {
+      "id": "hero_waterfront",
+      "name": "钟楼滨海大道 · 固定机位",
+      "pos": [
+        -112.75,
+        6.8,
+        -95.1
+      ],
+      "target": [
+        -62.75,
+        11.5,
+        -109.1
+      ],
+      "fov": 46
+    },
+    {
+      "id": "dot_clock_photo_match",
+      "name": "Dot 实拍机位对照 · 钟楼正面",
+      "pos": [
+        -52.36,
+        2.8,
+        -43.96
+      ],
+      "target": [
+        -68.75,
+        12.8,
+        -111.1
+      ],
+      "fov": 44,
+      "photoReference": {
+        "source": "Dot data/haikou/reality8-visual/batch04/clock-registration.json",
+        "cameraLonLat": [
+          110.337381,
+          20.046003
+        ],
+        "distanceM": 69.1,
+        "trueHeadingDeg": 346.28
+      }
+    },
+    {
+      "id": "fleet_street_closeup",
+      "name": "长堤路车队与街景特写",
+      "pos": [
+        -64.75,
+        2.5,
+        -83.1
+      ],
+      "target": [
+        -53.75,
+        2.0,
+        -99.1
+      ],
+      "fov": 42
+    },
+    {
+      "id": "qilou_arcade",
+      "name": "骑楼老街 · 柱廊与商铺",
+      "pos": [
+        16.0,
+        3.2,
+        91.0
+      ],
+      "target": [
+        82.0,
+        5.2,
+        68.8
+      ],
+      "fov": 48
+    },
+    {
+      "id": "aerial_1km",
+      "name": "1 km² 连续城区俯瞰",
+      "pos": [
+        -190.0,
+        128.0,
+        -240.0
+      ],
+      "target": [
+        10.0,
+        8.0,
+        35.0
+      ],
+      "fov": 48
+    }
+  ]
+}

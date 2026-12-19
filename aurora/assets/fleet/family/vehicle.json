@@ -1,0 +1,246 @@
+{
+  "title": "雾蓝微型家用车",
+  "slot": "car",
+  "axes": "metres +Y up -Z forward +X right",
+  "bounds": [
+    [
+      -0.9535,
+      -0.0017,
+      -1.58282
+    ],
+    [
+      0.9535,
+      1.594,
+      1.546
+    ]
+  ],
+  "driver": {
+    "seat": [
+      -0.37,
+      0.66,
+      0.12
+    ],
+    "eye": [
+      -0.37,
+      1.16,
+      0.1
+    ],
+    "wheel": [
+      -0.37,
+      0.93,
+      -0.22
+    ],
+    "wheelRadius": 0.17,
+    "wheelTilt": -0.45,
+    "wheelTurn": 0.9,
+    "fullLock": 0.62,
+    "ankles": [
+      [
+        -0.47,
+        0.37,
+        -0.38
+      ],
+      [
+        -0.27,
+        0.37,
+        -0.38
+      ]
+    ],
+    "pedals": [
+      [
+        -0.36,
+        0.34,
+        -0.47
+      ],
+      [
+        -0.26,
+        0.34,
+        -0.47
+      ]
+    ],
+    "recline": -0.12
+  },
+  "passengers": [
+    [
+      0.37,
+      0.66,
+      0.12
+    ]
+  ],
+  "pivots": {
+    "Hull": [
+      0,
+      0,
+      0
+    ],
+    "DoorL": [
+      -0.754,
+      0,
+      -0.54
+    ],
+    "DoorR": [
+      0.754,
+      0,
+      -0.54
+    ],
+    "Roof": [
+      0,
+      1.566,
+      0.971
+    ],
+    "Helm": [
+      -0.37,
+      0.93,
+      -0.22
+    ],
+    "Wheel0": [
+      -0.62,
+      0.262,
+      -1
+    ],
+    "Wheel1": [
+      0.62,
+      0.262,
+      -1
+    ],
+    "Wheel2": [
+      -0.62,
+      0.262,
+      1
+    ],
+    "Wheel3": [
+      0.62,
+      0.262,
+      1
+    ]
+  },
+  "lod": [
+    {
+      "file": "family.glb",
+      "triangles": 78428,
+      "bytes": 2027268,
+      "gzip": 499690,
+      "transport": {
+        "file": "family.meshopt.glb",
+        "bytes": 656536,
+        "gzip": 148354,
+        "maxAxisError": 0
+      }
+    },
+    {
+      "file": "family.mid.glb",
+      "bytes": 1034120,
+      "gzip": 232716,
+      "triangles": 27490,
+      "transport": {
+        "file": "family.mid.meshopt.glb",
+        "bytes": 238392,
+        "gzip": 84511,
+        "maxAxisError": 0
+      }
+    },
+    {
+      "file": "family.far.glb",
+      "triangles": 17640,
+      "bytes": 1116436,
+      "gzip": 182631,
+      "transport": {
+        "file": "family.far.meshopt.glb",
+        "bytes": 311008,
+        "gzip": 84467,
+        "maxAxisError": 0
+      }
+    }
+  ],
+  "collision": {
+    "mass": 925,
+    "circles": [
+      [
+        0,
+        0.74
+      ],
+      [
+        1,
+        0.7
+      ],
+      [
+        -1,
+        0.7
+      ],
+      [
+        1.38,
+        0.55
+      ],
+      [
+        -1.4,
+        0.55
+      ]
+    ],
+    "entryPoint": [
+      0,
+      0,
+      0
+    ],
+    "entryRadius": 3.2,
+    "exitSide": 1.35,
+    "spacingMax": 0.45,
+    "source": "native",
+    "slot": "car",
+    "axlesZ": [
+      -1,
+      1
+    ],
+    "wheelRadius": 0.262,
+    "trackHalf": 0.62,
+    "contacts": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "anchors": {
+    "Seat": [
+      -0.37,
+      0.66,
+      0.12
+    ],
+    "Passenger0": [
+      0.37,
+      0.66,
+      0.12
+    ],
+    "eye": [
+      -0.37,
+      1.16,
+      0.1
+    ],
+    "wheel": [
+      -0.37,
+      0.93,
+      -0.22
+    ],
+    "ankles0": [
+      -0.47,
+      0.37,
+      -0.38
+    ],
+    "ankles1": [
+      -0.27,
+      0.37,
+      -0.38
+    ],
+    "pedals0": [
+      -0.36,
+      0.34,
+      -0.47
+    ],
+    "pedals1": [
+      -0.26,
+      0.34,
+      -0.47
+    ]
+  },
+  "traffic": true,
+  "measured": false
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="data:," /><title>长堤路接客 · 海口行车手记</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/webgpu": "/node_modules/three/build/three.webgpu.js",
+        "three/tsl": "/node_modules/three/build/three.tsl.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font: 14px system-ui;
+      color: #f4efde;
+      background: #173934;
+      overflow: hidden;
+    }
+    main {
+      position: absolute;
+      inset: 0;
+    }
+    header,
+    footer,
+    aside {
+      position: absolute;
+      background: #092c29e8;
+      box-shadow: 0 5px 26px #092c2926;
+      border-radius: 13px;
+      padding: 15px 19px;
+      backdrop-filter: blur(10px);
+    }
+    header {
+      left: 24px;
+      top: 22px;
+      min-width: 278px;
+      border-left: 4px solid #ffc46a;
+    }
+    small {
+      color: #9edacd;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    h1 {
+      margin: 7px 0;
+      font-size: 23px;
+      letter-spacing: 1px;
+    }
+    #status {
+      color: #ffdb96;
+    }
+    aside {
+      right: 24px;
+      top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    b {
+      font: 600 22px ui-monospace;
+      color: #ffd292;
+    }
+    footer {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 22px;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    kbd {
+      font: 600 12px system-ui;
+      border: 1px solid #77988e;
+      border-radius: 5px;
+      padding: 2px 6px;
+      margin: 0 4px 0 10px;
+    }
+    select {
+      max-width: 216px;
+      color: inherit;
+      background: #14463d;
+      border: 1px solid #75948d;
+      border-radius: 6px;
+      padding: 6px;
+    }
+    address {
+      position: absolute;
+      bottom: 4px;
+      right: 8px;
+      color: white;
+      text-shadow: 0 1px 3px black;
+      font: 10px system-ui;
+    }
+    a {
+      color: inherit;
+    }
+    @media (max-width: 980px) {
+      footer {
+        width: 94%;
+        line-height: 2.1;
+        white-space: normal;
+        text-align: center;
+        padding: 6px;
+      }
+      aside {
+        right: 10px;
+        top: 10px;
+        display: grid;
+        gap: 5px;
+      }
+      header {
+        left: 10px;
+        top: 10px;
+        min-width: 0;
+      }
+      select {
+        max-width: 160px;
+      }
+    }
+  </style>
+  <main></main>
+  <header>
+    <small>海口行车手记　/　长堤路</small>
+    <h1 id="job">正在装载街区…</h1>
+    <div id="status">AURORA　·　独立车队</div>
+  </header>
+  <aside>
+    <select aria-label="选择车型"></select
+    ><span><b id="speed">0</b> km/h</span><b id="cash">¥0</b>
+  </aside>
+  <footer>
+    <kbd>W S</kbd>前进倒车 <kbd>A D</kbd>转向 <kbd>空格</kbd>刹车
+    <kbd>F</kbd>接单 <kbd>E</kbd>上下车 <kbd>Shift</kbd>跑步 <kbd>L</kbd>灯光
+    <kbd>C</kbd>视角 <kbd>N</kbd>换人 <kbd>R</kbd>复位
+  </footer>
+  <address>
+    <a href="https://www.openstreetmap.org/copyright"
+      >© OpenStreetMap contributors</a
+    >
+    · 3D-GloBFP · Copernicus / ESA
+  </address>
+  <script type="module" src="./main.js"></script>
+</html>
