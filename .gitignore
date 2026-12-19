@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+node_modules/
+build/
+dist/
+.DS_Store
+*.private.zip
