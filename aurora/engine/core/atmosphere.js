@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { IWeatherController } from '../interfaces/contracts.js';
 import {AuthorizedWeather,solarAngles,lunarAngles} from './authorizedWeather.js';
+import {applyNativeLumen} from './nativeLumenBridge.js';
 
 export const MOOD_PRESETS = {
   dawn: {
@@ -324,6 +325,7 @@ export class AuroraAtmosphere extends IWeatherController {
     this.fog.density = p.fogDensity;
 
     this.renderer.toneMappingExposure = p.exposure;
+    if(this.authorizedWeather)applyNativeLumen(this);
     this._bakeIBL();
     this._notify();
   }
@@ -395,6 +397,7 @@ export class AuroraAtmosphere extends IWeatherController {
     this.fog.color.copy(fogCol);
     this.fog.density = this.state.fogDensity;
     this.renderer.toneMappingExposure = this.state.exposure;
+    if(this.authorizedWeather)applyNativeLumen(this);
     this._bakeIBL();
     this._notify();
   }

@@ -96,6 +96,24 @@ class AuroraIIArchitectureTests(unittest.TestCase):
         """
         subprocess.check_call(["node","--input-type=module","-e",script],cwd=AURORA.parent)
 
+    def test_native_lumen_source_and_photometry(self):
+        vendor = AURORA / "engine/vendor/native-lumen"
+        manifest = json.loads((vendor / "provenance.json").read_text())
+        for f in manifest["files"]:
+            self.assertEqual(hashlib.sha256((vendor / f["file"]).read_bytes()).hexdigest(), f["sha256"])
+        script = """
+        import assert from 'node:assert/strict';
+        import {skyBodies} from './aurora/engine/vendor/native-lumen/solar.js';
+        import {lightState,exposureFromLux} from './aurora/engine/vendor/native-lumen/physicalSky.js';
+        const {sun,moon}=skyBodies({year:2026,month:12,day:19},12.5);
+        const args={sunDir:sun.dir,moonDir:moon.dir,moonIllum:moon.illumination,cloudCover:.4,haze:2.1};
+        const clear=lightState({...args,rain:0}),wet=lightState({...args,rain:.7});
+        assert(sun.elevation>40 && sun.elevation<55);
+        assert(clear.sunLux>wet.sunLux && wet.sunLux>0);
+        assert(Number.isFinite(exposureFromLux(wet.keyLux).exposure));
+        """
+        subprocess.check_call(["node","--input-type=module","-e",script],cwd=AURORA.parent)
+
     def test_multi_tile_1km_world_manifest_and_tiles(self):
         """Verify 1.05 km² (4×4×256m) multi-tile Haikou world extracted directly from Dot GIS database."""
         world_p = AURORA / "assets/scenes/haikou-1km/world.aurora.json"
