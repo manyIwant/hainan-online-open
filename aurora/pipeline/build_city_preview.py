@@ -1,5 +1,5 @@
 """Build an original Aurora large-area preview from separately licensed source layers."""
-import collections, gzip, json, math, pathlib, struct, hashlib, re
+import collections, gzip, json, math, pathlib, struct, hashlib, re, shutil
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 S=ROOT/'city-sources'; OUT=ROOT/'assets/scenes/haikou-city'; CORE=ROOT/'assets/scenes/haikou-1km'
 LON,LAT=110.3919995,20.0293935
@@ -98,6 +98,19 @@ for i in range(-HALF//SIZE,HALF//SIZE):
   data=dict(schema='aurora-city-tile-v2',id=name,tx=i,tz=j,bounds=b,terrain=dict(minX=b['minX'],minZ=b['minZ'],cellSize=SIZE/(N-1),nx=N,nz=N,heights=heights),hasSeawall=False,buildings=buildings[t],roads=roads[t],compounds=[],vegetation=[],vehicles=[],streetLights=[],props=[])
   p=OUT/'tiles'/f'{name}.aurora.json';dump(p,data)
   tiles.append(dict(id=name,tx=i,tz=j,url=f'/assets/scenes/haikou-city/tiles/{name}.aurora.json',bounds=b,bytes=p.stat().st_size,counts=dict(buildings=len(data['buildings']),roads=len(data['roads']),qilouArcades=0,vegetation=0,vehicles=0,streetLights=0,props=0)))
+# Geo anchors from the original project's ICONS R4 placement manifest;
+# only original model bytes are reused, not its engine or native collisions.
+modelroot=ROOT.parent/'project-icons-claude/materials/applied'
+landmarks=[]
+for ident,label,anchor,near,far,nearR,farR in [
+ ('bridge','世纪大桥',(110.3153886,20.0526358),'century-bridge.glb','century-bridge-far.glb',1400,2800),
+ ('sky','天空之山',(110.30249455,20.0601168),'sky-mountain-lod0.glb','sky-mountain-lod2.glb',440,1250),
+ ('clock','海口钟楼',(110.33722425,20.04660615),'clock.glb','clock-lod2.glb',265,850)]:
+ x,z=local(anchor);y=0.001 if ident=='bridge' else ground(x,z)+0.08
+ for fn in (near,far):
+  dest=OUT/'landmarks'/fn;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(modelroot/ident/'game'/fn,dest)
+ landmarks.append(dict(id=ident,name=label,x=x,y=y,z=z,near=near,far=far,nearRadius=nearR,farRadius=farR,collision='visual_only'))
+world['landmarks']=landmarks
 world['tiles']=tiles;world['totals']={k:sum(t['counts'].get(k,0) for t in tiles) for k in ('buildings','roads','qilouArcades','vegetation','vehicles','streetLights','props')}
 world['sourceNotes']={'buildings':'3D-GloBFP CC BY 4.0, modeled 2020 heights; simplified exteriors and inferred colors','roads':'OSM ODbL 1.0, inferred widths; bridge/tunnel segments excluded','terrain':'Copernicus DSM EGM2008, visual approximation; missing samples use zero; core boundary blended','coveredRectangleNotAdministrativeBoundary':True,'unknownTerrainSamples':unknown,'sourceBuildingCandidates':source_count,'newBuildings':count_b,'newRoadSourceIds':len(road_ids)}
 dump(OUT/'world.aurora.json',world)

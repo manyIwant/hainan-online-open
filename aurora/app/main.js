@@ -8,6 +8,7 @@
  *   - AuroraCollisionWorld (exact building polygons, walkable colonnades, CCD swept motion, steps/slopes)
  */
 import * as THREE from 'three';
+import { mountCityLandmarks } from '../engine/world/cityLandmarks.js';
 import { AuroraRenderer } from '../engine/core/renderer.js';
 import { AuroraAtmosphere, MOOD_PRESETS } from '../engine/core/atmosphere.js';
 import { AuroraOcean } from '../engine/core/ocean.js';
@@ -83,8 +84,13 @@ async function boot() {
   loadingStatus.textContent = cityPreview ? '正在加载海口城市开发预览…' : '正在加载 1.05 km² 多瓦片海口城区…';
   const worldData = await streamer.initWorld(cityPreview ? '/assets/scenes/haikou-city/world.aurora.json' : '/assets/scenes/haikou-1km/world.aurora.json');
   document.getElementById('scene-title').textContent = worldData.name;
+  const cityLandmarks = cityPreview ? await mountCityLandmarks(auroraRenderer.scene, worldData) : null;
   if (cityPreview) { ocean.mesh.position.set(0, worldData.waterLevelY, 0); ocean.mesh.scale.set(15, 1, 30); }
 
+  if (cityPreview) for (const lm of worldData.landmarks || []) {
+    const far = lm.id === 'bridge' ? 420 : 130;
+    worldData.cameraPresets.push({id:'landmark_'+lm.id,name:lm.name,pos:[lm.x-far,lm.y+40,lm.z+far],target:[lm.x,lm.y+(lm.id==='bridge'?42:12),lm.z],fov:45});
+  }
   // Build camera preset buttons + Free-Roam button
   const presetsById = new Map();
   for (const preset of worldData.cameraPresets) {
@@ -152,6 +158,7 @@ async function boot() {
     const p = presetsById.get(camId) || worldData.cameraPresets[0];
     controller.applyPreset(p);
     await streamer.streamAround(p.pos[0], p.pos[2], { awaitAll: true });
+    cityLandmarks?.update(auroraRenderer.camera);
     instanced.update(0, auroraRenderer.camera, collision);
     for (const b of cameraBar.querySelectorAll('button')) {
       b.classList.toggle('active', b.dataset.cam === p.id);
@@ -167,6 +174,7 @@ async function boot() {
     const gy = collision.sampleGroundY(x, z);
     controller.setMode('fps');
     controller.setPose(x, gy + 1.68, z, yaw, 0.03);
+    cityLandmarks?.update(auroraRenderer.camera);
     instanced.update(0, auroraRenderer.camera, collision);
     for (const b of cameraBar.querySelectorAll('button')) {
       b.classList.toggle('active', b.dataset.cam === 'fps_roam');
@@ -221,6 +229,7 @@ async function boot() {
     weather,
     collision,
     streamer,
+    cityLandmarks,
     instanced,
     setMood,
     setCameraPreset,
@@ -232,7 +241,8 @@ async function boot() {
     streamAround: (x, z, opts) => streamer.streamAround(x, z, opts),
     loadAllTiles: () => streamer.loadAllTiles(),
     renderOnce: () => {
-      instanced.update(0, auroraRenderer.camera, collision);
+      cityLandmarks?.update(auroraRenderer.camera);
+    instanced.update(0, auroraRenderer.camera, collision);
       atmosphere.update(0.016, auroraRenderer.camera);
       ocean.update(0.016);
       weather.update(0.016, auroraRenderer.camera);
@@ -278,6 +288,7 @@ async function boot() {
     }
     controller.update(dt);
     streamer.update(dt, auroraRenderer.camera);
+    cityLandmarks?.update(auroraRenderer.camera);
     atmosphere.update(dt, auroraRenderer.camera);
     ocean.update(dt);
     weather.update(dt, auroraRenderer.camera);

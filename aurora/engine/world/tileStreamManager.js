@@ -432,7 +432,7 @@ export class TileStreamManager {
             tileId,
           );
         }
-        this.instanced.addInstance({
+        if (this.worldManifest.id !== "haikou-city-development-preview" || b.heroGlb !== "haikou_clock_tower") this.instanced.addInstance({
           id: `${tileId}_${b.id}`,
           tileId,
           assetId: b.heroGlb,

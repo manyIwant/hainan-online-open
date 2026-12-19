@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { mountCityLandmarks } from '../../engine/world/cityLandmarks.js'
 import { AuroraRenderer } from '../../engine/core/renderer.js'
 import { AuroraAtmosphere } from '../../engine/core/atmosphere.js'
 import { AuroraOcean } from '../../engine/core/ocean.js'
@@ -85,6 +86,7 @@ const [world, ...people] = await Promise.all([
   ),
 ])
 if (cityPreview) { ocean.mesh.position.set(0, world.waterLevelY, 0); ocean.mesh.scale.set(15, 1, 30); }
+const cityLandmarks = cityPreview ? await mountCityLandmarks(scene, world) : null
 let [driver, guest, local] = people
 for (const actor of people) {
   scene.add(actor.root)
@@ -457,6 +459,7 @@ function tick(dt) {
 }
 function frame(dt) {
   tick(dt)
+  cityLandmarks?.update(camera)
   renderer.render()
 }
 if (params.has('test'))
