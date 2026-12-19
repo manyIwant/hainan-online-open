@@ -1,0 +1,18 @@
+{
+  "scope": "Private collaboration; user confirmed author permits reuse of engine code. Not a standalone upstream license. Preserve any separately supplied attribution or license.",
+  "upstreamBuild": "8814 ii-1, used by 8815",
+  "modules": [
+    {
+      "source": "WeatherTransition-DkVMc3cF.js",
+      "sha256": "7bcc48640869374833561a0c329d3dcf990795a2f3535cbea744bd3ee8f043ad",
+      "target": "weather-transition.js",
+      "transformation": "byte-exact"
+    },
+    {
+      "source": "rainConfig-x-yuiWY7.js",
+      "sha256": "cbd51d5f1e8b3b2b0a395dba82d0195a8f3ff2f2aa399e0bcbd8e97b73c5c128",
+      "target": "celestial-clock.js",
+      "transformation": "Pure clock and solar/lunar math only, latitude changed to 20.04; all game and render quality dependencies excluded"
+    }
+  ]
+}

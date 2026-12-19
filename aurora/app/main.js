@@ -67,7 +67,7 @@ async function boot() {
   if (auroraRenderer.backend === 'webgpu') badgeBackend.classList.add('webgpu');
   btnAo.classList.toggle('active', auroraRenderer.aoEnabled);
 
-  const atmosphere = new AuroraAtmosphere(auroraRenderer.scene, auroraRenderer.renderer);
+  const atmosphere = new AuroraAtmosphere(auroraRenderer.scene, auroraRenderer.renderer,{authorizedEnvironment:cityPreview});
   atmosphere.onChange(() => auroraRenderer.syncAtmosphere(atmosphere));
 
   const ocean = new AuroraOcean(auroraRenderer.scene, atmosphere);
@@ -161,6 +161,7 @@ async function boot() {
   function setMood(moodId) {
     if (!MOOD_PRESETS[moodId]) return;
     autoCycle = false;
+    atmosphere.enableAuthorizedCycle(false);
     btnCycle.classList.remove('active');
     atmosphere.applyMoodPreset(moodId);
     auroraRenderer.syncAtmosphere(atmosphere);
@@ -169,7 +170,7 @@ async function boot() {
 
   async function setCameraPreset(camId) {
     const p = presetsById.get(camId) || worldData.cameraPresets[0];
-    if(Number.isFinite(p.hour)){ autoCycle=false;btnCycle.classList.remove('active');atmosphere.setTimeOfDay(p.hour);atmosphere.setRain(p.weather==='rain'?0.7:0);syncUiFromAtmosphere(); }
+    if(Number.isFinite(p.hour)){ autoCycle=false;atmosphere.enableAuthorizedCycle(false);btnCycle.classList.remove('active');atmosphere.setTimeOfDay(p.hour);atmosphere.setRain(p.weather==='rain'?0.7:0);syncUiFromAtmosphere(); }
     controller.applyPreset(p);
     await streamer.streamAround(p.pos[0], p.pos[2], { awaitAll: true });
     cityLandmarks?.update(auroraRenderer.camera);
@@ -202,12 +203,13 @@ async function boot() {
   });
   sliderTime.addEventListener('input', () => {
     autoCycle = false;
+    atmosphere.enableAuthorizedCycle(false);
     btnCycle.classList.remove('active');
     atmosphere.setTimeOfDay(parseFloat(sliderTime.value));
     syncUiFromAtmosphere();
   });
   sliderRain.addEventListener('input', () => {
-    atmosphere.setRain(parseFloat(sliderRain.value));
+    autoCycle=false;atmosphere.enableAuthorizedCycle(false);btnCycle.classList.remove('active');atmosphere.setRain(parseFloat(sliderRain.value));
     syncUiFromAtmosphere();
   });
   btnAo.addEventListener('click', () => {
@@ -216,12 +218,22 @@ async function boot() {
   });
   btnCycle.addEventListener('click', () => {
     autoCycle = !autoCycle;
+    atmosphere.enableAuthorizedCycle(autoCycle);
     btnCycle.classList.toggle('active', autoCycle);
   });
   window.addEventListener('keydown', (e) => {
     if (e.code === 'KeyH') document.body.classList.toggle('hud-hidden');
   });
 
+  if(cityPreview){
+    const weatherPicker=document.createElement('select');
+    weatherPicker.setAttribute('aria-label','天气环境');
+    weatherPicker.style.cssText='max-width:110px;color:#eee;background:#263138;border:1px solid #56616a;border-radius:5px;padding:6px';
+    weatherPicker.append(new Option('选择天气',''));
+    for(const [id,label] of [['clear','晴朗'],['cloudy','多云'],['scales','鳞状云'],['rain','降雨'],['storm','雷雨'],['fog','雾天'],['flood','积水天气'],['rainstorm','暴雨']])weatherPicker.append(new Option(label,id));
+    weatherPicker.onchange=()=>{if(!weatherPicker.value)return;autoCycle=false;atmosphere.enableAuthorizedCycle(false);btnCycle.classList.remove('active');atmosphere.setAuthorizedWeather(weatherPicker.value);syncUiFromAtmosphere()};
+    moodBar.append(weatherPicker);
+  }
   // Apply initial mood & camera
   setMood(initialMood);
   await setCameraPreset(initialPreset);
@@ -246,6 +258,7 @@ async function boot() {
     cityLandmarks,
     instanced,
     setMood,
+    setAuthorizedWeather:mode=>{atmosphere.setAuthorizedWeather(mode);syncUiFromAtmosphere()},
     setCameraPreset,
     enterFreeRoam,
     setAOEnabled: (v) => { auroraRenderer.setAOEnabled(v); btnAo.classList.toggle('active', auroraRenderer.aoEnabled); },
@@ -296,7 +309,7 @@ async function boot() {
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.1);
-    if (autoCycle) {
+    if (autoCycle && !cityPreview) {
       atmosphere.setTimeOfDay(atmosphere.state.hours + dt * 0.45);
       syncUiFromAtmosphere();
     }
@@ -304,6 +317,7 @@ async function boot() {
     streamer.update(dt, auroraRenderer.camera);
     cityLandmarks?.update(auroraRenderer.camera);
     atmosphere.update(dt, auroraRenderer.camera);
+    if(autoCycle&&cityPreview)syncUiFromAtmosphere();
     ocean.update(dt);
     weather.update(dt, auroraRenderer.camera);
     auroraRenderer.render();

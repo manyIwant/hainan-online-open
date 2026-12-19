@@ -72,6 +72,30 @@ class AuroraIIArchitectureTests(unittest.TestCase):
             self.assertFalse(doc.get("animations"), str(f))
             self.assertFalse(doc.get("images"), str(f))
 
+    def test_authorized_environment_policy(self):
+        vendor = AURORA / "engine/vendor/authorized-environment"
+        manifest = json.loads((vendor / "provenance.json").read_text())
+        self.assertEqual(hashlib.sha256((vendor / "weather-transition.js").read_bytes()).hexdigest(), manifest["modules"][0]["sha256"])
+        script = """
+        import assert from 'node:assert/strict';
+        import {AuthorizedWeather,policy,solarAngles} from './aurora/engine/core/authorizedWeather.js';
+        const w = new AuthorizedWeather(12.75,()=>0);
+        assert.equal(policy.daySeconds,1200);
+        assert.equal(policy.transitionSeconds,110);
+        w.select('rain');
+        assert.equal(w.update(25,{automatic:false}).rain,0);
+        const partial=w.update(30,{automatic:false}).rain;
+        assert(partial>0&&partial<.7);
+        assert.equal(w.update(55,{automatic:false}).rain,.7);
+        w.select('clear');
+        assert.equal(w.update(110,{automatic:false}).rain,0);
+        const hours=w.state().hours;
+        assert(Math.abs(w.update(1,{automatic:false}).hours-hours-.02)<1e-9);
+        assert(solarAngles(12.75).elevation>60);
+        assert(solarAngles(0).elevation<0);
+        """
+        subprocess.check_call(["node","--input-type=module","-e",script],cwd=AURORA.parent)
+
     def test_multi_tile_1km_world_manifest_and_tiles(self):
         """Verify 1.05 km² (4×4×256m) multi-tile Haikou world extracted directly from Dot GIS database."""
         world_p = AURORA / "assets/scenes/haikou-1km/world.aurora.json"

@@ -34,7 +34,7 @@ await Promise.all([
   }),
 ])
 const { scene, camera } = renderer
-const atmosphere = new AuroraAtmosphere(scene, renderer.renderer)
+const atmosphere = new AuroraAtmosphere(scene, renderer.renderer,{authorizedEnvironment:cityPreview})
 atmosphere.onChange(() => renderer.syncAtmosphere(atmosphere))
 const weather = new AuroraWeather(scene, atmosphere),
   ocean = new AuroraOcean(scene, atmosphere)
@@ -100,6 +100,14 @@ atmosphere.applyMoodPreset('noon')
 atmosphere.setTimeOfDay(15.6)
 renderer.syncAtmosphere(atmosphere)
 weather.syncFromAtmosphere()
+if(cityPreview){
+  const picker=document.createElement('select')
+  picker.setAttribute('aria-label','天气环境')
+  for(const [id,label] of [['auto','自动昼夜天气'],['clear','晴朗'],['cloudy','多云'],['scales','鳞状云'],['rain','降雨'],['storm','雷雨'],['fog','雾天'],['flood','积水天气'],['rainstorm','暴雨']])picker.add(new Option(label,id))
+  $('aside').append(picker)
+  picker.onchange=()=>{atmosphere.enableAuthorizedCycle(picker.value==='auto');if(picker.value!=='auto')atmosphere.setAuthorizedWeather(picker.value)}
+  atmosphere.enableAuthorizedCycle(true)
+}
 for (const [id, m] of Object.entries(library))
   if (m.category === 'vehicle' && (!cityPreview || /^fleet_m\d{2}_/.test(id))) $('select').add(new Option(m.title, id))
 for (const [key, d, offset] of [
@@ -473,6 +481,7 @@ function frame(dt) {
 if (params.has('test'))
   window.lab = {
     renderer,
+    atmosphere,
     car,
     people,
     ground,

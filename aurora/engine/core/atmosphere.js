@@ -7,6 +7,7 @@
  */
 import * as THREE from 'three';
 import { IWeatherController } from '../interfaces/contracts.js';
+import {AuthorizedWeather,solarAngles,lunarAngles} from './authorizedWeather.js';
 
 export const MOOD_PRESETS = {
   dawn: {
@@ -210,12 +211,19 @@ export function sunDirectionAtHour(hours) {
   return new THREE.Vector3(x, y, z).normalize();
 }
 
+function authorizedDirection(hours) {
+  const sun=solarAngles(hours), a=sun.elevation < -3 ? lunarAngles(hours) : sun;
+  const az=a.azimuth*Math.PI/180, el=a.elevation*Math.PI/180;
+  return new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)).normalize();
+}
 export class AuroraAtmosphere extends IWeatherController {
-  constructor(scene, renderer) {
+  constructor(scene, renderer, {authorizedEnvironment=false}={}) {
     super();
     this.scene = scene;
     this.renderer = renderer;
     this.state = { ...MOOD_PRESETS.noon };
+    this.authorizedWeather=authorizedEnvironment?new AuthorizedWeather(this.state.hours):null;
+    this.environmentAuto=false; this._environmentTick=0;
     this.pmrem = new THREE.PMREMGenerator(renderer);
     this.pmrem.compileEquirectangularShader();
     this._envRT = null;
@@ -292,7 +300,8 @@ export class AuroraAtmosphere extends IWeatherController {
   applyMoodPreset(presetId) {
     const p = MOOD_PRESETS[presetId] || MOOD_PRESETS.noon;
     this.state = { ...p, preset: p.id };
-    const sunDir = sunDirectionAtHour(p.hours);
+    const sunDir = this.authorizedWeather ? authorizedDirection(p.hours):sunDirectionAtHour(p.hours);
+    if(this.authorizedWeather){this.authorizedWeather.clock.set(p.hours);this.authorizedWeather.select(p.rain>0.5?"rain":"clear",{instant:true});}
 
     this.uniforms.uSunDir.value.copy(sunDir);
     this.uniforms.uZenithColor.value.set(p.zenith);
@@ -322,6 +331,7 @@ export class AuroraAtmosphere extends IWeatherController {
   /** Continuous 0..24h interpolation across Dawn -> Noon -> Sunset -> Night. */
   setTimeOfDay(hours) {
     const h = ((hours % 24) + 24) % 24;
+    if(this.authorizedWeather)this.authorizedWeather.clock.set(h);
     const stops = [
       { h: 0.0,  p: MOOD_PRESETS.night },
       { h: 5.4,  p: MOOD_PRESETS.night },
@@ -345,7 +355,7 @@ export class AuroraAtmosphere extends IWeatherController {
 
     const rain = this.state.rain || 0;
     const rP = MOOD_PRESETS.rain;
-    const sunDir = sunDirectionAtHour(h);
+    const sunDir = this.authorizedWeather ? authorizedDirection(h):sunDirectionAtHour(h);
 
     const zenith = lerpCol(a.p.zenith, b.p.zenith).lerp(new THREE.Color(rP.zenith), rain * 0.85);
     const horizon = lerpCol(a.p.horizon, b.p.horizon).lerp(new THREE.Color(rP.horizon), rain * 0.85);
@@ -362,6 +372,8 @@ export class AuroraAtmosphere extends IWeatherController {
       cloudCover: Math.min(0.95, lerp(a.p.cloudCover, b.p.cloudCover) + rain * 0.55),
       exposure: lerp(a.p.exposure, b.p.exposure) * (1.0 - rain * 0.06),
       fogDensity: lerp(a.p.fogDensity, b.p.fogDensity) + rain * 0.0022,
+      sunColor: sunCol.getHex(),
+      sunIntensity: lerp(a.p.sunIntensity, b.p.sunIntensity) * (1.0 - rain * 0.68),
     };
 
     this.uniforms.uSunDir.value.copy(sunDir);
@@ -394,12 +406,37 @@ export class AuroraAtmosphere extends IWeatherController {
     this.setTimeOfDay(this.state.hours);
   }
 
+  setAuthorizedWeather(mode,{instant=true}={}) {
+    if(!this.authorizedWeather)return;
+    this.authorizedWeather.clock.set(this.state.hours);
+    this.authorizedWeather.select(mode,{instant});
+    if(instant)this.applyAuthorizedEnvironment(this.authorizedWeather.state());
+  }
+  enableAuthorizedCycle(active) {
+    if(!this.authorizedWeather)return;
+    this.environmentAuto=Boolean(active);
+    if(active){this.authorizedWeather.clock.set(this.state.hours);this.authorizedWeather.rain=this.state.rain||0;}
+  }
+  applyAuthorizedEnvironment(frame) {
+    this.state.rain=frame.rain;
+    this.state.wetness=Math.max(0,Math.min(1,frame.rain*1.08));
+    this.setTimeOfDay(frame.hours);
+    // Adapt semantic weather to our own renderer; upstream color shaders are not reused.
+    const cloud={clear:.18,cloudy:.70,scales:.45,rain:.84,storm:.93,fog:.72,flood:.8,rainstorm:.97}[frame.target];
+    if(cloud!==undefined){this.state.cloudCover=Math.max(this.state.cloudCover,cloud);this.uniforms.uCloudCover.value=this.state.cloudCover;}
+    if(frame.target==='fog'){this.fog.density=Math.max(this.fog.density,.007);this.state.fogDensity=this.fog.density;}
+  }
   getState() {
-    return { ...this.state };
+    return { ...this.state, sourceWeather:this.authorizedWeather?.state()||null, sourceCycle:this.environmentAuto };
   }
 
   update(dt, camera) {
     this.uniforms.uTime.value += dt;
+    if(this.environmentAuto && this.authorizedWeather){
+      this._environmentTick+=dt;
+      // PMREM baking is expensive: update the visual environment twice per second.
+      if(this._environmentTick>=.5){this.applyAuthorizedEnvironment(this.authorizedWeather.update(this._environmentTick));this._environmentTick=0}
+    }
     if (camera) {
       this.skyDome.position.copy(camera.position);
     }
