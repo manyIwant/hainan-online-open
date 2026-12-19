@@ -1,0 +1,247 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m03_rickshaw",
+ "libraryId": "fleet_m03_rickshaw",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "rickshaw",
+ "brand": "岛工 DAOGONG",
+ "model": "骑楼客 R2",
+ "title": "岛工 · 骑楼客 R2 载客三轮",
+ "massKg": 210,
+ "seats": 3,
+ "layout": "trike",
+ "wheelbase": 1.5,
+ "track": 1.155,
+ "price": 8600,
+ "audio": {
+  "profile": "trike"
+ },
+ "colours": [
+  {
+   "name": "骑楼米黄",
+   "paint": [
+    0.82,
+    0.7,
+    0.45
+   ]
+  },
+  {
+   "name": "老街蓝",
+   "paint": [
+    0.16,
+    0.36,
+    0.55
+   ]
+  },
+  {
+   "name": "槟榔绿",
+   "paint": [
+    0.2,
+    0.42,
+    0.28
+   ]
+  },
+  {
+   "name": "琼剧红",
+   "paint": [
+    0.6,
+    0.14,
+    0.12
+   ]
+  },
+  {
+   "name": "椰壳棕",
+   "paint": [
+    0.38,
+    0.26,
+    0.16
+   ]
+  }
+ ],
+ "tune": {
+  "vmax": 11.0,
+  "accel": 1.6,
+  "brake": 4.8,
+  "mu": 0.85,
+  "cg": 0.62,
+  "response": 3.8,
+  "lock": 0.62,
+  "reverse": 1.5,
+  "spring": 1.6,
+  "damping": 0.5,
+  "lean": false,
+  "rake": 0.4189,
+  "trail": 0.07,
+  "drive": "rear"
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.245,
+   "steer": true,
+   "drive": false
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.245,
+   "steer": false,
+   "drive": true
+  },
+  {
+   "node": "Wheel2",
+   "r": 0.245,
+   "steer": false,
+   "drive": false
+  }
+ ],
+ "dims": [
+  2.22,
+  1.593,
+  1.742
+ ],
+ "bounds": [
+  [
+   -0.7764,
+   -0.0,
+   -1.03
+  ],
+  [
+   0.8166,
+   1.742,
+   1.19
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   -0.4,
+   0.81,
+   0.25
+  ],
+  "Passenger0": [
+   0.12,
+   0.645,
+   0.8
+  ],
+  "Passenger1": [
+   0.45,
+   0.645,
+   0.8
+  ],
+  "GripL": [
+   -0.65,
+   1.07,
+   -0.2429
+  ],
+  "GripR": [
+   -0.15,
+   1.07,
+   -0.2429
+  ],
+  "FootL": [
+   -0.5,
+   0.325,
+   -0.12
+  ],
+  "FootR": [
+   -0.3,
+   0.325,
+   -0.12
+  ],
+  "GroundL": [
+   -0.72,
+   0.0,
+   0.1
+  ],
+  "eye": [
+   -0.4,
+   1.56,
+   0.13
+  ],
+  "hood": [
+   -0.4,
+   1.3,
+   -0.85
+  ],
+  "Entry": [
+   -1.02,
+   0.0,
+   0.25
+  ],
+  "PassengerEntry": [
+   1.115,
+   0.0,
+   0.02
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Fork": [
+   -0.4,
+   0.76,
+   -0.4816
+  ],
+  "Cluster": [
+   -0.4,
+   1.072,
+   -0.3639
+  ],
+  "Wheel0": [
+   -0.4,
+   0.245,
+   -0.75
+  ],
+  "Wheel1": [
+   -0.4,
+   0.245,
+   0.75
+  ],
+  "Wheel2": [
+   0.755,
+   0.245,
+   0.55
+  ]
+ },
+ "collision": {
+  "circlesXZ": [
+   [
+    0.02,
+    0.394,
+    0.781
+   ],
+   [
+    0.02,
+    -0.234,
+    0.781
+   ]
+  ],
+  "massKg": 210
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 38940,
+   "bytes": 941176,
+   "url": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod0.glb",
+   "plain": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 16345,
+   "bytes": 422064,
+   "url": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod1.glb",
+   "plain": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 6529,
+   "bytes": 206644,
+   "url": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod2.glb",
+   "plain": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m03_rickshaw/m03_rickshaw.blend"
+}

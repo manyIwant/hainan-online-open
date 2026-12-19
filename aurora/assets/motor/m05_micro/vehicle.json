@@ -1,0 +1,260 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m05_micro",
+ "libraryId": "fleet_m05_micro",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "micro",
+ "brand": "南洋 NANYANG",
+ "model": "豆豆",
+ "title": "南洋 · 豆豆 微型电动车",
+ "massKg": 820,
+ "seats": 4,
+ "layout": "car",
+ "wheelbase": 2.0,
+ "track": 1.33,
+ "tune": {
+  "vmax": 28,
+  "accel": 2.9,
+  "brake": 7.8,
+  "mu": 0.9,
+  "cg": 0.6,
+  "response": 6.8,
+  "lock": 0.68,
+  "reverse": 4.5,
+  "spring": 1.6,
+  "damping": 0.4,
+  "rollGain": 1.1,
+  "pitchGain": 0.95,
+  "drive": "rear",
+  "lean": false
+ },
+ "audio": {
+  "profile": "ev_car"
+ },
+ "colours": [
+  {
+   "name": "薄荷绿",
+   "paint": [
+    0.42,
+    0.72,
+    0.62
+   ]
+  },
+  {
+   "name": "椰奶白",
+   "paint": [
+    0.88,
+    0.87,
+    0.83
+   ]
+  },
+  {
+   "name": "芒果黄",
+   "paint": [
+    0.92,
+    0.66,
+    0.16
+   ]
+  },
+  {
+   "name": "珊瑚粉",
+   "paint": [
+    0.88,
+    0.5,
+    0.48
+   ]
+  },
+  {
+   "name": "天空蓝",
+   "paint": [
+    0.4,
+    0.62,
+    0.82
+   ]
+  }
+ ],
+ "price": 39800,
+ "dims": [
+  3.132,
+  1.73,
+  1.626
+ ],
+ "bounds": [
+  [
+   -0.8651,
+   -0.0264,
+   -1.567
+  ],
+  [
+   0.8651,
+   1.6,
+   1.5647
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   -0.32,
+   0.56,
+   0.04
+  ],
+  "Passenger0": [
+   0.32,
+   0.56,
+   0.04
+  ],
+  "Passenger1": [
+   -0.3,
+   0.57,
+   0.8
+  ],
+  "Passenger2": [
+   0.3,
+   0.57,
+   0.8
+  ],
+  "eye": [
+   -0.32,
+   1.29,
+   -0.03
+  ],
+  "hood": [
+   0.0,
+   1.12,
+   -0.95
+  ],
+  "wheel": [
+   -0.32,
+   0.9,
+   -0.32
+  ],
+  "ankles0": [
+   -0.41,
+   0.3,
+   -0.58
+  ],
+  "ankles1": [
+   -0.23,
+   0.3,
+   -0.58
+  ],
+  "pedals0": [
+   -0.41,
+   0.27,
+   -0.67
+  ],
+  "pedals1": [
+   -0.23,
+   0.27,
+   -0.67
+  ],
+  "Entry": [
+   -1.25,
+   0.0,
+   -0.0
+  ],
+  "Door": [
+   -0.79,
+   0.885,
+   -0.02
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Cluster": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Helm": [
+   -0.32,
+   0.9,
+   -0.32
+  ],
+  "Wheel0": [
+   -0.665,
+   0.278,
+   -1.0
+  ],
+  "Wheel1": [
+   0.665,
+   0.278,
+   -1.0
+  ],
+  "Wheel2": [
+   -0.665,
+   0.278,
+   1.0
+  ],
+  "Wheel3": [
+   0.665,
+   0.278,
+   1.0
+  ]
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.2763
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.2763
+  },
+  {
+   "node": "Wheel2",
+   "r": 0.2763
+  },
+  {
+   "node": "Wheel3",
+   "r": 0.2763
+  }
+ ],
+ "collision": {
+  "circlesXZ": [
+   [
+    -0.0,
+    0.783,
+    0.766
+   ],
+   [
+    -0.0,
+    -0.001,
+    0.766
+   ],
+   [
+    -0.0,
+    -0.785,
+    0.766
+   ]
+  ],
+  "massKg": 820
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 66774,
+   "bytes": 1425180,
+   "url": "../../../motor/assets/m05_micro/m05_micro_lod0.glb",
+   "plain": "../../../motor/assets/m05_micro/m05_micro_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 29956,
+   "bytes": 781932,
+   "url": "../../../motor/assets/m05_micro/m05_micro_lod1.glb",
+   "plain": "../../../motor/assets/m05_micro/m05_micro_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 11437,
+   "bytes": 366732,
+   "url": "../../../motor/assets/m05_micro/m05_micro_lod2.glb",
+   "plain": "../../../motor/assets/m05_micro/m05_micro_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m05_micro/m05_micro.blend"
+}

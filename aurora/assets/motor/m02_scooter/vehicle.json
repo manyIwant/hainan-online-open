@@ -1,0 +1,244 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m02_scooter",
+ "libraryId": "fleet_m02_scooter",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "scooter",
+ "brand": "椰风 YEFENG",
+ "model": "浪花 S3",
+ "title": "椰风 · 浪花 S3 电动踏板摩托",
+ "massKg": 98,
+ "seats": 2,
+ "layout": "single",
+ "wheelbase": 1.32,
+ "price": 5980,
+ "audio": {
+  "profile": "scooter"
+ },
+ "colours": [
+  {
+   "name": "浪花白",
+   "paint": [
+    0.86,
+    0.87,
+    0.86
+   ]
+  },
+  {
+   "name": "南海青",
+   "paint": [
+    0.1,
+    0.45,
+    0.47
+   ]
+  },
+  {
+   "name": "芒果黄",
+   "paint": [
+    0.9,
+    0.62,
+    0.12
+   ]
+  },
+  {
+   "name": "槟榔红",
+   "paint": [
+    0.55,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "name": "夜海蓝",
+   "paint": [
+    0.05,
+    0.11,
+    0.23
+   ]
+  }
+ ],
+ "tune": {
+  "vmax": 13.9,
+  "accel": 2.6,
+  "brake": 6.0,
+  "mu": 0.92,
+  "cg": 0.55,
+  "response": 5.5,
+  "lock": 0.7,
+  "reverse": 0.8,
+  "spring": 1.8,
+  "damping": 0.45,
+  "lean": true,
+  "rake": 0.4538,
+  "trail": 0.085
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.27,
+   "steer": true,
+   "drive": false
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.27,
+   "steer": false,
+   "drive": true
+  }
+ ],
+ "dims": [
+  1.957,
+  0.732,
+  1.176
+ ],
+ "bounds": [
+  [
+   -0.3725,
+   -0.0,
+   -0.9618
+  ],
+  [
+   0.36,
+   1.1755,
+   0.9947
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   0.0,
+   0.79,
+   0.2
+  ],
+  "Passenger0": [
+   0.0,
+   0.815,
+   0.6
+  ],
+  "GripL": [
+   -0.288,
+   1.04,
+   -0.19
+  ],
+  "GripR": [
+   0.288,
+   1.04,
+   -0.19
+  ],
+  "FootL": [
+   -0.11,
+   0.325,
+   -0.08
+  ],
+  "FootR": [
+   0.11,
+   0.325,
+   -0.08
+  ],
+  "GroundL": [
+   -0.32,
+   0.0,
+   0.05
+  ],
+  "eye": [
+   0.0,
+   1.54,
+   0.08
+  ],
+  "hood": [
+   0.0,
+   1.25,
+   -0.7
+  ],
+  "Entry": [
+   -0.6,
+   0.0,
+   0.2
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Fork": [
+   0.0,
+   0.76,
+   -0.3743
+  ],
+  "Cluster": [
+   0.0,
+   1.104,
+   -0.226
+  ],
+  "Wheel0": [
+   0.0,
+   0.27,
+   -0.66
+  ],
+  "Wheel1": [
+   0.0,
+   0.27,
+   0.66
+  ],
+  "Stand": [
+   -0.17,
+   0.205,
+   0.1
+  ]
+ },
+ "collision": {
+  "circlesXZ": [
+   [
+    -0.006,
+    0.628,
+    0.359
+   ],
+   [
+    -0.006,
+    0.322,
+    0.359
+   ],
+   [
+    -0.006,
+    0.016,
+    0.359
+   ],
+   [
+    -0.006,
+    -0.29,
+    0.359
+   ],
+   [
+    -0.006,
+    -0.596,
+    0.359
+   ]
+  ],
+  "massKg": 98
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 36050,
+   "bytes": 891520,
+   "url": "../../../motor/assets/m02_scooter/m02_scooter_lod0.glb",
+   "plain": "../../../motor/assets/m02_scooter/m02_scooter_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 15132,
+   "bytes": 394828,
+   "url": "../../../motor/assets/m02_scooter/m02_scooter_lod1.glb",
+   "plain": "../../../motor/assets/m02_scooter/m02_scooter_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 6042,
+   "bytes": 181924,
+   "url": "../../../motor/assets/m02_scooter/m02_scooter_lod2.glb",
+   "plain": "../../../motor/assets/m02_scooter/m02_scooter_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m02_scooter/m02_scooter.blend"
+}

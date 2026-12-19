@@ -39,7 +39,7 @@ atmosphere.onChange(() => renderer.syncAtmosphere(atmosphere))
 const weather = new AuroraWeather(scene, atmosphere),
   ocean = new AuroraOcean(scene, atmosphere)
 const ground = new AuroraCollisionWorld(),
-  library = await catalog()
+  library = await catalog(cityPreview)
 const assets = new DistrictAssets(renderer, atmosphere, weather)
 assets.library = library
 const car = new Driver(scene, ground, library)
@@ -101,7 +101,7 @@ atmosphere.setTimeOfDay(15.6)
 renderer.syncAtmosphere(atmosphere)
 weather.syncFromAtmosphere()
 for (const [id, m] of Object.entries(library))
-  if (m.category === 'vehicle') $('select').add(new Option(m.title, id))
+  if (m.category === 'vehicle' && (!cityPreview || /^fleet_m\d{2}_/.test(id))) $('select').add(new Option(m.title, id))
 for (const [key, d, offset] of [
   ['areca', 14, 8],
   ['shophouse', 19, 9],
@@ -150,7 +150,7 @@ const worldPoint = (p) =>
 const zone = () => groundAt(street(stops[stop]))
 const gap = () => car.root.position.distanceTo(zone())
 const career = () =>
-  ['haifu', 'foluo', 'liangpeng', 'jade', 'wancheng', 'trike'].includes(car.key)
+  (cityPreview ? ['m03_rickshaw','m07_taxi','m09_mpv','m11_bus','m12_van'] : ['haifu', 'foluo', 'liangpeng', 'jade', 'wancheng', 'trike']).includes(car.key) && !!car.passenger
 function reset() {
   car.reset()
   car.enterVehicle('fleet_' + car.key)
@@ -173,14 +173,14 @@ async function choose(id) {
     busy = false
   }
 }
-await choose('fleet_haifu')
+await choose(cityPreview ? 'fleet_m06_sedan' : 'fleet_haifu')
 $('select').onchange = async (e) => {
   e.target.blur()
   if (!busy && ['free', 'paid'].includes(stage)) await choose(e.target.value)
 }
 function entry() {
   const a = car.spec.anchors
-  if (car.key === 'shuttle') return v(a.Entry)
+  if ((cityPreview && a.Entry) || car.key === 'shuttle') return v(a.Entry)
   return v([car.spec.bounds[0][0] - 0.39, 0, a.Seat[2]])
 }
 function press(k) {
@@ -216,6 +216,12 @@ function press(k) {
   ) {
     if (onFoot && driver.root.position.distanceTo(worldPoint(entry())) > 2.6)
       return
+    if(cityPreview){
+      onFoot=!onFoot;car.door=0;
+      if(onFoot){driver.root.position.copy(groundAt(worldPoint(entry())));driver.root.rotation.y=car.heading;car.exitVehicle()}
+      else car.enterVehicle('fleet_'+car.key)
+      return
+    }
     swap = {
       t: 0,
       from: onFoot ? driver.root.position.clone() : worldPoint(entry()),
@@ -306,7 +312,9 @@ function peopleStep(dt, drive, turn) {
   beacon.position.y += 2.55 + 0.17 * Math.sin(time * 3)
   beacon.rotation.y = time
   if (marker.visible && gap() < 2.55 && Math.abs(car.speed) < 0.22) {
-    stage = stage === 'pickup' ? 'boarding' : 'leaving'
+    if(cityPreview){
+      if(stage==='pickup'){stage='ride';stop=1;}else{stage='paid';money+=12;localStorage.setItem('hn.iv.fares',String(money));guest.root.visible=false;}
+    }else{stage = stage === 'pickup' ? 'boarding' : 'leaving'}
     progress = 0
   }
   if (!guest.root.visible) return

@@ -89,7 +89,7 @@ async function boot() {
 
   if (cityPreview) for (const lm of worldData.landmarks || []) {
     const far = lm.id === 'bridge' ? 420 : 130;
-    worldData.cameraPresets.push({id:'landmark_'+lm.id,name:lm.name,pos:[lm.x-far,lm.y+40,lm.z+far],target:[lm.x,lm.y+(lm.id==='bridge'?42:12),lm.z],fov:45});
+    worldData.cameraPresets.push({...((lm.shots||[])[0]||{pos:[lm.x-far,lm.y+40,lm.z+far],target:[lm.x,lm.y+(lm.id==='bridge'?42:12),lm.z],fov:45}),id:'landmark_'+lm.id,name:lm.name});
   }
   // Build camera preset buttons + Free-Roam button
   const presetsById = new Map();
@@ -100,6 +100,19 @@ async function boot() {
     btn.textContent = preset.name.split('·')[0].trim();
     btn.addEventListener('click', () => setCameraPreset(preset.id));
     cameraBar.appendChild(btn);
+  }
+  if (cityPreview) {
+    const shotPicker=document.createElement('select');
+    shotPicker.setAttribute('aria-label','原创地标机位');
+    shotPicker.style.cssText='max-width:190px;color:#eee;background:#263138;border:1px solid #56616a;border-radius:5px;padding:6px';
+    shotPicker.append(new Option('原创地标机位',''));
+    for(const lm of worldData.landmarks||[]){
+      const group=document.createElement('optgroup');group.label=lm.name;
+      for(const shot of lm.shots||[]){presetsById.set(shot.id,shot);group.append(new Option(shot.name,shot.id))}
+      shotPicker.append(group);
+    }
+    shotPicker.onchange=()=>{if(shotPicker.value)setCameraPreset(shotPicker.value)};
+    cameraBar.appendChild(shotPicker);
   }
   const roamBtn = document.createElement('button');
   roamBtn.dataset.cam = 'fps_roam';
@@ -156,6 +169,7 @@ async function boot() {
 
   async function setCameraPreset(camId) {
     const p = presetsById.get(camId) || worldData.cameraPresets[0];
+    if(Number.isFinite(p.hour)){ autoCycle=false;btnCycle.classList.remove('active');atmosphere.setTimeOfDay(p.hour);atmosphere.setRain(p.weather==='rain'?0.7:0);syncUiFromAtmosphere(); }
     controller.applyPreset(p);
     await streamer.streamAround(p.pos[0], p.pos[2], { awaitAll: true });
     cityLandmarks?.update(auroraRenderer.camera);

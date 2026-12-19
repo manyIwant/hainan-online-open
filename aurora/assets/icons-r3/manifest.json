@@ -1,0 +1,554 @@
+{
+  "schema": "haikou.original-landmarks-r3.v1",
+  "source": "PROJECT ICONS 8815 Mac R3; team-authored landmarks and camera data only",
+  "icons": [
+    {
+      "id": "bridge",
+      "name": "世纪大桥",
+      "anchor": [
+        110.3153886,
+        20.0526358
+      ],
+      "groundOffset": 0,
+      "loadRadiusM": 2250,
+      "unloadRadiusM": 2780,
+      "lodNearM": 1400,
+      "absoluteWorldY": 0.001,
+      "anchorDatum": "Inherited WORLDCRAFT near mean-water visual datum, not geodetic vertical survey",
+      "geometry": {
+        "path": "bridge/century-bridge.glb",
+        "sha256": "6e155e73ca72b103b21c17e5ff87fb1cc0a34c5e225a81144e04666bc7fbeaf5"
+      },
+      "farGeometry": {
+        "path": "bridge/century-bridge-far.glb",
+        "sha256": "674400bbc57de097042d9e8b8aefe73d7c806ccb53567a740f1df9799aee2dab"
+      },
+      "collision": {
+        "path": "bridge/collision.json",
+        "sha256": "8169feb603164890ab673f55e3bf8a564ffede73bb541848cb60fe59acc2f5df"
+      },
+      "shots": [
+        {
+          "id": "bridge-01",
+          "name": "海湾西侧 · 两座钻石塔",
+          "eye": [
+            -420,
+            22,
+            380
+          ],
+          "target": [
+            0,
+            42,
+            0
+          ],
+          "fov": 37,
+          "hour": 8.25,
+          "weather": "clear",
+          "exposureEV": -0.2
+        },
+        {
+          "id": "bridge-02",
+          "name": "桥下仰看南塔",
+          "eye": [
+            -56,
+            4,
+            215
+          ],
+          "target": [
+            1,
+            63,
+            167
+          ],
+          "fov": 56,
+          "hour": 10.3,
+          "weather": "clear",
+          "exposureEV": -0.35
+        },
+        {
+          "id": "bridge-03",
+          "name": "南塔 · 斜索掠镜",
+          "eye": [
+            -27,
+            37,
+            278
+          ],
+          "target": [
+            -5,
+            61,
+            177
+          ],
+          "fov": 46,
+          "hour": 9.35,
+          "weather": "clear",
+          "exposureEV": -0.2
+        },
+        {
+          "id": "bridge-04",
+          "name": "北行驾驶位 · 穿越塔下",
+          "eye": [
+            7.4,
+            31.99,
+            225
+          ],
+          "target": [
+            7.0,
+            32.1,
+            155
+          ],
+          "fov": 63,
+          "hour": 10.75,
+          "weather": "clear",
+          "exposureEV": -0.1
+        },
+        {
+          "id": "bridge-05",
+          "name": "跨海甸溪 · 跟车机位",
+          "eye": [
+            -5.7,
+            35.4,
+            -212
+          ],
+          "target": [
+            -4,
+            31.9,
+            -181
+          ],
+          "fov": 52,
+          "hour": 15.85,
+          "weather": "clear",
+          "exposureEV": -0.1
+        },
+        {
+          "id": "bridge-06",
+          "name": "水面 · 一跨之下",
+          "eye": [
+            -65,
+            2.7,
+            67
+          ],
+          "target": [
+            23,
+            21,
+            -87
+          ],
+          "fov": 57,
+          "hour": 14.3,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "bridge-07",
+          "name": "夕阳 · 江上塔影",
+          "eye": [
+            321,
+            15,
+            -335
+          ],
+          "target": [
+            0,
+            42,
+            12
+          ],
+          "fov": 40,
+          "hour": 17.78,
+          "weather": "clear",
+          "exposureEV": -0.75
+        },
+        {
+          "id": "bridge-08",
+          "name": "夜潮 · 导航灯与水上剪影",
+          "eye": [
+            -268,
+            8,
+            -277
+          ],
+          "target": [
+            0,
+            40,
+            -74
+          ],
+          "fov": 47,
+          "hour": 19.65,
+          "weather": "clear",
+          "exposureEV": -0.35
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "name": "天空之山",
+      "anchor": [
+        110.30249455,
+        20.0601168
+      ],
+      "groundOffset": 0,
+      "loadRadiusM": 990,
+      "unloadRadiusM": 1240,
+      "lodNearM": 440,
+      "geometry": {
+        "path": "sky/sky-mountain-lod0.glb",
+        "sha256": "d64c207754c2b0660dc0aafa0355c498afa1e9bcfb45f8134a67a30f0dd15978"
+      },
+      "farGeometry": {
+        "path": "sky/sky-mountain-lod2.glb",
+        "sha256": "b45b91ae8b8d796b767e0350a8a1cb51b4abf64e3e3266ad23133019b5c29652"
+      },
+      "collision": {
+        "path": "sky/collision.native.json",
+        "sha256": "744df63e33ffb96f728ca8e7d5b3d35184f71463b505f19f3fa57a07aaceedae"
+      },
+      "shots": [
+        {
+          "id": "S01",
+          "name": "海湾远景 · 朝城市",
+          "eye": [
+            -128,
+            14,
+            88
+          ],
+          "target": [
+            0,
+            3.2,
+            0
+          ],
+          "fov": 43,
+          "hour": 9.5,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "S02",
+          "name": "空中读环 · 切向缓绕",
+          "eye": [
+            -64,
+            142,
+            71
+          ],
+          "target": [
+            0,
+            0.1,
+            0
+          ],
+          "fov": 57,
+          "hour": 9.5,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "S03",
+          "name": "西南坡顶 · 海岸天际线",
+          "eye": [
+            -52.6728,
+            8.4886,
+            44.1977
+          ],
+          "target": [
+            -136,
+            3,
+            83
+          ],
+          "fov": 56,
+          "hour": 17.65,
+          "weather": "clear",
+          "exposureEV": -0.12
+        },
+        {
+          "id": "S04",
+          "name": "东侧书架 · 透过玻璃看庭院",
+          "eye": [
+            67.18,
+            1.66,
+            -35.7202
+          ],
+          "target": [
+            41.696,
+            1.4,
+            -21.2452
+          ],
+          "fov": 65,
+          "hour": 9.5,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "S05",
+          "name": "庭院南缘 · 掠过阶梯",
+          "eye": [
+            -15,
+            1.68,
+            49
+          ],
+          "target": [
+            -32,
+            2.5,
+            30
+          ],
+          "fov": 60,
+          "hour": 14.0,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "S06",
+          "name": "低檐进场 · 薄壳侧影",
+          "eye": [
+            78,
+            1.73,
+            59
+          ],
+          "target": [
+            46,
+            3.2,
+            38
+          ],
+          "fov": 49,
+          "hour": 9.5,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "S07",
+          "name": "西侧咖啡 · 檐下反看书店",
+          "eye": [
+            -64.4121,
+            1.64,
+            37.1883
+          ],
+          "target": [
+            -52.7318,
+            1.1,
+            50.9225
+          ],
+          "fov": 67,
+          "hour": 9.5,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "S08",
+          "name": "人眼高度 · 向低谷走",
+          "eye": [
+            3.3435,
+            5.4214,
+            63.7972
+          ],
+          "target": [
+            18.3093,
+            3.526,
+            59.887
+          ],
+          "fov": 64,
+          "hour": 17.65,
+          "weather": "clear",
+          "exposureEV": -0.12
+        },
+        {
+          "id": "S09",
+          "name": "外侧玻璃至内侧草坪",
+          "eye": [
+            60.2843,
+            1.66,
+            -64.647
+          ],
+          "target": [
+            36.7884,
+            1.3,
+            -33.1244
+          ],
+          "fov": 59,
+          "hour": 9.5,
+          "weather": "clear",
+          "exposureEV": 0
+        },
+        {
+          "id": "S10",
+          "name": "滨海长焦 · 夕阳剪影",
+          "eye": [
+            -171,
+            2.9,
+            65
+          ],
+          "target": [
+            -27,
+            3.3,
+            28
+          ],
+          "fov": 34,
+          "hour": 17.65,
+          "weather": "clear",
+          "exposureEV": -0.12
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "海口钟楼",
+      "anchor": [
+        110.33722425,
+        20.04660615
+      ],
+      "groundOffset": 0,
+      "loadRadiusM": 725,
+      "unloadRadiusM": 925,
+      "lodNearM": 265,
+      "geometry": {
+        "path": "clock/clock.glb",
+        "sha256": "4f0e018af7a47f025dec0a7693798daf0a17808eb744de661e0ed932b63a35fc"
+      },
+      "farGeometry": {
+        "path": "clock/clock-lod2.glb",
+        "sha256": "1e9b9822149ae9bb881bccf51c5adeaff2c6fd96df9560dd7d879e1c4462420b"
+      },
+      "collision": {
+        "path": "clock/collision.json",
+        "sha256": "9ae0aab290eaaa3857e6a786aae3d97ca5bafbf51e970bc5889ded501dfb695d"
+      },
+      "shots": [
+        {
+          "id": "clock-01",
+          "name": "长堤路对面 · 街口认钟楼",
+          "eye": [
+            16.392,
+            1.65,
+            67.142
+          ],
+          "target": [
+            0,
+            12,
+            0
+          ],
+          "fov": 34,
+          "hour": 14.21,
+          "weather": "clear",
+          "exposureEV": -0.08
+        },
+        {
+          "id": "clock-02",
+          "name": "长堤路轴线 · 金盘与四层窗",
+          "eye": [
+            16.392,
+            1.7,
+            66.586
+          ],
+          "target": [
+            0,
+            17,
+            0
+          ],
+          "fov": 20,
+          "hour": 14.22,
+          "weather": "clear",
+          "exposureEV": -0.18
+        },
+        {
+          "id": "clock-03",
+          "name": "公园西南角 · 斜向全塔",
+          "eye": [
+            -44.68,
+            1.65,
+            36.196
+          ],
+          "target": [
+            0,
+            12.2,
+            0
+          ],
+          "fov": 36,
+          "hour": 14.37,
+          "weather": "clear",
+          "exposureEV": -0.08
+        },
+        {
+          "id": "clock-04",
+          "name": "低机位 · 门券到钟盘",
+          "eye": [
+            4.784,
+            1.75,
+            27.958
+          ],
+          "target": [
+            0,
+            8.5,
+            0
+          ],
+          "fov": 53,
+          "hour": 14.38,
+          "weather": "clear",
+          "exposureEV": -0.18
+        },
+        {
+          "id": "clock-05",
+          "name": "门前两步 · 铸铁花格",
+          "eye": [
+            -2.5,
+            1.55,
+            6.6
+          ],
+          "target": [
+            0.1,
+            2.1,
+            0.75
+          ],
+          "fov": 51,
+          "hour": 9.5,
+          "weather": "clear",
+          "exposureEV": -0.08
+        },
+        {
+          "id": "clock-06",
+          "name": "海甸溪方向 · 北侧回望",
+          "eye": [
+            2.5,
+            1.8,
+            -28
+          ],
+          "target": [
+            0,
+            11.7,
+            0
+          ],
+          "fov": 53,
+          "hour": 17.6,
+          "weather": "clear",
+          "exposureEV": -0.08
+        },
+        {
+          "id": "clock-07",
+          "name": "钟盘与三角山花 · 建筑特写",
+          "eye": [
+            5,
+            19.3,
+            18.8
+          ],
+          "target": [
+            0,
+            21.5,
+            0
+          ],
+          "fov": 25,
+          "hour": 16.5,
+          "weather": "clear",
+          "exposureEV": -0.18
+        },
+        {
+          "id": "clock-08",
+          "name": "蓝调长堤路 · 街口定镜",
+          "eye": [
+            17,
+            1.8,
+            66
+          ],
+          "target": [
+            0,
+            13.2,
+            0
+          ],
+          "fov": 31,
+          "hour": 18.55,
+          "weather": "clear",
+          "exposureEV": -0.08
+        }
+      ]
+    }
+  ]
+}

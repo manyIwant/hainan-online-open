@@ -50,3 +50,8 @@ npm run city
 [贡献与资产准入](docs/CONTRIBUTING.zh.md) · [基线文件清单](docs/aurora-file-manifest.tsv) · [人物迁移记录](docs/rebirth-import.md) · [地标迁移记录](docs/icons-import.md)
 
 城市预览新增三个原创地标机位（世纪大桥、天空之山、钟楼）；当前地标为视觉层，桥面可驶性和周边配准仍待完善。
+
+
+### 8815 R3 原创协作预览
+
+城市模式使用本项目 8815 R3 原创地标模型与 26 个原始机位；驾驶模式默认使用 Claude PROJECT MOTOR 的海岸轿车，可选 12 个原创车型。直接上下车，无出场过场。原始 R3 碰撞数据随源资产保存，但尚未适配当前独立碰撞系统。灯光与天气均由本项目 Aurora 运行时提供，不包含旧研究客户端。

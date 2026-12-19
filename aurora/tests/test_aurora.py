@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import pathlib
 import struct
 import subprocess
@@ -48,6 +49,28 @@ class AuroraIIArchitectureTests(unittest.TestCase):
             doc = json.loads(raw[20 : 20 + json_len].decode("utf-8"))
             self.assertEqual(doc["asset"]["version"], "2.0")
             self.assertGreater(len(doc.get("meshes", [])), 0)
+
+    def test_r3_landmarks_and_original_motor_assets(self):
+        icons = AURORA / "assets/icons-r3"
+        manifest = json.loads((icons / "manifest.json").read_text())
+        self.assertEqual(len(manifest["icons"]), 3)
+        self.assertEqual(sum(len(i["shots"]) for i in manifest["icons"]), 26)
+        for icon in manifest["icons"]:
+            for k in ("geometry", "farGeometry", "collision"):
+                asset = icon[k]
+                self.assertEqual(hashlib.sha256((icons / asset["path"]).read_bytes()).hexdigest(), asset["sha256"])
+        motor = AURORA / "assets/motor"
+        catalog = json.loads((motor / "catalog.runtime.json").read_text())
+        self.assertEqual(len(catalog["assets"]), 12)
+        models = list(motor.rglob("*.glb"))
+        self.assertEqual(len(models), 36)
+        for f in models:
+            raw = f.read_bytes()
+            self.assertEqual(raw[:4], b"glTF")
+            n = struct.unpack_from("<I", raw, 12)[0]
+            doc = json.loads(raw[20:20+n])
+            self.assertFalse(doc.get("animations"), str(f))
+            self.assertFalse(doc.get("images"), str(f))
 
     def test_multi_tile_1km_world_manifest_and_tiles(self):
         """Verify 1.05 km² (4×4×256m) multi-tile Haikou world extracted directly from Dot GIS database."""

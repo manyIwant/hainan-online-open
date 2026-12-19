@@ -1,0 +1,249 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m12_van",
+ "libraryId": "fleet_m12_van",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "van",
+ "brand": "环岛 HUANDAO",
+ "model": "快线 V3",
+ "title": "环岛 · 快线 V3 轻型物流厢车",
+ "massKg": 2350,
+ "seats": 3,
+ "layout": "car",
+ "wheelbase": 3.05,
+ "track": 1.56,
+ "tune": {
+  "vmax": 30,
+  "accel": 2.8,
+  "brake": 7.2,
+  "mu": 0.9,
+  "cg": 0.78,
+  "response": 4.8,
+  "lock": 0.62,
+  "reverse": 4.5,
+  "spring": 1.15,
+  "damping": 0.5,
+  "rollGain": 1.25,
+  "pitchGain": 1.0,
+  "drive": "rear",
+  "lean": false
+ },
+ "audio": {
+  "profile": "ev_car"
+ },
+ "colours": [
+  {
+   "name": "快线白",
+   "paint": [
+    0.88,
+    0.89,
+    0.88
+   ]
+  },
+  {
+   "name": "物流银",
+   "paint": [
+    0.62,
+    0.64,
+    0.66
+   ]
+  },
+  {
+   "name": "椰林灰",
+   "paint": [
+    0.36,
+    0.38,
+    0.38
+   ]
+  }
+ ],
+ "price": 168000,
+ "dims": [
+  4.992,
+  2.19,
+  2.128
+ ],
+ "bounds": [
+  [
+   -1.0948,
+   -0.0284,
+   -2.4771
+  ],
+  [
+   1.0948,
+   2.1,
+   2.5147
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   -0.42,
+   0.82,
+   -0.5
+  ],
+  "Passenger0": [
+   0.12,
+   0.82,
+   -0.5
+  ],
+  "Passenger1": [
+   0.52,
+   0.82,
+   -0.5
+  ],
+  "eye": [
+   -0.42,
+   1.62,
+   -0.56
+  ],
+  "hood": [
+   0.0,
+   1.55,
+   -1.9
+  ],
+  "wheel": [
+   -0.42,
+   1.17,
+   -0.86
+  ],
+  "ankles0": [
+   -0.51,
+   0.62,
+   -1.2
+  ],
+  "ankles1": [
+   -0.33,
+   0.62,
+   -1.2
+  ],
+  "pedals0": [
+   -0.51,
+   0.59,
+   -1.31
+  ],
+  "pedals1": [
+   -0.33,
+   0.59,
+   -1.31
+  ],
+  "Entry": [
+   -1.4,
+   0.0,
+   -0.9
+  ],
+  "Door": [
+   -0.92,
+   1.12,
+   -0.8
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Cluster": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Helm": [
+   -0.42,
+   1.17,
+   -0.86
+  ],
+  "Wheel0": [
+   -0.78,
+   0.327,
+   -1.62
+  ],
+  "Wheel1": [
+   0.78,
+   0.327,
+   -1.62
+  ],
+  "Wheel2": [
+   -0.78,
+   0.327,
+   1.43
+  ],
+  "Wheel3": [
+   0.78,
+   0.327,
+   1.43
+  ]
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.3249
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.3249
+  },
+  {
+   "node": "Wheel2",
+   "r": 0.3249
+  },
+  {
+   "node": "Wheel3",
+   "r": 0.3249
+  }
+ ],
+ "collision": {
+  "circlesXZ": [
+   [
+    0.002,
+    1.607,
+    0.89
+   ],
+   [
+    0.002,
+    0.813,
+    0.89
+   ],
+   [
+    0.002,
+    0.019,
+    0.89
+   ],
+   [
+    0.002,
+    -0.775,
+    0.89
+   ],
+   [
+    0.002,
+    -1.569,
+    0.89
+   ]
+  ],
+  "massKg": 2350
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 68835,
+   "bytes": 1652188,
+   "url": "../../../motor/assets/m12_van/m12_van_lod0.glb",
+   "plain": "../../../motor/assets/m12_van/m12_van_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 31463,
+   "bytes": 887880,
+   "url": "../../../motor/assets/m12_van/m12_van_lod1.glb",
+   "plain": "../../../motor/assets/m12_van/m12_van_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 13095,
+   "bytes": 458596,
+   "url": "../../../motor/assets/m12_van/m12_van_lod2.glb",
+   "plain": "../../../motor/assets/m12_van/m12_van_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m12_van/m12_van.blend"
+}

@@ -1,0 +1,270 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m08_suv",
+ "libraryId": "fleet_m08_suv",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "suv",
+ "brand": "南洋 NANYANG",
+ "model": "五指",
+ "title": "南洋 · 五指 中型SUV",
+ "massKg": 1980,
+ "seats": 5,
+ "layout": "car",
+ "wheelbase": 2.82,
+ "track": 1.62,
+ "tune": {
+  "vmax": 36,
+  "accel": 4.3,
+  "brake": 8.2,
+  "mu": 0.95,
+  "cg": 0.68,
+  "response": 5.6,
+  "lock": 0.58,
+  "reverse": 5,
+  "spring": 1.3,
+  "damping": 0.46,
+  "rollGain": 1.15,
+  "pitchGain": 0.9,
+  "drive": "all",
+  "lean": false
+ },
+ "audio": {
+  "profile": "ev_car"
+ },
+ "colours": [
+  {
+   "name": "雨林绿",
+   "paint": [
+    0.16,
+    0.26,
+    0.21
+   ]
+  },
+  {
+   "name": "火山灰",
+   "paint": [
+    0.28,
+    0.29,
+    0.3
+   ]
+  },
+  {
+   "name": "珍珠白",
+   "paint": [
+    0.87,
+    0.87,
+    0.85
+   ]
+  },
+  {
+   "name": "深海蓝",
+   "paint": [
+    0.05,
+    0.14,
+    0.27
+   ]
+  },
+  {
+   "name": "熔岩红",
+   "paint": [
+    0.45,
+    0.06,
+    0.05
+   ]
+  }
+ ],
+ "price": 219000,
+ "dims": [
+  4.783,
+  2.243,
+  1.784
+ ],
+ "bounds": [
+  [
+   -1.1215,
+   -0.0341,
+   -2.3963
+  ],
+  [
+   1.1215,
+   1.7498,
+   2.3868
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   -0.4,
+   0.69,
+   0.08
+  ],
+  "Passenger0": [
+   0.4,
+   0.69,
+   0.08
+  ],
+  "Passenger1": [
+   -0.44,
+   0.7,
+   0.99
+  ],
+  "Passenger2": [
+   0.0,
+   0.7,
+   0.99
+  ],
+  "Passenger3": [
+   0.44,
+   0.7,
+   0.99
+  ],
+  "eye": [
+   -0.4,
+   1.4,
+   -0.0
+  ],
+  "hood": [
+   0.0,
+   1.3,
+   -1.1
+  ],
+  "wheel": [
+   -0.4,
+   1.01,
+   -0.33
+  ],
+  "ankles0": [
+   -0.49,
+   0.4,
+   -0.62
+  ],
+  "ankles1": [
+   -0.31,
+   0.4,
+   -0.62
+  ],
+  "pedals0": [
+   -0.49,
+   0.37,
+   -0.73
+  ],
+  "pedals1": [
+   -0.31,
+   0.37,
+   -0.73
+  ],
+  "Entry": [
+   -1.45,
+   0.0,
+   -0.1
+  ],
+  "Door": [
+   -0.98,
+   1.03,
+   -0.3
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Cluster": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Helm": [
+   -0.4,
+   1.01,
+   -0.33
+  ],
+  "Wheel0": [
+   -0.81,
+   0.37,
+   -1.45
+  ],
+  "Wheel1": [
+   0.81,
+   0.37,
+   -1.45
+  ],
+  "Wheel2": [
+   -0.81,
+   0.37,
+   1.37
+  ],
+  "Wheel3": [
+   0.81,
+   0.37,
+   1.37
+  ]
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.3677
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.3677
+  },
+  {
+   "node": "Wheel2",
+   "r": 0.3677
+  },
+  {
+   "node": "Wheel3",
+   "r": 0.3677
+  }
+ ],
+ "collision": {
+  "circlesXZ": [
+   [
+    0.002,
+    1.421,
+    0.947
+   ],
+   [
+    0.002,
+    0.47,
+    0.947
+   ],
+   [
+    0.002,
+    -0.48,
+    0.947
+   ],
+   [
+    0.002,
+    -1.43,
+    0.947
+   ]
+  ],
+  "massKg": 1980
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 75452,
+   "bytes": 1651684,
+   "url": "../../../motor/assets/m08_suv/m08_suv_lod0.glb",
+   "plain": "../../../motor/assets/m08_suv/m08_suv_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 34211,
+   "bytes": 905388,
+   "url": "../../../motor/assets/m08_suv/m08_suv_lod1.glb",
+   "plain": "../../../motor/assets/m08_suv/m08_suv_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 14149,
+   "bytes": 453940,
+   "url": "../../../motor/assets/m08_suv/m08_suv_lod2.glb",
+   "plain": "../../../motor/assets/m08_suv/m08_suv_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m08_suv/m08_suv.blend"
+}

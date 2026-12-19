@@ -1,0 +1,270 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m06_sedan",
+ "libraryId": "fleet_m06_sedan",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "sedan",
+ "brand": "南洋 NANYANG",
+ "model": "海岸",
+ "title": "南洋 · 海岸 家用轿车",
+ "massKg": 1560,
+ "seats": 5,
+ "layout": "car",
+ "wheelbase": 2.75,
+ "track": 1.58,
+ "tune": {
+  "vmax": 33,
+  "accel": 4.0,
+  "brake": 8.6,
+  "mu": 0.95,
+  "cg": 0.55,
+  "response": 6.2,
+  "lock": 0.6,
+  "reverse": 5,
+  "spring": 1.45,
+  "damping": 0.42,
+  "rollGain": 0.9,
+  "pitchGain": 0.8,
+  "drive": "front",
+  "lean": false
+ },
+ "audio": {
+  "profile": "ev_car"
+ },
+ "colours": [
+  {
+   "name": "海盐灰",
+   "paint": [
+    0.42,
+    0.49,
+    0.52
+   ]
+  },
+  {
+   "name": "椰壳棕",
+   "paint": [
+    0.36,
+    0.25,
+    0.17
+   ]
+  },
+  {
+   "name": "火山黑",
+   "paint": [
+    0.03,
+    0.035,
+    0.04
+   ]
+  },
+  {
+   "name": "珊瑚白",
+   "paint": [
+    0.86,
+    0.85,
+    0.82
+   ]
+  },
+  {
+   "name": "南海蓝",
+   "paint": [
+    0.06,
+    0.2,
+    0.38
+   ]
+  }
+ ],
+ "price": 128000,
+ "dims": [
+  4.717,
+  2.13,
+  1.502
+ ],
+ "bounds": [
+  [
+   -1.066,
+   -0.0321,
+   -2.3554
+  ],
+  [
+   1.0642,
+   1.47,
+   2.3616
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   -0.37,
+   0.52,
+   0.12
+  ],
+  "Passenger0": [
+   0.37,
+   0.52,
+   0.12
+  ],
+  "Passenger1": [
+   -0.42,
+   0.53,
+   0.95
+  ],
+  "Passenger2": [
+   0.0,
+   0.53,
+   0.95
+  ],
+  "Passenger3": [
+   0.42,
+   0.53,
+   0.95
+  ],
+  "eye": [
+   -0.37,
+   1.2,
+   0.05
+  ],
+  "wheel": [
+   -0.37,
+   0.86,
+   -0.3
+  ],
+  "ankles0": [
+   -0.46,
+   0.3,
+   -0.55
+  ],
+  "ankles1": [
+   -0.28,
+   0.3,
+   -0.55
+  ],
+  "pedals0": [
+   -0.46,
+   0.27,
+   -0.69
+  ],
+  "pedals1": [
+   -0.28,
+   0.27,
+   -0.69
+  ],
+  "hood": [
+   0.0,
+   1.18,
+   -1.05
+  ],
+  "Entry": [
+   -1.35,
+   0.0,
+   -0.05
+  ],
+  "Door": [
+   -0.92,
+   0.895,
+   -0.3
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Cluster": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Helm": [
+   -0.37,
+   0.86,
+   -0.3
+  ],
+  "Wheel0": [
+   -0.79,
+   0.334,
+   -1.42
+  ],
+  "Wheel1": [
+   0.79,
+   0.334,
+   -1.42
+  ],
+  "Wheel2": [
+   -0.79,
+   0.334,
+   1.33
+  ],
+  "Wheel3": [
+   0.79,
+   0.334,
+   1.33
+  ]
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.3319
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.3319
+  },
+  {
+   "node": "Wheel2",
+   "r": 0.3319
+  },
+  {
+   "node": "Wheel3",
+   "r": 0.3319
+  }
+ ],
+ "collision": {
+  "circlesXZ": [
+   [
+    0.0,
+    1.442,
+    0.901
+   ],
+   [
+    0.0,
+    0.483,
+    0.901
+   ],
+   [
+    0.0,
+    -0.477,
+    0.901
+   ],
+   [
+    0.0,
+    -1.436,
+    0.901
+   ]
+  ],
+  "massKg": 1560
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 68683,
+   "bytes": 1517552,
+   "url": "../../../motor/assets/m06_sedan/m06_sedan_lod0.glb",
+   "plain": "../../../motor/assets/m06_sedan/m06_sedan_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 31301,
+   "bytes": 836664,
+   "url": "../../../motor/assets/m06_sedan/m06_sedan_lod1.glb",
+   "plain": "../../../motor/assets/m06_sedan/m06_sedan_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 13053,
+   "bytes": 418288,
+   "url": "../../../motor/assets/m06_sedan/m06_sedan_lod2.glb",
+   "plain": "../../../motor/assets/m06_sedan/m06_sedan_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m06_sedan/m06_sedan.blend"
+}

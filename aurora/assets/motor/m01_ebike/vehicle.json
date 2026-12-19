@@ -1,0 +1,234 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m01_ebike",
+ "libraryId": "fleet_m01_ebike",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "ebike",
+ "brand": "椰风 YEFENG",
+ "model": "小椰 Y1",
+ "title": "椰风 · 小椰 Y1 轻便电动自行车",
+ "massKg": 52,
+ "seats": 1,
+ "layout": "single",
+ "wheelbase": 1.2,
+ "price": 2799,
+ "audio": {
+  "profile": "ebike"
+ },
+ "colours": [
+  {
+   "name": "椰青绿",
+   "paint": [
+    0.36,
+    0.58,
+    0.34
+   ]
+  },
+  {
+   "name": "珊瑚粉",
+   "paint": [
+    0.86,
+    0.47,
+    0.42
+   ]
+  },
+  {
+   "name": "琼海蓝",
+   "paint": [
+    0.12,
+    0.33,
+    0.56
+   ]
+  },
+  {
+   "name": "沙滩米",
+   "paint": [
+    0.84,
+    0.79,
+    0.66
+   ]
+  },
+  {
+   "name": "火山灰",
+   "paint": [
+    0.22,
+    0.22,
+    0.24
+   ]
+  }
+ ],
+ "tune": {
+  "vmax": 6.9,
+  "accel": 1.5,
+  "brake": 4.2,
+  "mu": 0.9,
+  "cg": 0.62,
+  "response": 5.0,
+  "lock": 0.75,
+  "reverse": 0.0,
+  "spring": 2.2,
+  "damping": 0.5,
+  "lean": true,
+  "rake": 0.384,
+  "trail": 0.075
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.23,
+   "steer": true,
+   "drive": false
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.23,
+   "steer": false,
+   "drive": true
+  }
+ ],
+ "dims": [
+  1.773,
+  0.653,
+  1.174
+ ],
+ "bounds": [
+  [
+   -0.3458,
+   -0.0034,
+   -0.8599
+  ],
+  [
+   0.3073,
+   1.1709,
+   0.913
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   0.0,
+   0.742,
+   0.3
+  ],
+  "GripL": [
+   -0.242,
+   1.03,
+   -0.155
+  ],
+  "GripR": [
+   0.242,
+   1.03,
+   -0.155
+  ],
+  "FootL": [
+   -0.2,
+   0.291,
+   0.215
+  ],
+  "FootR": [
+   0.2,
+   0.291,
+   -0.095
+  ],
+  "GroundL": [
+   -0.3,
+   0.0,
+   0.12
+  ],
+  "eye": [
+   0.0,
+   1.492,
+   0.16
+  ],
+  "hood": [
+   0.0,
+   1.12,
+   -0.62
+  ],
+  "Entry": [
+   -0.55,
+   0.0,
+   0.15
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Fork": [
+   0.0,
+   0.77,
+   -0.3639
+  ],
+  "Wheel0": [
+   0.0,
+   0.23,
+   -0.6
+  ],
+  "Wheel1": [
+   0.0,
+   0.23,
+   0.6
+  ],
+  "Stand": [
+   0.0,
+   0.255,
+   0.42
+  ]
+ },
+ "collision": {
+  "circlesXZ": [
+   [
+    -0.019,
+    0.586,
+    0.32
+   ],
+   [
+    -0.019,
+    0.307,
+    0.32
+   ],
+   [
+    -0.019,
+    0.027,
+    0.32
+   ],
+   [
+    -0.019,
+    -0.253,
+    0.32
+   ],
+   [
+    -0.019,
+    -0.533,
+    0.32
+   ]
+  ],
+  "massKg": 52
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 29000,
+   "bytes": 752316,
+   "url": "../../../motor/assets/m01_ebike/m01_ebike_lod0.glb",
+   "plain": "../../../motor/assets/m01_ebike/m01_ebike_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 12168,
+   "bytes": 337688,
+   "url": "../../../motor/assets/m01_ebike/m01_ebike_lod1.glb",
+   "plain": "../../../motor/assets/m01_ebike/m01_ebike_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 4851,
+   "bytes": 165188,
+   "url": "../../../motor/assets/m01_ebike/m01_ebike_lod2.glb",
+   "plain": "../../../motor/assets/m01_ebike/m01_ebike_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m01_ebike/m01_ebike.blend"
+}

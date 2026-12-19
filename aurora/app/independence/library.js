@@ -7,12 +7,18 @@ const json = async (path) => {
   if (!response.ok) throw Error(path)
   return response.json()
 }
-export async function catalog() {
+export async function catalog(useMotor = false) {
   const [core, added] = await Promise.all(
     ['catalog.json', 'additions.json'].map(json),
   )
   if (core.schema !== 'hn.library/1') throw Error('Unsupported library')
   const assets = { ...core.assets, ...added }
+  if (useMotor) {
+    const motor = await json('../../../assets/motor/catalog.runtime.json')
+    Object.assign(assets, motor.assets)
+    const aliases = {bus:'m11_bus',cycle:'m01_ebike',delivery:'m12_van',family:'m09_mpv',foluo:'m08_suv',haifu:'m06_sedan',jade:'m05_micro',liangpeng:'m03_rickshaw',scooter:'m02_scooter',shuttle:'m11_bus',taxi:'m07_taxi',trike:'m04_cargo',wancheng:'m10_sports'}
+    for(const [old,id] of Object.entries(aliases)) assets['fleet_'+old] = {...structuredClone(motor.assets['fleet_'+id]),vehicleAlias:true}
+  }
   for (const asset of Object.values(assets)) {
     Object.assign(asset, {
       license: asset.license || core.license,
@@ -27,7 +33,7 @@ export async function catalog() {
       asset.url = asset.lods[0].url
       asset.lodDistances = [0, 32, 90, 360]
     } else asset.url = href(asset.url)
-    asset.blend = href(asset.blend)
+    if (asset.blend) asset.blend = href(asset.blend)
   }
   return assets
 }

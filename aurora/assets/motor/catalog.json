@@ -1,0 +1,2177 @@
+{
+ "schema": "hn.motor.catalog/1",
+ "assets": {
+  "fleet_m01_ebike": {
+   "category": "vehicle",
+   "title": "椰风 · 小椰 Y1 轻便电动自行车",
+   "blend": "../../../motor/assets/m01_ebike/m01_ebike.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -0.3458,
+     -0.0034,
+     -0.8599
+    ],
+    [
+     0.3073,
+     1.1709,
+     0.913
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     0,
+     0.742,
+     0.3
+    ],
+    "GripL": [
+     -0.242,
+     1.03,
+     -0.155
+    ],
+    "GripR": [
+     0.242,
+     1.03,
+     -0.155
+    ],
+    "FootL": [
+     -0.2,
+     0.291,
+     0.215
+    ],
+    "FootR": [
+     0.2,
+     0.291,
+     -0.095
+    ],
+    "GroundL": [
+     -0.3,
+     0,
+     0.12
+    ],
+    "eye": [
+     0,
+     1.492,
+     0.16
+    ],
+    "hood": [
+     0,
+     1.12,
+     -0.62
+    ],
+    "Entry": [
+     -0.55,
+     0,
+     0.15
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Fork": [
+     0,
+     0.77,
+     -0.3639
+    ],
+    "Wheel0": [
+     0,
+     0.23,
+     -0.6
+    ],
+    "Wheel1": [
+     0,
+     0.23,
+     0.6
+    ],
+    "Stand": [
+     0,
+     0.255,
+     0.42
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      -0.019,
+      0.586,
+      0.32
+     ],
+     [
+      -0.019,
+      0.307,
+      0.32
+     ],
+     [
+      -0.019,
+      0.027,
+      0.32
+     ],
+     [
+      -0.019,
+      -0.253,
+      0.32
+     ],
+     [
+      -0.019,
+      -0.533,
+      0.32
+     ]
+    ],
+    "massKg": 52
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 29000,
+     "url": "../../../motor/assets/m01_ebike/m01_ebike_lod0.glb",
+     "plain": "../../../motor/assets/m01_ebike/m01_ebike_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 12168,
+     "url": "../../../motor/assets/m01_ebike/m01_ebike_lod1.glb",
+     "plain": "../../../motor/assets/m01_ebike/m01_ebike_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 4851,
+     "url": "../../../motor/assets/m01_ebike/m01_ebike_lod2.glb",
+     "plain": "../../../motor/assets/m01_ebike/m01_ebike_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m01_ebike/vehicle.json"
+  },
+  "fleet_m02_scooter": {
+   "category": "vehicle",
+   "title": "椰风 · 浪花 S3 电动踏板摩托",
+   "blend": "../../../motor/assets/m02_scooter/m02_scooter.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -0.3725,
+     0,
+     -0.9618
+    ],
+    [
+     0.36,
+     1.1755,
+     0.9947
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     0,
+     0.79,
+     0.2
+    ],
+    "Passenger0": [
+     0,
+     0.815,
+     0.6
+    ],
+    "GripL": [
+     -0.288,
+     1.04,
+     -0.19
+    ],
+    "GripR": [
+     0.288,
+     1.04,
+     -0.19
+    ],
+    "FootL": [
+     -0.11,
+     0.325,
+     -0.08
+    ],
+    "FootR": [
+     0.11,
+     0.325,
+     -0.08
+    ],
+    "GroundL": [
+     -0.32,
+     0,
+     0.05
+    ],
+    "eye": [
+     0,
+     1.54,
+     0.08
+    ],
+    "hood": [
+     0,
+     1.25,
+     -0.7
+    ],
+    "Entry": [
+     -0.6,
+     0,
+     0.2
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Fork": [
+     0,
+     0.76,
+     -0.3743
+    ],
+    "Cluster": [
+     0,
+     1.104,
+     -0.226
+    ],
+    "Wheel0": [
+     0,
+     0.27,
+     -0.66
+    ],
+    "Wheel1": [
+     0,
+     0.27,
+     0.66
+    ],
+    "Stand": [
+     -0.17,
+     0.205,
+     0.1
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      -0.006,
+      0.628,
+      0.359
+     ],
+     [
+      -0.006,
+      0.322,
+      0.359
+     ],
+     [
+      -0.006,
+      0.016,
+      0.359
+     ],
+     [
+      -0.006,
+      -0.29,
+      0.359
+     ],
+     [
+      -0.006,
+      -0.596,
+      0.359
+     ]
+    ],
+    "massKg": 98
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 36050,
+     "url": "../../../motor/assets/m02_scooter/m02_scooter_lod0.glb",
+     "plain": "../../../motor/assets/m02_scooter/m02_scooter_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 15132,
+     "url": "../../../motor/assets/m02_scooter/m02_scooter_lod1.glb",
+     "plain": "../../../motor/assets/m02_scooter/m02_scooter_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 6042,
+     "url": "../../../motor/assets/m02_scooter/m02_scooter_lod2.glb",
+     "plain": "../../../motor/assets/m02_scooter/m02_scooter_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m02_scooter/vehicle.json"
+  },
+  "fleet_m03_rickshaw": {
+   "category": "vehicle",
+   "title": "岛工 · 骑楼客 R2 载客三轮",
+   "blend": "../../../motor/assets/m03_rickshaw/m03_rickshaw.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -0.7764,
+     0,
+     -1.03
+    ],
+    [
+     0.8166,
+     1.742,
+     1.19
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.4,
+     0.81,
+     0.25
+    ],
+    "Passenger0": [
+     0.12,
+     0.645,
+     0.8
+    ],
+    "Passenger1": [
+     0.45,
+     0.645,
+     0.8
+    ],
+    "GripL": [
+     -0.65,
+     1.07,
+     -0.2429
+    ],
+    "GripR": [
+     -0.15,
+     1.07,
+     -0.2429
+    ],
+    "FootL": [
+     -0.5,
+     0.325,
+     -0.12
+    ],
+    "FootR": [
+     -0.3,
+     0.325,
+     -0.12
+    ],
+    "GroundL": [
+     -0.72,
+     0,
+     0.1
+    ],
+    "eye": [
+     -0.4,
+     1.56,
+     0.13
+    ],
+    "hood": [
+     -0.4,
+     1.3,
+     -0.85
+    ],
+    "Entry": [
+     -1.02,
+     0,
+     0.25
+    ],
+    "PassengerEntry": [
+     1.115,
+     0,
+     0.02
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Fork": [
+     -0.4,
+     0.76,
+     -0.4816
+    ],
+    "Cluster": [
+     -0.4,
+     1.072,
+     -0.3639
+    ],
+    "Wheel0": [
+     -0.4,
+     0.245,
+     -0.75
+    ],
+    "Wheel1": [
+     -0.4,
+     0.245,
+     0.75
+    ],
+    "Wheel2": [
+     0.755,
+     0.245,
+     0.55
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0.02,
+      0.394,
+      0.781
+     ],
+     [
+      0.02,
+      -0.234,
+      0.781
+     ]
+    ],
+    "massKg": 210
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 38940,
+     "url": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod0.glb",
+     "plain": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 16345,
+     "url": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod1.glb",
+     "plain": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 6529,
+     "url": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod2.glb",
+     "plain": "../../../motor/assets/m03_rickshaw/m03_rickshaw_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m03_rickshaw/vehicle.json"
+  },
+  "fleet_m04_cargo": {
+   "category": "vehicle",
+   "title": "岛工 · 担当 C5 电动货运三轮",
+   "blend": "../../../motor/assets/m04_cargo/m04_cargo.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -0.6675,
+     0,
+     -1.3925
+    ],
+    [
+     0.6675,
+     1.894,
+     1.9052
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     0,
+     0.88,
+     -0.14
+    ],
+    "GripL": [
+     -0.315,
+     1.08,
+     -0.4177
+    ],
+    "GripR": [
+     0.315,
+     1.08,
+     -0.4177
+    ],
+    "FootL": [
+     -0.15,
+     0.47,
+     -0.6
+    ],
+    "FootR": [
+     0.15,
+     0.47,
+     -0.6
+    ],
+    "GroundL": [
+     -0.42,
+     0,
+     -0.25
+    ],
+    "eye": [
+     0,
+     1.63,
+     -0.26
+    ],
+    "hood": [
+     0,
+     1.45,
+     -1.25
+    ],
+    "Entry": [
+     -0.75,
+     0,
+     -0.2
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Fork": [
+     0,
+     0.8,
+     -0.7863
+    ],
+    "Cluster": [
+     0,
+     1.171,
+     -0.6107
+    ],
+    "Wheel0": [
+     0,
+     0.27,
+     -1.0825
+    ],
+    "Wheel1": [
+     -0.5,
+     0.28,
+     1.0825
+    ],
+    "Wheel2": [
+     0.5,
+     0.28,
+     1.0825
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0,
+      1.238,
+      0.654
+     ],
+     [
+      0,
+      0.583,
+      0.654
+     ],
+     [
+      0,
+      -0.071,
+      0.654
+     ],
+     [
+      0,
+      -0.725,
+      0.654
+     ]
+    ],
+    "massKg": 360
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 37278,
+     "url": "../../../motor/assets/m04_cargo/m04_cargo_lod0.glb",
+     "plain": "../../../motor/assets/m04_cargo/m04_cargo_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 15645,
+     "url": "../../../motor/assets/m04_cargo/m04_cargo_lod1.glb",
+     "plain": "../../../motor/assets/m04_cargo/m04_cargo_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 6247,
+     "url": "../../../motor/assets/m04_cargo/m04_cargo_lod2.glb",
+     "plain": "../../../motor/assets/m04_cargo/m04_cargo_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m04_cargo/vehicle.json"
+  },
+  "fleet_m05_micro": {
+   "category": "vehicle",
+   "title": "南洋 · 豆豆 微型电动车",
+   "blend": "../../../motor/assets/m05_micro/m05_micro.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -0.8651,
+     -0.0264,
+     -1.567
+    ],
+    [
+     0.8651,
+     1.6,
+     1.5647
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.32,
+     0.56,
+     0.04
+    ],
+    "Passenger0": [
+     0.32,
+     0.56,
+     0.04
+    ],
+    "Passenger1": [
+     -0.3,
+     0.57,
+     0.8
+    ],
+    "Passenger2": [
+     0.3,
+     0.57,
+     0.8
+    ],
+    "eye": [
+     -0.32,
+     1.29,
+     -0.03
+    ],
+    "hood": [
+     0,
+     1.12,
+     -0.95
+    ],
+    "wheel": [
+     -0.32,
+     0.9,
+     -0.32
+    ],
+    "ankles0": [
+     -0.41,
+     0.3,
+     -0.58
+    ],
+    "ankles1": [
+     -0.23,
+     0.3,
+     -0.58
+    ],
+    "pedals0": [
+     -0.41,
+     0.27,
+     -0.67
+    ],
+    "pedals1": [
+     -0.23,
+     0.27,
+     -0.67
+    ],
+    "Entry": [
+     -1.25,
+     0,
+     0
+    ],
+    "Door": [
+     -0.79,
+     0.885,
+     -0.02
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Cluster": [
+     0,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.32,
+     0.9,
+     -0.32
+    ],
+    "Wheel0": [
+     -0.665,
+     0.278,
+     -1
+    ],
+    "Wheel1": [
+     0.665,
+     0.278,
+     -1
+    ],
+    "Wheel2": [
+     -0.665,
+     0.278,
+     1
+    ],
+    "Wheel3": [
+     0.665,
+     0.278,
+     1
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0,
+      0.783,
+      0.766
+     ],
+     [
+      0,
+      -0.001,
+      0.766
+     ],
+     [
+      0,
+      -0.785,
+      0.766
+     ]
+    ],
+    "massKg": 820
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 66774,
+     "url": "../../../motor/assets/m05_micro/m05_micro_lod0.glb",
+     "plain": "../../../motor/assets/m05_micro/m05_micro_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 29956,
+     "url": "../../../motor/assets/m05_micro/m05_micro_lod1.glb",
+     "plain": "../../../motor/assets/m05_micro/m05_micro_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 11437,
+     "url": "../../../motor/assets/m05_micro/m05_micro_lod2.glb",
+     "plain": "../../../motor/assets/m05_micro/m05_micro_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m05_micro/vehicle.json"
+  },
+  "fleet_m06_sedan": {
+   "category": "vehicle",
+   "title": "南洋 · 海岸 家用轿车",
+   "blend": "../../../motor/assets/m06_sedan/m06_sedan.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -1.066,
+     -0.0321,
+     -2.3554
+    ],
+    [
+     1.0642,
+     1.47,
+     2.3616
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.37,
+     0.52,
+     0.12
+    ],
+    "Passenger0": [
+     0.37,
+     0.52,
+     0.12
+    ],
+    "Passenger1": [
+     -0.42,
+     0.53,
+     0.95
+    ],
+    "Passenger2": [
+     0,
+     0.53,
+     0.95
+    ],
+    "Passenger3": [
+     0.42,
+     0.53,
+     0.95
+    ],
+    "eye": [
+     -0.37,
+     1.2,
+     0.05
+    ],
+    "wheel": [
+     -0.37,
+     0.86,
+     -0.3
+    ],
+    "ankles0": [
+     -0.46,
+     0.3,
+     -0.55
+    ],
+    "ankles1": [
+     -0.28,
+     0.3,
+     -0.55
+    ],
+    "pedals0": [
+     -0.46,
+     0.27,
+     -0.69
+    ],
+    "pedals1": [
+     -0.28,
+     0.27,
+     -0.69
+    ],
+    "hood": [
+     0,
+     1.18,
+     -1.05
+    ],
+    "Entry": [
+     -1.35,
+     0,
+     -0.05
+    ],
+    "Door": [
+     -0.92,
+     0.895,
+     -0.3
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Cluster": [
+     0,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.37,
+     0.86,
+     -0.3
+    ],
+    "Wheel0": [
+     -0.79,
+     0.334,
+     -1.42
+    ],
+    "Wheel1": [
+     0.79,
+     0.334,
+     -1.42
+    ],
+    "Wheel2": [
+     -0.79,
+     0.334,
+     1.33
+    ],
+    "Wheel3": [
+     0.79,
+     0.334,
+     1.33
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0,
+      1.442,
+      0.901
+     ],
+     [
+      0,
+      0.483,
+      0.901
+     ],
+     [
+      0,
+      -0.477,
+      0.901
+     ],
+     [
+      0,
+      -1.436,
+      0.901
+     ]
+    ],
+    "massKg": 1560
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 68683,
+     "url": "../../../motor/assets/m06_sedan/m06_sedan_lod0.glb",
+     "plain": "../../../motor/assets/m06_sedan/m06_sedan_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 31301,
+     "url": "../../../motor/assets/m06_sedan/m06_sedan_lod1.glb",
+     "plain": "../../../motor/assets/m06_sedan/m06_sedan_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 13053,
+     "url": "../../../motor/assets/m06_sedan/m06_sedan_lod2.glb",
+     "plain": "../../../motor/assets/m06_sedan/m06_sedan_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m06_sedan/vehicle.json"
+  },
+  "fleet_m07_taxi": {
+   "category": "vehicle",
+   "title": "南洋 · 海岸 出租车",
+   "blend": "../../../motor/assets/m07_taxi/m07_taxi.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -1.066,
+     -0.0321,
+     -2.3554
+    ],
+    [
+     1.0642,
+     1.6404,
+     2.3616
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.37,
+     0.52,
+     0.12
+    ],
+    "Passenger0": [
+     0.37,
+     0.52,
+     0.12
+    ],
+    "Passenger1": [
+     -0.42,
+     0.53,
+     0.95
+    ],
+    "Passenger2": [
+     0,
+     0.53,
+     0.95
+    ],
+    "Passenger3": [
+     0.42,
+     0.53,
+     0.95
+    ],
+    "eye": [
+     -0.37,
+     1.2,
+     0.05
+    ],
+    "wheel": [
+     -0.37,
+     0.86,
+     -0.3
+    ],
+    "ankles0": [
+     -0.46,
+     0.3,
+     -0.55
+    ],
+    "ankles1": [
+     -0.28,
+     0.3,
+     -0.55
+    ],
+    "pedals0": [
+     -0.46,
+     0.27,
+     -0.69
+    ],
+    "pedals1": [
+     -0.28,
+     0.27,
+     -0.69
+    ],
+    "hood": [
+     0,
+     1.18,
+     -1.05
+    ],
+    "Entry": [
+     -1.35,
+     0,
+     -0.05
+    ],
+    "Door": [
+     -0.92,
+     0.895,
+     -0.3
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Cluster": [
+     0,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.37,
+     0.86,
+     -0.3
+    ],
+    "Wheel0": [
+     -0.79,
+     0.334,
+     -1.42
+    ],
+    "Wheel1": [
+     0.79,
+     0.334,
+     -1.42
+    ],
+    "Wheel2": [
+     -0.79,
+     0.334,
+     1.33
+    ],
+    "Wheel3": [
+     0.79,
+     0.334,
+     1.33
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0,
+      1.442,
+      0.901
+     ],
+     [
+      0,
+      0.483,
+      0.901
+     ],
+     [
+      0,
+      -0.477,
+      0.901
+     ],
+     [
+      0,
+      -1.436,
+      0.901
+     ]
+    ],
+    "massKg": 1610
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 75314,
+     "url": "../../../motor/assets/m07_taxi/m07_taxi_lod0.glb",
+     "plain": "../../../motor/assets/m07_taxi/m07_taxi_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 34071,
+     "url": "../../../motor/assets/m07_taxi/m07_taxi_lod1.glb",
+     "plain": "../../../motor/assets/m07_taxi/m07_taxi_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 14219,
+     "url": "../../../motor/assets/m07_taxi/m07_taxi_lod2.glb",
+     "plain": "../../../motor/assets/m07_taxi/m07_taxi_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m07_taxi/vehicle.json"
+  },
+  "fleet_m08_suv": {
+   "category": "vehicle",
+   "title": "南洋 · 五指 中型SUV",
+   "blend": "../../../motor/assets/m08_suv/m08_suv.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -1.1215,
+     -0.0341,
+     -2.3963
+    ],
+    [
+     1.1215,
+     1.7498,
+     2.3868
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.4,
+     0.69,
+     0.08
+    ],
+    "Passenger0": [
+     0.4,
+     0.69,
+     0.08
+    ],
+    "Passenger1": [
+     -0.44,
+     0.7,
+     0.99
+    ],
+    "Passenger2": [
+     0,
+     0.7,
+     0.99
+    ],
+    "Passenger3": [
+     0.44,
+     0.7,
+     0.99
+    ],
+    "eye": [
+     -0.4,
+     1.4,
+     0
+    ],
+    "hood": [
+     0,
+     1.3,
+     -1.1
+    ],
+    "wheel": [
+     -0.4,
+     1.01,
+     -0.33
+    ],
+    "ankles0": [
+     -0.49,
+     0.4,
+     -0.62
+    ],
+    "ankles1": [
+     -0.31,
+     0.4,
+     -0.62
+    ],
+    "pedals0": [
+     -0.49,
+     0.37,
+     -0.73
+    ],
+    "pedals1": [
+     -0.31,
+     0.37,
+     -0.73
+    ],
+    "Entry": [
+     -1.45,
+     0,
+     -0.1
+    ],
+    "Door": [
+     -0.98,
+     1.03,
+     -0.3
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Cluster": [
+     0,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.4,
+     1.01,
+     -0.33
+    ],
+    "Wheel0": [
+     -0.81,
+     0.37,
+     -1.45
+    ],
+    "Wheel1": [
+     0.81,
+     0.37,
+     -1.45
+    ],
+    "Wheel2": [
+     -0.81,
+     0.37,
+     1.37
+    ],
+    "Wheel3": [
+     0.81,
+     0.37,
+     1.37
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0.002,
+      1.421,
+      0.947
+     ],
+     [
+      0.002,
+      0.47,
+      0.947
+     ],
+     [
+      0.002,
+      -0.48,
+      0.947
+     ],
+     [
+      0.002,
+      -1.43,
+      0.947
+     ]
+    ],
+    "massKg": 1980
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 75452,
+     "url": "../../../motor/assets/m08_suv/m08_suv_lod0.glb",
+     "plain": "../../../motor/assets/m08_suv/m08_suv_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 34211,
+     "url": "../../../motor/assets/m08_suv/m08_suv_lod1.glb",
+     "plain": "../../../motor/assets/m08_suv/m08_suv_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 14149,
+     "url": "../../../motor/assets/m08_suv/m08_suv_lod2.glb",
+     "plain": "../../../motor/assets/m08_suv/m08_suv_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m08_suv/vehicle.json"
+  },
+  "fleet_m09_mpv": {
+   "category": "vehicle",
+   "title": "南洋 · 万泉 家用MPV",
+   "blend": "../../../motor/assets/m09_mpv/m09_mpv.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -1.069,
+     0.0021,
+     -2.4217
+    ],
+    [
+     1.069,
+     1.8091,
+     2.4272
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.4,
+     0.62,
+     -0.1
+    ],
+    "Passenger0": [
+     0.4,
+     0.62,
+     -0.1
+    ],
+    "Passenger1": [
+     -0.4,
+     0.64,
+     0.84
+    ],
+    "Passenger2": [
+     0.4,
+     0.64,
+     0.84
+    ],
+    "Passenger3": [
+     -0.42,
+     0.66,
+     1.84
+    ],
+    "Passenger4": [
+     0,
+     0.66,
+     1.84
+    ],
+    "Passenger5": [
+     0.42,
+     0.66,
+     1.84
+    ],
+    "eye": [
+     -0.4,
+     1.36,
+     -0.17
+    ],
+    "hood": [
+     0,
+     1.3,
+     -1.55
+    ],
+    "wheel": [
+     -0.4,
+     1,
+     -0.48
+    ],
+    "ankles0": [
+     -0.49,
+     0.48,
+     -0.84
+    ],
+    "ankles1": [
+     -0.31,
+     0.48,
+     -0.84
+    ],
+    "pedals0": [
+     -0.49,
+     0.46,
+     -0.93
+    ],
+    "pedals1": [
+     -0.31,
+     0.46,
+     -0.93
+    ],
+    "Entry": [
+     -1.45,
+     0,
+     -0.25
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Cluster": [
+     0,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.4,
+     1,
+     -0.48
+    ],
+    "Wheel0": [
+     -0.8,
+     0.335,
+     -1.425
+    ],
+    "Wheel1": [
+     0.8,
+     0.335,
+     -1.425
+    ],
+    "Wheel2": [
+     -0.8,
+     0.335,
+     1.425
+    ],
+    "Wheel3": [
+     0.8,
+     0.335,
+     1.425
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0,
+      1.498,
+      0.911
+     ],
+     [
+      0,
+      0.501,
+      0.911
+     ],
+     [
+      0,
+      -0.496,
+      0.911
+     ],
+     [
+      0,
+      -1.493,
+      0.911
+     ]
+    ],
+    "massKg": 2050
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 77130,
+     "url": "../../../motor/assets/m09_mpv/m09_mpv_lod0.glb",
+     "plain": "../../../motor/assets/m09_mpv/m09_mpv_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 34775,
+     "url": "../../../motor/assets/m09_mpv/m09_mpv_lod1.glb",
+     "plain": "../../../motor/assets/m09_mpv/m09_mpv_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 14690,
+     "url": "../../../motor/assets/m09_mpv/m09_mpv_lod2.glb",
+     "plain": "../../../motor/assets/m09_mpv/m09_mpv_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m09_mpv/vehicle.json"
+  },
+  "fleet_m10_sports": {
+   "category": "vehicle",
+   "title": "潮汐 · 浪潮 GT 电动跑车",
+   "blend": "../../../motor/assets/m10_sports/m10_sports.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -1.0101,
+     0.0021,
+     -2.2943
+    ],
+    [
+     1.0101,
+     1.2199,
+     2.2162
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.38,
+     0.33,
+     0.36
+    ],
+    "Passenger0": [
+     0.38,
+     0.33,
+     0.36
+    ],
+    "eye": [
+     -0.38,
+     1,
+     0.28
+    ],
+    "hood": [
+     0,
+     1,
+     -0.9
+    ],
+    "wheel": [
+     -0.38,
+     0.63,
+     -0.04
+    ],
+    "ankles0": [
+     -0.47,
+     0.26,
+     -0.5
+    ],
+    "ankles1": [
+     -0.29,
+     0.26,
+     -0.5
+    ],
+    "pedals0": [
+     -0.47,
+     0.24,
+     -0.61
+    ],
+    "pedals1": [
+     -0.29,
+     0.24,
+     -0.61
+    ],
+    "Entry": [
+     -1.4,
+     0,
+     0.15
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Cluster": [
+     0,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.38,
+     0.63,
+     -0.04
+    ],
+    "Wheel0": [
+     -0.83,
+     0.34,
+     -1.275
+    ],
+    "Wheel1": [
+     0.83,
+     0.34,
+     -1.275
+    ],
+    "Wheel2": [
+     -0.84,
+     0.34,
+     1.275
+    ],
+    "Wheel3": [
+     0.84,
+     0.34,
+     1.275
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0,
+      1.234,
+      0.962
+     ],
+     [
+      0,
+      0.385,
+      0.962
+     ],
+     [
+      0,
+      -0.463,
+      0.962
+     ],
+     [
+      0,
+      -1.312,
+      0.962
+     ]
+    ],
+    "massKg": 1780
+   },
+   "wheelRadius": 0.185,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 68657,
+     "url": "../../../motor/assets/m10_sports/m10_sports_lod0.glb",
+     "plain": "../../../motor/assets/m10_sports/m10_sports_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 30864,
+     "url": "../../../motor/assets/m10_sports/m10_sports_lod1.glb",
+     "plain": "../../../motor/assets/m10_sports/m10_sports_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 13262,
+     "url": "../../../motor/assets/m10_sports/m10_sports_lod2.glb",
+     "plain": "../../../motor/assets/m10_sports/m10_sports_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m10_sports/vehicle.json"
+  },
+  "fleet_m11_bus": {
+   "category": "vehicle",
+   "title": "环岛 · 绿岛 B10 纯电城市公交",
+   "blend": "../../../motor/assets/m11_bus/m11_bus.blend",
+   "traffic": false,
+   "bounds": [
+    [
+     -1.58,
+     0.003,
+     -5.605
+    ],
+    [
+     1.58,
+     3.2075,
+     5.3372
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.72,
+     1.06,
+     -4.1
+    ],
+    "eye": [
+     -0.72,
+     1.78,
+     -4.18
+    ],
+    "wheel": [
+     -0.72,
+     1.28,
+     -4.52
+    ],
+    "hood": [
+     0,
+     1.7,
+     -5.05
+    ],
+    "Door": [
+     1.25,
+     1.2,
+     -4.42
+    ],
+    "Entry": [
+     1.9,
+     0,
+     -4.42
+    ],
+    "ankles0": [
+     -0.81,
+     0.66,
+     -4.8
+    ],
+    "ankles1": [
+     -0.63,
+     0.66,
+     -4.8
+    ],
+    "pedals0": [
+     -0.81,
+     0.68,
+     -4.91
+    ],
+    "pedals1": [
+     -0.65,
+     0.68,
+     -4.91
+    ],
+    "Passenger0": [
+     -1.05,
+     0.91,
+     -3.03
+    ],
+    "Passenger1": [
+     -0.61,
+     0.91,
+     -3.03
+    ],
+    "Passenger2": [
+     -1.05,
+     0.91,
+     -1.73
+    ],
+    "Passenger3": [
+     -0.61,
+     0.91,
+     -1.73
+    ],
+    "Passenger4": [
+     -1.05,
+     0.91,
+     -0.93
+    ],
+    "Passenger5": [
+     -0.61,
+     0.91,
+     -0.93
+    ],
+    "Passenger6": [
+     -1.05,
+     1.21,
+     -2.43
+    ],
+    "Passenger7": [
+     -0.61,
+     1.21,
+     -2.43
+    ],
+    "Passenger8": [
+     0.61,
+     0.91,
+     -1.53
+    ],
+    "Passenger9": [
+     1.05,
+     0.91,
+     -1.53
+    ],
+    "Passenger10": [
+     0.61,
+     0.91,
+     -0.73
+    ],
+    "Passenger11": [
+     1.05,
+     0.91,
+     -0.73
+    ],
+    "Passenger12": [
+     0.61,
+     1.21,
+     -2.43
+    ],
+    "Passenger13": [
+     1.05,
+     1.21,
+     -2.43
+    ],
+    "Passenger14": [
+     -1.05,
+     1.17,
+     1.77
+    ],
+    "Passenger15": [
+     -0.61,
+     1.17,
+     1.77
+    ],
+    "Passenger16": [
+     0.61,
+     1.17,
+     1.77
+    ],
+    "Passenger17": [
+     1.05,
+     1.17,
+     1.77
+    ],
+    "Passenger18": [
+     -1.05,
+     1.17,
+     3.37
+    ],
+    "Passenger19": [
+     -0.61,
+     1.17,
+     3.37
+    ],
+    "Passenger20": [
+     0.61,
+     1.17,
+     3.37
+    ],
+    "Passenger21": [
+     1.05,
+     1.17,
+     3.37
+    ],
+    "Passenger22": [
+     -1.05,
+     1.17,
+     4.12
+    ],
+    "Passenger23": [
+     -0.61,
+     1.17,
+     4.12
+    ],
+    "Passenger24": [
+     0.61,
+     1.17,
+     4.12
+    ],
+    "Passenger25": [
+     1.05,
+     1.17,
+     4.12
+    ],
+    "Passenger26": [
+     -1.05,
+     1.35,
+     2.62
+    ],
+    "Passenger27": [
+     -0.61,
+     1.35,
+     2.62
+    ],
+    "Passenger28": [
+     0.61,
+     1.35,
+     2.62
+    ],
+    "Passenger29": [
+     1.05,
+     1.35,
+     2.62
+    ],
+    "Passenger30": [
+     -0.88,
+     1.27,
+     4.9
+    ],
+    "Passenger31": [
+     -0.44,
+     1.27,
+     4.9
+    ],
+    "Passenger32": [
+     0,
+     1.27,
+     4.9
+    ],
+    "Passenger33": [
+     0.44,
+     1.27,
+     4.9
+    ],
+    "Passenger34": [
+     0.88,
+     1.27,
+     4.9
+    ],
+    "Passenger35": [
+     -0.98,
+     0.91,
+     0.45
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "DoorF0": [
+     1.22,
+     0.34,
+     -4.99
+    ],
+    "DoorF1": [
+     1.22,
+     0.34,
+     -3.85
+    ],
+    "DoorM0": [
+     1.22,
+     0.34,
+     -0.23
+    ],
+    "DoorM1": [
+     1.22,
+     0.34,
+     1.01
+    ],
+    "Cluster": [
+     -0.65,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.72,
+     1.28,
+     -4.52
+    ],
+    "Wheel0": [
+     -1.06,
+     0.48,
+     -2.6
+    ],
+    "Wheel1": [
+     1.06,
+     0.48,
+     -2.6
+    ],
+    "Wheel2": [
+     -1,
+     0.48,
+     2.6
+    ],
+    "Wheel3": [
+     1,
+     0.48,
+     2.6
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0,
+      4.067,
+      1.245
+     ],
+     [
+      0,
+      2.722,
+      1.245
+     ],
+     [
+      0,
+      1.377,
+      1.245
+     ],
+     [
+      0,
+      0.032,
+      1.245
+     ],
+     [
+      0,
+      -1.314,
+      1.245
+     ],
+     [
+      0,
+      -2.659,
+      1.245
+     ],
+     [
+      0,
+      -4.004,
+      1.245
+     ]
+    ],
+    "massKg": 13200
+   },
+   "wheelRadius": 0.24,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 122443,
+     "url": "../../../motor/assets/m11_bus/m11_bus_lod0.glb",
+     "plain": "../../../motor/assets/m11_bus/m11_bus_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 53975,
+     "url": "../../../motor/assets/m11_bus/m11_bus_lod1.glb",
+     "plain": "../../../motor/assets/m11_bus/m11_bus_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 17235,
+     "url": "../../../motor/assets/m11_bus/m11_bus_lod2.glb",
+     "plain": "../../../motor/assets/m11_bus/m11_bus_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m11_bus/vehicle.json"
+  },
+  "fleet_m12_van": {
+   "category": "vehicle",
+   "title": "环岛 · 快线 V3 轻型物流厢车",
+   "blend": "../../../motor/assets/m12_van/m12_van.blend",
+   "traffic": true,
+   "bounds": [
+    [
+     -1.0948,
+     -0.0284,
+     -2.4771
+    ],
+    [
+     1.0948,
+     2.1,
+     2.5147
+    ]
+   ],
+   "anchors": {
+    "Seat": [
+     -0.42,
+     0.82,
+     -0.5
+    ],
+    "Passenger0": [
+     0.12,
+     0.82,
+     -0.5
+    ],
+    "Passenger1": [
+     0.52,
+     0.82,
+     -0.5
+    ],
+    "eye": [
+     -0.42,
+     1.62,
+     -0.56
+    ],
+    "hood": [
+     0,
+     1.55,
+     -1.9
+    ],
+    "wheel": [
+     -0.42,
+     1.17,
+     -0.86
+    ],
+    "ankles0": [
+     -0.51,
+     0.62,
+     -1.2
+    ],
+    "ankles1": [
+     -0.33,
+     0.62,
+     -1.2
+    ],
+    "pedals0": [
+     -0.51,
+     0.59,
+     -1.31
+    ],
+    "pedals1": [
+     -0.33,
+     0.59,
+     -1.31
+    ],
+    "Entry": [
+     -1.4,
+     0,
+     -0.9
+    ],
+    "Door": [
+     -0.92,
+     1.12,
+     -0.8
+    ]
+   },
+   "pivots": {
+    "Body": [
+     0,
+     0,
+     0
+    ],
+    "Cluster": [
+     0,
+     0,
+     0
+    ],
+    "Helm": [
+     -0.42,
+     1.17,
+     -0.86
+    ],
+    "Wheel0": [
+     -0.78,
+     0.327,
+     -1.62
+    ],
+    "Wheel1": [
+     0.78,
+     0.327,
+     -1.62
+    ],
+    "Wheel2": [
+     -0.78,
+     0.327,
+     1.43
+    ],
+    "Wheel3": [
+     0.78,
+     0.327,
+     1.43
+    ]
+   },
+   "rig": "motor",
+   "collision": {
+    "circlesXZ": [
+     [
+      0.002,
+      1.607,
+      0.89
+     ],
+     [
+      0.002,
+      0.813,
+      0.89
+     ],
+     [
+      0.002,
+      0.019,
+      0.89
+     ],
+     [
+      0.002,
+      -0.775,
+      0.89
+     ],
+     [
+      0.002,
+      -1.569,
+      0.89
+     ]
+    ],
+    "massKg": 2350
+   },
+   "wheelRadius": 0.19,
+   "lods": [
+    {
+     "distance": 0,
+     "triangles": 68835,
+     "url": "../../../motor/assets/m12_van/m12_van_lod0.glb",
+     "plain": "../../../motor/assets/m12_van/m12_van_lod0.glb"
+    },
+    {
+     "distance": 32,
+     "triangles": 31463,
+     "url": "../../../motor/assets/m12_van/m12_van_lod1.glb",
+     "plain": "../../../motor/assets/m12_van/m12_van_lod1.glb"
+    },
+    {
+     "distance": 90,
+     "triangles": 13095,
+     "url": "../../../motor/assets/m12_van/m12_van_lod2.glb",
+     "plain": "../../../motor/assets/m12_van/m12_van_lod2.glb"
+    }
+   ],
+   "license": "LicenseRef-Hainan-Project (original PROJECT MOTOR asset)",
+   "motor": "../../../motor/assets/m12_van/vehicle.json"
+  }
+ }
+}

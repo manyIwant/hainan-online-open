@@ -1,0 +1,275 @@
+{
+ "schema": "hn.motor.vehicle/1",
+ "id": "m09_mpv",
+ "libraryId": "fleet_m09_mpv",
+ "license": "Original work, PROJECT MOTOR (hainan-online). No third-party meshes or textures.",
+ "class": "mpv",
+ "brand": "南洋 NANYANG",
+ "model": "万泉",
+ "title": "南洋 · 万泉 家用MPV",
+ "massKg": 2050,
+ "seats": 7,
+ "layout": "car",
+ "wheelbase": 2.85,
+ "track": 1.6,
+ "tune": {
+  "vmax": 31,
+  "accel": 3.4,
+  "brake": 8.0,
+  "mu": 0.92,
+  "cg": 0.62,
+  "response": 5.2,
+  "lock": 0.58,
+  "reverse": 5,
+  "spring": 1.3,
+  "damping": 0.45,
+  "rollGain": 1.05,
+  "pitchGain": 0.9,
+  "drive": "front",
+  "lean": false
+ },
+ "audio": {
+  "profile": "ev_car"
+ },
+ "colours": [
+  {
+   "name": "珍珠白",
+   "paint": [
+    0.8,
+    0.81,
+    0.8
+   ]
+  },
+  {
+   "name": "万泉青",
+   "paint": [
+    0.16,
+    0.33,
+    0.33
+   ]
+  },
+  {
+   "name": "椰林灰",
+   "paint": [
+    0.33,
+    0.35,
+    0.34
+   ]
+  },
+  {
+   "name": "夜海蓝",
+   "paint": [
+    0.04,
+    0.08,
+    0.16
+   ]
+  },
+  {
+   "name": "沙滩金",
+   "paint": [
+    0.55,
+    0.47,
+    0.34
+   ]
+  }
+ ],
+ "price": 189800,
+ "dims": [
+  4.849,
+  2.138,
+  1.807
+ ],
+ "bounds": [
+  [
+   -1.069,
+   0.0021,
+   -2.4217
+  ],
+  [
+   1.069,
+   1.8091,
+   2.4272
+  ]
+ ],
+ "anchors": {
+  "Seat": [
+   -0.4,
+   0.62,
+   -0.1
+  ],
+  "Passenger0": [
+   0.4,
+   0.62,
+   -0.1
+  ],
+  "Passenger1": [
+   -0.4,
+   0.64,
+   0.84
+  ],
+  "Passenger2": [
+   0.4,
+   0.64,
+   0.84
+  ],
+  "Passenger3": [
+   -0.42,
+   0.66,
+   1.84
+  ],
+  "Passenger4": [
+   0.0,
+   0.66,
+   1.84
+  ],
+  "Passenger5": [
+   0.42,
+   0.66,
+   1.84
+  ],
+  "eye": [
+   -0.4,
+   1.36,
+   -0.17
+  ],
+  "hood": [
+   0.0,
+   1.3,
+   -1.55
+  ],
+  "wheel": [
+   -0.4,
+   1.0,
+   -0.48
+  ],
+  "ankles0": [
+   -0.49,
+   0.48,
+   -0.84
+  ],
+  "ankles1": [
+   -0.31,
+   0.48,
+   -0.84
+  ],
+  "pedals0": [
+   -0.49,
+   0.46,
+   -0.93
+  ],
+  "pedals1": [
+   -0.31,
+   0.46,
+   -0.93
+  ],
+  "Entry": [
+   -1.45,
+   0.0,
+   -0.25
+  ]
+ },
+ "pivots": {
+  "Body": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Cluster": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "Helm": [
+   -0.4,
+   1.0,
+   -0.48
+  ],
+  "Wheel0": [
+   -0.8,
+   0.335,
+   -1.425
+  ],
+  "Wheel1": [
+   0.8,
+   0.335,
+   -1.425
+  ],
+  "Wheel2": [
+   -0.8,
+   0.335,
+   1.425
+  ],
+  "Wheel3": [
+   0.8,
+   0.335,
+   1.425
+  ]
+ },
+ "wheels": [
+  {
+   "node": "Wheel0",
+   "r": 0.3329
+  },
+  {
+   "node": "Wheel1",
+   "r": 0.3329
+  },
+  {
+   "node": "Wheel2",
+   "r": 0.3329
+  },
+  {
+   "node": "Wheel3",
+   "r": 0.3329
+  }
+ ],
+ "collision": {
+  "circlesXZ": [
+   [
+    0.0,
+    1.498,
+    0.911
+   ],
+   [
+    0.0,
+    0.501,
+    0.911
+   ],
+   [
+    0.0,
+    -0.496,
+    0.911
+   ],
+   [
+    0.0,
+    -1.493,
+    0.911
+   ]
+  ],
+  "massKg": 2050
+ },
+ "lods": [
+  {
+   "distance": 0,
+   "triangles": 77130,
+   "bytes": 1594124,
+   "url": "../../../motor/assets/m09_mpv/m09_mpv_lod0.glb",
+   "plain": "../../../motor/assets/m09_mpv/m09_mpv_lod0.glb"
+  },
+  {
+   "distance": 32,
+   "triangles": 34775,
+   "bytes": 857784,
+   "url": "../../../motor/assets/m09_mpv/m09_mpv_lod1.glb",
+   "plain": "../../../motor/assets/m09_mpv/m09_mpv_lod1.glb"
+  },
+  {
+   "distance": 90,
+   "triangles": 14690,
+   "bytes": 441424,
+   "url": "../../../motor/assets/m09_mpv/m09_mpv_lod2.glb",
+   "plain": "../../../motor/assets/m09_mpv/m09_mpv_lod2.glb"
+  }
+ ],
+ "blend": "../../../motor/assets/m09_mpv/m09_mpv.blend"
+}
