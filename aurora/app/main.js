@@ -20,6 +20,14 @@ import { PHYSICS_ENGINE_EVALUATION } from '../engine/world/rapierAdapter.js';
 import { IVehicleController, INPCSystem } from '../engine/interfaces/contracts.js';
 
 const params = new URLSearchParams(window.location.search);
+const cityPreview = params.get('world') === 'city';
+if (cityPreview) {
+  const credit=document.createElement('div');
+  credit.style.cssText='position:fixed;bottom:4px;right:8px;z-index:10000;background:rgba(15,23,31,.82);color:white;padding:4px 7px;font:10px/1.3 sans-serif;max-width:75vw;pointer-events:auto';
+  credit.innerHTML='<a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors (ODbL)</a> · <a style="color:inherit" href="https://doi.org/10.6084/m9.figshare.28904453.v4" target="_blank" rel="noopener">3D-GloBFP, CC BY 4.0</a> · produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.';
+  document.body.append(credit);
+}
+
 const preferredBackend = params.get('backend') || 'auto';
 const initialMood = params.get('mood') || 'noon';
 const initialPreset = params.get('cam') || 'hero_waterfront';
@@ -72,9 +80,10 @@ async function boot() {
   const instanced = new InstancedAssetManager(auroraRenderer, atmosphere, weather);
   const streamer = new TileStreamManager(auroraRenderer, weather, collision, instanced, vehicleCtrl, npcSys);
 
-  loadingStatus.textContent = '正在加载 1.05 km² 多瓦片海口城区、Codex 高精度车队与 3D 骑楼资产…';
-  const worldData = await streamer.initWorld('/assets/scenes/haikou-1km/world.aurora.json');
+  loadingStatus.textContent = cityPreview ? '正在加载海口城市开发预览…' : '正在加载 1.05 km² 多瓦片海口城区…';
+  const worldData = await streamer.initWorld(cityPreview ? '/assets/scenes/haikou-city/world.aurora.json' : '/assets/scenes/haikou-1km/world.aurora.json');
   document.getElementById('scene-title').textContent = worldData.name;
+  if (cityPreview) { ocean.mesh.position.set(0, worldData.waterLevelY, 0); ocean.mesh.scale.set(15, 1, 30); }
 
   // Build camera preset buttons + Free-Roam button
   const presetsById = new Map();
@@ -91,6 +100,31 @@ async function boot() {
   roamBtn.textContent = '自由漫游 (WASD)';
   roamBtn.addEventListener('click', () => enterFreeRoam());
   cameraBar.appendChild(roamBtn);
+  if (cityPreview) {
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', '快速前往城市区域');
+    select.title = '跳转到外围道路起点';
+    select.style.cssText = 'max-width:140px;color:#eee;background:#263138;border:1px solid #56616a;border-radius:5px;padding:6px';
+    select.append(new Option('前往城市区域', ''));
+    const zones = [['西部',-1,0],['东部',1,0],['南部',0,1],['北部',0,-1]];
+    const candidates = worldData.tiles.filter(t=>t.id.startsWith('city_') && t.counts.buildings>25 && t.counts.roads>3);
+    for (const [name,dx,dz] of zones) {
+      const t = candidates.filter(t=>{const x=(t.bounds.minX+t.bounds.maxX)/2,z=(t.bounds.minZ+t.bounds.maxZ)/2;return x*dx+z*dz>1500;})
+        .sort((a,b)=>{const score=t=>Math.hypot((t.bounds.minX+t.bounds.maxX)/2-dx*3000,(t.bounds.minZ+t.bounds.maxZ)/2-dz*3000);return score(a)-score(b);})[0];
+      if(t) select.append(new Option(name+'城区',t.id));
+    }
+    select.addEventListener('change', async ()=>{
+      const t=worldData.tiles.find(t=>t.id===select.value); if(!t)return;
+      const data=await (await fetch(t.url)).json();
+      const road=data.roads.find(r=>r.width>=6 && r.points.length>=2) || data.roads[0];
+      if(!road)return;
+      const [x,z]=road.points[Math.floor(road.points.length/2)];
+      await enterFreeRoam(x,z,0);
+      select.value='';
+    });
+    cameraBar.appendChild(select);
+  }
+
 
   let autoCycle = false;
 

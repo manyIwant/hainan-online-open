@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Hainan Online · Project Aurora — Autonomous WebGPU/WebGL PBR rendering engine and open-world city architecture",
+  "description": "Hainan Online \u00b7 Project Aurora \u2014 Autonomous WebGPU/WebGL PBR rendering engine and open-world city architecture",
   "scripts": {
     "serve": "node tools/serve_aurora.mjs",
-    "test": "python3 -I tests/test_aurora.py"
+    "test": "python3 -I tests/test_aurora.py",
+    "city": "python3 pipeline/build_city_preview.py && node tools/serve_aurora.mjs 4790"
   },
   "dependencies": {
     "three": "^0.172.0"

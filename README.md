@@ -30,8 +30,21 @@ python3 app/independence/verify.py
 node --test rebirth/motion/tests/core.test.mjs
 ```
 
+## 大范围海口城市预览
+
+依赖安装完成后，在 `aurora/` 运行：
+
+```sh
+npm run city
+```
+
+- 驾驶与自由步行：http://127.0.0.1:4790/app/independence/index.html?world=city
+- 第一人称探索（支持快速前往四个方向的城区）：http://127.0.0.1:4790/app/index.html?world=city&backend=webgl
+
+首次运行由已随仓库提供的源数据离线生成瓦片，无需旧仓库、旧客户端或网络数据下载。保留原始中心精细场景。详见 [城市源数据](aurora/city-sources/README.md) 与 [验收记录](docs/city-preview.md)。
+
 ## 迁移边界
 
-当前不是最新完整海口客户端。全城数据、更晚的完整运行时、原始动捕及校园资产须分模块核实来源、权限和独立运行依赖后再接入。原始私有研究仓库不删除、不改写。
+当前仍不是 8812 完整客户端的逐项复现。新增城市开发预览约 32.768 × 32.768 km，外围建筑、路网和 DSM 为独立来源的近似场景；旧客户端及原始学习包未迁入。外围桥隧、精细建筑、交通、玩法和地面校准仍待接入。原始私有研究仓库不删除、不改写。
 
 [贡献与资产准入](docs/CONTRIBUTING.zh.md) · [基线文件清单](docs/aurora-file-manifest.tsv) · [人物迁移记录](docs/rebirth-import.md) · [地标迁移记录](docs/icons-import.md)

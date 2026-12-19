@@ -13,6 +13,14 @@ import { Driver, initPhysics, yaw, street } from './drive.js'
 
 const $ = (s) => document.querySelector(s),
   params = new URLSearchParams(location.search)
+const cityPreview = params.get('world') === 'city'
+if (cityPreview) {
+  const credit=document.createElement('div');
+  credit.style.cssText='position:fixed;bottom:4px;right:8px;z-index:10000;background:rgba(15,23,31,.82);color:white;padding:4px 7px;font:10px/1.3 sans-serif;max-width:75vw;pointer-events:auto';
+  credit.innerHTML='<a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors (ODbL)</a> · <a style="color:inherit" href="https://doi.org/10.6084/m9.figshare.28904453.v4" target="_blank" rel="noopener">3D-GloBFP, CC BY 4.0</a> · produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.';
+  document.body.append(credit);
+}
+
 const v = (a) => new T.Vector3(...a),
   up = v([0, 1, 0])
 const smooth = (t) => T.MathUtils.smoothstep(t, 0, 1)
@@ -44,14 +52,14 @@ const tiles = new TileStreamManager(
 )
 // Long road ribbons interpolate between remote vertices. Their actual surface can
 // deviate from the terrain grid. Query the streamed road, not a constant lift.
-const down = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0), 0, 50)
+const down = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0), 0, cityPreview ? 700 : 50)
 const roads = new Set(
   ['asphaltMain', 'asphaltMinor', 'sidewalk', 'brickRoad'].map(
     (key) => tiles.mats[key],
   ),
 )
 const groundAt = (p) => {
-  down.ray.origin.set(p.x, 30, p.z)
+  down.ray.origin.set(p.x, cityPreview ? 350 : 30, p.z)
   const hits = []
   for (const { group, bounds: b } of tiles.loadedTiles.values()) {
     if (
@@ -71,11 +79,12 @@ const groundAt = (p) => {
 }
 car.groundAt = groundAt
 const [world, ...people] = await Promise.all([
-  tiles.initWorld('/assets/scenes/haikou-1km/world.aurora.json', street(0)),
+  tiles.initWorld(cityPreview ? '/assets/scenes/haikou-city/world.aurora.json' : '/assets/scenes/haikou-1km/world.aurora.json', street(0)),
   ...['chen', 'lin', 'wu'].map(
     async (id) => new Actor(await load(library['adult_' + id])),
   ),
 ])
+if (cityPreview) { ocean.mesh.position.set(0, world.waterLevelY, 0); ocean.mesh.scale.set(15, 1, 30); }
 let [driver, guest, local] = people
 for (const actor of people) {
   scene.add(actor.root)
