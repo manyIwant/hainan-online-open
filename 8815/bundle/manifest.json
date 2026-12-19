@@ -1,0 +1,3250 @@
+{
+  "currentScope": "existing Haikou full-city release; no external images or old base bundled",
+  "frame": "WGS84 with 8815 map origin; metres X east / Y up / Z south",
+  "frameContextReview": {
+    "schema": "hainan.icons.whole-frame-review.v1",
+    "scope": "local 8818 visual-only; not a full-frame fidelity claim",
+    "signedOff": false,
+    "sites": [
+      "bridge",
+      "clock",
+      "sky"
+    ]
+  },
+  "icons": [
+    {
+      "absoluteWorldY": 0.001,
+      "anchor": [
+        110.3153886,
+        20.0526358
+      ],
+      "anchorDatum": "Inherited WORLDCRAFT near mean-water visual datum, not geodetic vertical survey",
+      "collision": {
+        "sha256": "4ce04ee6d0914b3e1ca56dbe411c53d926cb071329458568932936915ad2197b",
+        "url": "/__icons/bridge/collision.json"
+      },
+      "farGeometry": {
+        "sha256": "2d74bb88edfed885b7d25ea248a4cc28680841cb361d2a6829d0260a5583e378",
+        "url": "/__icons/bridge/century-bridge-far.glb"
+      },
+      "frameContext": {
+        "frame": "icon-local-EUS-metres",
+        "geometry": {
+          "bytes": 64440,
+          "sha256": "3e117818b5e7d9d2aaca4370651982cf78e72eee39356f52db66f32c5b849900",
+          "url": "/__icons/bridge/context-near.glb"
+        },
+        "scope": "visual-only",
+        "sourceIds": [
+          "w1225476125",
+          "w1225476126",
+          "w1225476127",
+          "w1282358318",
+          "w1282358319",
+          "w1282358320",
+          "w1282358321",
+          "w1282358325",
+          "w1282358326",
+          "w1282358327",
+          "w1282358328",
+          "w1282358329",
+          "w1282358330",
+          "w1282358331",
+          "w1282358332",
+          "w1282358333",
+          "w1282358334",
+          "w1282358335",
+          "w1282358336",
+          "w1282358337",
+          "w1282358338",
+          "w1282358340",
+          "w1282358341",
+          "w1282358342",
+          "w1282358343",
+          "w1282358344",
+          "w1282358345",
+          "w1282358346",
+          "w1282358347",
+          "w1282358348",
+          "w1282358349",
+          "w1282358350",
+          "w1282358351",
+          "w1282358352"
+        ]
+      },
+      "geometry": {
+        "sha256": "c532a8fb8f29070e3a54ff14622ee307b0439e34224259f5437c148bc4d68fb8",
+        "url": "/__icons/bridge/century-bridge.glb"
+      },
+      "groundOffset": 0,
+      "id": "bridge",
+      "legacyOverlapPolicy": "No unidentified legacy object is removed",
+      "loadRadiusM": 2250,
+      "lodNearM": 1400,
+      "name": "世纪大桥",
+      "placementConfidence": "OSM/EPSG:4326 anchor, relative water datum, transitions not road-surveyed",
+      "shots": [
+        {
+          "approach": [
+            72,
+            1335
+          ],
+          "authoredFovDeg": 37,
+          "bearingDeg": 47.86,
+          "duration": 16,
+          "endEye": [
+            -393,
+            23,
+            330
+          ],
+          "endTarget": [
+            0,
+            42,
+            -10
+          ],
+          "exposureEV": -0.2,
+          "eye": [
+            -420,
+            22,
+            380
+          ],
+          "eyeWgs84": [
+            110.31137279,
+            20.0492222
+          ],
+          "focalLengthMm35Equiv": 35.86,
+          "fov": 37,
+          "georeference": {
+            "bearingDeg": 47.8624,
+            "endEyeWgs84": [
+              110.311630947,
+              20.04967136
+            ],
+            "endTargetWgs84": [
+              110.3153886,
+              20.052725632
+            ],
+            "eyeWgs84": [
+              110.311372788,
+              20.049222202
+            ],
+            "focalMm35EquivalentVertical": 35.864,
+            "heightAboveAnchorM": 22,
+            "pitchDeg": 2.0223,
+            "targetWgs84": [
+              110.3153886,
+              20.0526358
+            ],
+            "verticalFovDeg": 37
+          },
+          "heightAboveLocalDatumM": 22,
+          "hour": 8.25,
+          "id": "bridge-01",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "海湾西侧 · 两座钻石塔",
+          "pitchDeg": 2.02,
+          "portrait": {
+            "authoredFovDeg": 49,
+            "endEye": [
+              -590,
+              30,
+              485
+            ],
+            "endTarget": [
+              0,
+              44,
+              -10
+            ],
+            "eye": [
+              -620,
+              29,
+              510
+            ],
+            "fov": 49,
+            "georeference": {
+              "bearingDeg": 50.5599,
+              "endEyeWgs84": [
+                110.30974734,
+                20.048278971
+              ],
+              "endTargetWgs84": [
+                110.3153886,
+                20.052725632
+              ],
+              "eyeWgs84": [
+                110.309460496,
+                20.048054392
+              ],
+              "focalMm35EquivalentVertical": 26.332,
+              "heightAboveAnchorM": 29,
+              "pitchDeg": 1.0704,
+              "targetWgs84": [
+                110.3153886,
+                20.0526358
+              ],
+              "verticalFovDeg": 49
+            },
+            "target": [
+              0,
+              44,
+              0
+            ]
+          },
+          "productionNote": "西侧海面，画面同时涵盖两塔与海甸溪口；无虚构观察台。",
+          "target": [
+            0,
+            42,
+            0
+          ],
+          "targetWgs84": [
+            110.3153886,
+            20.0526358
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "海口早晴，少云"
+        },
+        {
+          "approach": [
+            72,
+            1335
+          ],
+          "authoredFovDeg": 56,
+          "bearingDeg": 49.9,
+          "duration": 16,
+          "endEye": [
+            -44,
+            5,
+            224
+          ],
+          "endTarget": [
+            1,
+            72,
+            170
+          ],
+          "exposureEV": -0.35,
+          "eye": [
+            -56,
+            4,
+            215
+          ],
+          "eyeWgs84": [
+            110.31485316,
+            20.05070442
+          ],
+          "focalLengthMm35Equiv": 22.57,
+          "fov": 56,
+          "georeference": {
+            "bearingDeg": 49.8991,
+            "endEyeWgs84": [
+              110.314967896,
+              20.050623574
+            ],
+            "endTargetWgs84": [
+              110.315398161,
+              20.051108664
+            ],
+            "eyeWgs84": [
+              110.314853158,
+              20.050704422
+            ],
+            "focalMm35EquivalentVertical": 22.569,
+            "heightAboveAnchorM": 4,
+            "pitchDeg": 38.3704,
+            "targetWgs84": [
+              110.315398161,
+              20.051135613
+            ],
+            "verticalFovDeg": 56
+          },
+          "heightAboveLocalDatumM": 4,
+          "hour": 10.3,
+          "id": "bridge-02",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "桥下仰看南塔",
+          "pitchDeg": 38.37,
+          "portrait": {
+            "authoredFovDeg": 64,
+            "endEye": [
+              -55,
+              5,
+              229
+            ],
+            "endTarget": [
+              1,
+              65,
+              170
+            ],
+            "eye": [
+              -68,
+              4,
+              227
+            ],
+            "fov": 64,
+            "georeference": {
+              "bearingDeg": 50.4403,
+              "endEyeWgs84": [
+                110.31486272,
+                20.050578658
+              ],
+              "endTargetWgs84": [
+                110.315398161,
+                20.051108664
+              ],
+              "eyeWgs84": [
+                110.314738421,
+                20.050596624
+              ],
+              "focalMm35EquivalentVertical": 19.204,
+              "heightAboveAnchorM": 4,
+              "pitchDeg": 31.1052,
+              "targetWgs84": [
+                110.315398161,
+                20.051108664
+              ],
+              "verticalFovDeg": 64
+            },
+            "target": [
+              1,
+              58,
+              170
+            ]
+          },
+          "productionNote": "观察点在南塔西侧无碰撞水面之外；看完整下钻石及开放塔冠。",
+          "target": [
+            1,
+            63,
+            167
+          ],
+          "targetWgs84": [
+            110.31539816,
+            20.05113561
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "晴"
+        },
+        {
+          "approach": [
+            72,
+            1335
+          ],
+          "authoredFovDeg": 46,
+          "bearingDeg": 12.29,
+          "duration": 16,
+          "endEye": [
+            -26,
+            38,
+            238
+          ],
+          "endTarget": [
+            -4,
+            72,
+            168
+          ],
+          "exposureEV": -0.2,
+          "eye": [
+            -27,
+            37,
+            278
+          ],
+          "eyeWgs84": [
+            110.31513044,
+            20.05013848
+          ],
+          "focalLengthMm35Equiv": 28.27,
+          "fov": 46,
+          "georeference": {
+            "bearingDeg": 12.2883,
+            "endEyeWgs84": [
+              110.315140002,
+              20.05049781
+            ],
+            "endTargetWgs84": [
+              110.315350354,
+              20.05112663
+            ],
+            "eyeWgs84": [
+              110.315130441,
+              20.050138484
+            ],
+            "focalMm35EquivalentVertical": 28.27,
+            "heightAboveAnchorM": 37,
+            "pitchDeg": 13.0713,
+            "targetWgs84": [
+              110.315340793,
+              20.051045782
+            ],
+            "verticalFovDeg": 46
+          },
+          "heightAboveLocalDatumM": 37,
+          "hour": 9.35,
+          "id": "bridge-03",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "南塔 · 斜索掠镜",
+          "pitchDeg": 13.07,
+          "portrait": {
+            "authoredFovDeg": 53,
+            "endEye": [
+              -34,
+              37,
+              247
+            ],
+            "endTarget": [
+              -3,
+              68,
+              171
+            ],
+            "eye": [
+              -34,
+              34,
+              279
+            ],
+            "fov": 53,
+            "georeference": {
+              "bearingDeg": 15.4034,
+              "endEyeWgs84": [
+                110.31506351,
+                20.050416961
+              ],
+              "endTargetWgs84": [
+                110.315359916,
+                20.051099681
+              ],
+              "eyeWgs84": [
+                110.31506351,
+                20.0501295
+              ],
+              "focalMm35EquivalentVertical": 24.068,
+              "heightAboveAnchorM": 34,
+              "pitchDeg": 13.2843,
+              "targetWgs84": [
+                110.31532167,
+                20.051009849
+              ],
+              "verticalFovDeg": 53
+            },
+            "target": [
+              -7,
+              58,
+              181
+            ]
+          },
+          "productionNote": "桥外西侧顺索面平移，裁入脚套而不过桥面护栏。",
+          "target": [
+            -5,
+            61,
+            177
+          ],
+          "targetWgs84": [
+            110.31534079,
+            20.05104578
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "云隙日光"
+        },
+        {
+          "approach": [
+            72,
+            1335
+          ],
+          "authoredFovDeg": 63,
+          "bearingDeg": 359.67,
+          "duration": 16,
+          "endEye": [
+            7.6,
+            32.18,
+            137
+          ],
+          "endTarget": [
+            7.7,
+            32.0,
+            52
+          ],
+          "exposureEV": -0.1,
+          "eye": [
+            7.4,
+            31.99,
+            225
+          ],
+          "eyeWgs84": [
+            110.31545935,
+            20.05061459
+          ],
+          "focalLengthMm35Equiv": 19.58,
+          "fov": 63,
+          "georeference": {
+            "bearingDeg": 359.6726,
+            "endEyeWgs84": [
+              110.315461267,
+              20.051405108
+            ],
+            "endTargetWgs84": [
+              110.315462223,
+              20.052168676
+            ],
+            "eyeWgs84": [
+              110.315459355,
+              20.050614591
+            ],
+            "focalMm35EquivalentVertical": 19.582,
+            "heightAboveAnchorM": 31.99,
+            "pitchDeg": 0.09,
+            "targetWgs84": [
+              110.31545553,
+              20.051243411
+            ],
+            "verticalFovDeg": 63
+          },
+          "heightAboveLocalDatumM": 31.99,
+          "hour": 10.75,
+          "id": "bridge-04",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "北行驾驶位 · 穿越塔下",
+          "pitchDeg": 0.09,
+          "portrait": {
+            "authoredFovDeg": 70,
+            "endEye": [
+              7.6,
+              32.18,
+              137
+            ],
+            "endTarget": [
+              7.5,
+              34.1,
+              52
+            ],
+            "eye": [
+              7.4,
+              31.99,
+              225
+            ],
+            "fov": 70,
+            "georeference": {
+              "bearingDeg": 359.5089,
+              "endEyeWgs84": [
+                110.315461267,
+                20.051405108
+              ],
+              "endTargetWgs84": [
+                110.315460311,
+                20.052168676
+              ],
+              "eyeWgs84": [
+                110.315459355,
+                20.050614591
+              ],
+              "focalMm35EquivalentVertical": 17.138,
+              "heightAboveAnchorM": 31.99,
+              "pitchDeg": 1.89,
+              "targetWgs84": [
+                110.315453618,
+                20.051243411
+              ],
+              "verticalFovDeg": 70
+            },
+            "target": [
+              6.8,
+              34.3,
+              155
+            ]
+          },
+          "productionNote": "东侧北行车道，从主桥向海甸岛；机位取路面上约1.5m。此为驾驶视高度的轨道，不是实车驾驶记录。",
+          "target": [
+            7.0,
+            32.1,
+            155
+          ],
+          "targetWgs84": [
+            110.31545553,
+            20.05124341
+          ],
+          "type": "driving",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "晴，能见度高"
+        },
+        {
+          "approach": [
+            12,
+            -968
+          ],
+          "authoredFovDeg": 52,
+          "bearingDeg": 176.86,
+          "duration": 16,
+          "endEye": [
+            -5.5,
+            35.5,
+            -105
+          ],
+          "endTarget": [
+            -3.6,
+            31.7,
+            -73
+          ],
+          "exposureEV": -0.1,
+          "eye": [
+            -5.7,
+            35.4,
+            -212
+          ],
+          "eyeWgs84": [
+            110.3153341,
+            20.05454023
+          ],
+          "focalLengthMm35Equiv": 24.6,
+          "fov": 52,
+          "georeference": {
+            "bearingDeg": 176.8611,
+            "endEyeWgs84": [
+              110.315336012,
+              20.053579031
+            ],
+            "endTargetWgs84": [
+              110.315354179,
+              20.05329157
+            ],
+            "eyeWgs84": [
+              110.3153341,
+              20.054540228
+            ],
+            "focalMm35EquivalentVertical": 24.604,
+            "heightAboveAnchorM": 35.4,
+            "pitchDeg": -6.432,
+            "targetWgs84": [
+              110.315350354,
+              20.054261751
+            ],
+            "verticalFovDeg": 52
+          },
+          "heightAboveLocalDatumM": 35.4,
+          "hour": 15.85,
+          "id": "bridge-05",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "跨海甸溪 · 跟车机位",
+          "pitchDeg": -6.43,
+          "portrait": {
+            "authoredFovDeg": 63,
+            "endEye": [
+              -5.5,
+              35.8,
+              -105
+            ],
+            "endTarget": [
+              -3.8,
+              31.8,
+              -73
+            ],
+            "eye": [
+              -5.7,
+              35.8,
+              -212
+            ],
+            "fov": 63,
+            "georeference": {
+              "bearingDeg": 177.2298,
+              "endEyeWgs84": [
+                110.315336012,
+                20.053579031
+              ],
+              "endTargetWgs84": [
+                110.315352266,
+                20.05329157
+              ],
+              "eyeWgs84": [
+                110.3153341,
+                20.054540228
+              ],
+              "focalMm35EquivalentVertical": 19.582,
+              "heightAboveAnchorM": 35.8,
+              "pitchDeg": -6.9804,
+              "targetWgs84": [
+                110.315348442,
+                20.054261751
+              ],
+              "verticalFovDeg": 63
+            },
+            "target": [
+              -4.2,
+              32.0,
+              -181
+            ]
+          },
+          "productionNote": "取车辆后上方构图，脚本轨道不生成车、不假造跟车；只在实机有车时可称跟车镜头。",
+          "target": [
+            -4,
+            31.9,
+            -181
+          ],
+          "targetWgs84": [
+            110.31535035,
+            20.05426175
+          ],
+          "type": "driving",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "通透的午后"
+        },
+        {
+          "approach": [
+            72,
+            1335
+          ],
+          "authoredFovDeg": 57,
+          "bearingDeg": 29.74,
+          "duration": 16,
+          "endEye": [
+            46,
+            3.1,
+            69
+          ],
+          "endTarget": [
+            29,
+            28,
+            -124
+          ],
+          "exposureEV": 0,
+          "eye": [
+            -65,
+            2.7,
+            67
+          ],
+          "eyeWgs84": [
+            110.31476711,
+            20.05203393
+          ],
+          "focalLengthMm35Equiv": 22.1,
+          "fov": 57,
+          "georeference": {
+            "bearingDeg": 29.7449,
+            "endEyeWgs84": [
+              110.315828427,
+              20.052015962
+            ],
+            "endTargetWgs84": [
+              110.315665882,
+              20.053749711
+            ],
+            "eyeWgs84": [
+              110.314767105,
+              20.052033929
+            ],
+            "focalMm35EquivalentVertical": 22.101,
+            "heightAboveAnchorM": 2.7,
+            "pitchDeg": 5.8906,
+            "targetWgs84": [
+              110.315608514,
+              20.053417334
+            ],
+            "verticalFovDeg": 57
+          },
+          "heightAboveLocalDatumM": 2.7,
+          "hour": 14.3,
+          "id": "bridge-06",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "水面 · 一跨之下",
+          "pitchDeg": 5.89,
+          "portrait": {
+            "authoredFovDeg": 66,
+            "endEye": [
+              34,
+              3.2,
+              74
+            ],
+            "endTarget": [
+              21,
+              30,
+              -115
+            ],
+            "eye": [
+              -82,
+              3.0,
+              74
+            ],
+            "fov": 66,
+            "georeference": {
+              "bearingDeg": 31.7472,
+              "endEyeWgs84": [
+                110.31571369,
+                20.051971047
+              ],
+              "endTargetWgs84": [
+                110.315589391,
+                20.053668863
+              ],
+              "eyeWgs84": [
+                110.31460456,
+                20.051971047
+              ],
+              "focalMm35EquivalentVertical": 18.478,
+              "heightAboveAnchorM": 3.0,
+              "pitchDeg": 6.3685,
+              "targetWgs84": [
+                110.315551145,
+                20.053408351
+              ],
+              "verticalFovDeg": 66
+            },
+            "target": [
+              17,
+              24,
+              -86
+            ]
+          },
+          "productionNote": "低水面机位横移越过桥身下方，沿两墩侧看梁底。不把摄影生成的水面冒充实际水域。",
+          "target": [
+            23,
+            21,
+            -87
+          ],
+          "targetWgs84": [
+            110.31560851,
+            20.05341733
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "薄云"
+        },
+        {
+          "approach": [
+            72,
+            1335
+          ],
+          "authoredFovDeg": 40,
+          "bearingDeg": 222.77,
+          "duration": 16,
+          "endEye": [
+            299,
+            13,
+            -309
+          ],
+          "endTarget": [
+            0,
+            39,
+            28
+          ],
+          "exposureEV": -0.75,
+          "eye": [
+            321,
+            15,
+            -335
+          ],
+          "eyeWgs84": [
+            110.31845783,
+            20.05564516
+          ],
+          "focalLengthMm35Equiv": 32.97,
+          "fov": 40,
+          "georeference": {
+            "bearingDeg": 222.771,
+            "endEyeWgs84": [
+              110.318247476,
+              20.055411594
+            ],
+            "endTargetWgs84": [
+              110.3153886,
+              20.052384272
+            ],
+            "eyeWgs84": [
+              110.318457828,
+              20.055645156
+            ],
+            "focalMm35EquivalentVertical": 32.97,
+            "heightAboveAnchorM": 15,
+            "pitchDeg": 3.2691,
+            "targetWgs84": [
+              110.3153886,
+              20.052528002
+            ],
+            "verticalFovDeg": 40
+          },
+          "heightAboveLocalDatumM": 15,
+          "hour": 17.78,
+          "id": "bridge-07",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "夕阳 · 江上塔影",
+          "pitchDeg": 3.27,
+          "portrait": {
+            "authoredFovDeg": 50,
+            "endEye": [
+              480,
+              18,
+              -472
+            ],
+            "endTarget": [
+              0,
+              41,
+              15
+            ],
+            "eye": [
+              514,
+              21,
+              -488
+            ],
+            "fov": 50,
+            "georeference": {
+              "bearingDeg": 226.5451,
+              "endEyeWgs84": [
+                110.3199781,
+                20.056875848
+              ],
+              "endTargetWgs84": [
+                110.3153886,
+                20.052501053
+              ],
+              "eyeWgs84": [
+                110.320303189,
+                20.057019579
+              ],
+              "focalMm35EquivalentVertical": 25.734,
+              "heightAboveAnchorM": 21,
+              "pitchDeg": 1.8605,
+              "targetWgs84": [
+                110.3153886,
+                20.052644783
+              ],
+              "verticalFovDeg": 50
+            },
+            "target": [
+              0,
+              44,
+              -1
+            ]
+          },
+          "productionNote": "从东侧朝西看落日方向；非逐日天文校准，日照与水面均由8815决定。",
+          "target": [
+            0,
+            42,
+            12
+          ],
+          "targetWgs84": [
+            110.3153886,
+            20.052528
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "西侧晴空，少量海雾"
+        },
+        {
+          "approach": [
+            72,
+            1335
+          ],
+          "authoredFovDeg": 47,
+          "bearingDeg": 127.14,
+          "duration": 16,
+          "endEye": [
+            -241,
+            10,
+            -224
+          ],
+          "endTarget": [
+            0,
+            41,
+            -90
+          ],
+          "exposureEV": -0.35,
+          "eye": [
+            -268,
+            8,
+            -277
+          ],
+          "eyeWgs84": [
+            110.31282613,
+            20.05512413
+          ],
+          "focalLengthMm35Equiv": 27.6,
+          "fov": 47,
+          "georeference": {
+            "bearingDeg": 127.1426,
+            "endEyeWgs84": [
+              110.313084289,
+              20.054648026
+            ],
+            "endTargetWgs84": [
+              110.3153886,
+              20.053444284
+            ],
+            "eyeWgs84": [
+              110.312826129,
+              20.055124133
+            ],
+            "focalMm35EquivalentVertical": 27.598,
+            "heightAboveAnchorM": 8,
+            "pitchDeg": 5.4371,
+            "targetWgs84": [
+              110.3153886,
+              20.053300553
+            ],
+            "verticalFovDeg": 47
+          },
+          "heightAboveLocalDatumM": 8,
+          "hour": 19.65,
+          "id": "bridge-08",
+          "motion": "smoothstep linear dolly between local eye/target pairs",
+          "name": "夜潮 · 导航灯与水上剪影",
+          "pitchDeg": 5.44,
+          "portrait": {
+            "authoredFovDeg": 60,
+            "endEye": [
+              -349,
+              12,
+              -289
+            ],
+            "endTarget": [
+              0,
+              42,
+              -98
+            ],
+            "eye": [
+              -372,
+              10,
+              -330
+            ],
+            "fov": 60,
+            "georeference": {
+              "bearingDeg": 121.95,
+              "endEyeWgs84": [
+                110.312051651,
+                20.055231931
+              ],
+              "endTargetWgs84": [
+                110.3153886,
+                20.053516149
+              ],
+              "eyeWgs84": [
+                110.311831738,
+                20.05560024
+              ],
+              "focalMm35EquivalentVertical": 20.785,
+              "heightAboveAnchorM": 10,
+              "pitchDeg": 4.0446,
+              "targetWgs84": [
+                110.3153886,
+                20.053516149
+              ],
+              "verticalFovDeg": 60
+            },
+            "target": [
+              0,
+              41,
+              -98
+            ]
+          },
+          "productionNote": "钢索白色非自发光；只有灯头和塔尖灯自发光。夜间反射由游戏水材质决定。",
+          "target": [
+            0,
+            40,
+            -74
+          ],
+          "targetWgs84": [
+            110.3153886,
+            20.05330055
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "夜间轻微湿霭"
+        }
+      ],
+      "unloadRadiusM": 2780
+    },
+    {
+      "anchor": [
+        110.30249455,
+        20.0601168
+      ],
+      "approach": [
+        84,
+        35
+      ],
+      "collision": {
+        "sha256": "b8cfe970a315461a8da8c12695fe3487e09b0f3a80651c054090a635ced1646a",
+        "url": "/__icons/sky/collision.native.json"
+      },
+      "farGeometry": {
+        "sha256": "2d17170c1c425d5b9e007e2c22705c9eb1d0af23f1cd1b5d3e9de571ccd69718",
+        "url": "/__icons/sky/sky-mountain-lod2.glb"
+      },
+      "frameContext": {
+        "farGeometry": {
+          "bytes": 52176,
+          "sha256": "4adfd838def63818bf5c9b9d60238b1c7bf3d1d2bd9525740012fed2c15f7caf",
+          "url": "/__icons/sky/context-far.glb"
+        },
+        "frame": "icon-local-EUS-metres",
+        "geometry": {
+          "bytes": 116968,
+          "sha256": "87d4a63bcf8b976ea67a125ed276d85de81e3b30f29c2b2dccc1233e99fe1e2a",
+          "url": "/__icons/sky/context-near.glb"
+        },
+        "scope": "visual-only",
+        "sourceIds": [
+          "osm:w1331092653:v5",
+          "osm:w14126105:v38",
+          "S006",
+          "HN-DAILY-20230325"
+        ]
+      },
+      "geometry": {
+        "sha256": "ed7d14635660b37fce220b7894a6f673b1ed2f5e7445338458bc3e24f7a84beb",
+        "url": "/__icons/sky/sky-mountain-lod0.glb"
+      },
+      "groundOffset": 0,
+      "id": "sky",
+      "legacyOverlapPolicy": "No unidentified legacy object is removed",
+      "loadRadiusM": 990,
+      "lodNearM": 440,
+      "name": "天空之山",
+      "placementConfidence": "OSM footprint anchor; terrain and legacy intersections not yet field-verified",
+      "shots": [
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 43,
+          "duration": 16,
+          "endEye": [
+            -117,
+            13,
+            84
+          ],
+          "endTarget": [
+            3,
+            3.1,
+            0
+          ],
+          "exposureEV": 0,
+          "eye": [
+            -128,
+            14,
+            88
+          ],
+          "fov": 43,
+          "georeference": {
+            "bearingDeg": 55.4915,
+            "endEyeWgs84": [
+              110.301375859,
+              20.059362215
+            ],
+            "endTargetWgs84": [
+              110.302523234,
+              20.0601168
+            ],
+            "eyeWgs84": [
+              110.301270683,
+              20.059326283
+            ],
+            "focalMm35EquivalentVertical": 30.464,
+            "heightAboveAnchorM": 14,
+            "pitchDeg": -3.9773,
+            "targetWgs84": [
+              110.30249455,
+              20.0601168
+            ],
+            "verticalFovDeg": 43
+          },
+          "hour": 9.5,
+          "id": "S01",
+          "name": "海湾远景 · 朝城市",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 48,
+            "endEye": [
+              -188,
+              26,
+              103
+            ],
+            "endTarget": [
+              1,
+              3,
+              2
+            ],
+            "eye": [
+              -201,
+              27,
+              108
+            ],
+            "fov": 48,
+            "georeference": {
+              "bearingDeg": 61.9719,
+              "endEyeWgs84": [
+                110.300696996,
+                20.059191535
+              ],
+              "endTargetWgs84": [
+                110.302504111,
+                20.060098834
+              ],
+              "eyeWgs84": [
+                110.300572697,
+                20.059146619
+              ],
+              "focalMm35EquivalentVertical": 26.952,
+              "heightAboveAnchorM": 27,
+              "pitchDeg": -6.0167,
+              "targetWgs84": [
+                110.30249455,
+                20.060107817
+              ],
+              "verticalFovDeg": 48
+            },
+            "target": [
+              0,
+              3,
+              1
+            ]
+          },
+          "sourceRole": "sea_full",
+          "target": [
+            0,
+            3.2,
+            0
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Daylight"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 57,
+          "duration": 16,
+          "endEye": [
+            -45,
+            141,
+            83
+          ],
+          "endTarget": [
+            0,
+            0.1,
+            0
+          ],
+          "exposureEV": 0,
+          "eye": [
+            -64,
+            142,
+            71
+          ],
+          "fov": 57,
+          "georeference": {
+            "bearingDeg": 42.0318,
+            "endEyeWgs84": [
+              110.302064284,
+              20.059371198
+            ],
+            "endTargetWgs84": [
+              110.30249455,
+              20.0601168
+            ],
+            "eyeWgs84": [
+              110.301882617,
+              20.059478996
+            ],
+            "focalMm35EquivalentVertical": 22.101,
+            "heightAboveAnchorM": 142,
+            "pitchDeg": -56.0347,
+            "targetWgs84": [
+              110.30249455,
+              20.0601168
+            ],
+            "verticalFovDeg": 57
+          },
+          "hour": 9.5,
+          "id": "S02",
+          "name": "空中读环 · 切向缓绕",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 49,
+            "endEye": [
+              -24,
+              160,
+              97
+            ],
+            "endTarget": [
+              2,
+              0,
+              5
+            ],
+            "eye": [
+              -36,
+              172,
+              99
+            ],
+            "fov": 49,
+            "georeference": {
+              "bearingDeg": 17.8961,
+              "endEyeWgs84": [
+                110.302265075,
+                20.059245434
+              ],
+              "endTargetWgs84": [
+                110.302513673,
+                20.060071884
+              ],
+              "eyeWgs84": [
+                110.302150338,
+                20.059227468
+              ],
+              "focalMm35EquivalentVertical": 26.332,
+              "heightAboveAnchorM": 172,
+              "pitchDeg": -59.6076,
+              "targetWgs84": [
+                110.302446743,
+                20.060089851
+              ],
+              "verticalFovDeg": 49
+            },
+            "target": [
+              -5,
+              0,
+              3
+            ]
+          },
+          "sourceRole": "court_plan",
+          "target": [
+            0,
+            0.1,
+            0
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Daylight"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 56,
+          "duration": 16,
+          "endEye": [
+            -49.3283,
+            8.54,
+            47.6358
+          ],
+          "endTarget": [
+            -140,
+            2.8,
+            79
+          ],
+          "exposureEV": -0.12,
+          "eye": [
+            -52.6728,
+            8.4886,
+            44.1977
+          ],
+          "fov": 56,
+          "georeference": {
+            "bearingDeg": 245.0304,
+            "endEyeWgs84": [
+              110.3020229,
+              20.05968888
+            ],
+            "endTargetWgs84": [
+              110.301155946,
+              20.059407131
+            ],
+            "eyeWgs84": [
+              110.301990921,
+              20.059719765
+            ],
+            "focalMm35EquivalentVertical": 22.569,
+            "heightAboveAnchorM": 8.4886,
+            "pitchDeg": -3.4172,
+            "targetWgs84": [
+              110.301194192,
+              20.059371198
+            ],
+            "verticalFovDeg": 56
+          },
+          "hour": 17.65,
+          "id": "S03",
+          "name": "西南坡顶 · 海岸天际线",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 45,
+            "endEye": [
+              -54,
+              9.3,
+              43.2
+            ],
+            "endTarget": [
+              -112,
+              4,
+              65
+            ],
+            "eye": [
+              -50.9,
+              9.2,
+              45.2
+            ],
+            "fov": 45,
+            "georeference": {
+              "bearingDeg": 245.2374,
+              "endEyeWgs84": [
+                110.301978231,
+                20.059728728
+              ],
+              "endTargetWgs84": [
+                110.301423667,
+                20.059532895
+              ],
+              "eyeWgs84": [
+                110.302007872,
+                20.059710761
+              ],
+              "focalMm35EquivalentVertical": 28.971,
+              "heightAboveAnchorM": 9.2,
+              "pitchDeg": -4.6463,
+              "targetWgs84": [
+                110.301452351,
+                20.059470013
+              ],
+              "verticalFovDeg": 45
+            },
+            "target": [
+              -109,
+              4,
+              72
+            ]
+          },
+          "sourceRole": "roof_ramp",
+          "target": [
+            -136,
+            3,
+            83
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Sunset"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 65,
+          "duration": 16,
+          "endEye": [
+            64.4982,
+            1.66,
+            -37.2381
+          ],
+          "endTarget": [
+            40.74,
+            1.4,
+            -20.7581
+          ],
+          "exposureEV": 0,
+          "eye": [
+            65.7613,
+            1.66,
+            -34.9659
+          ],
+          "fov": 65,
+          "georeference": {
+            "bearingDeg": 240.3106,
+            "endEyeWgs84": [
+              110.303111247,
+              20.060451316
+            ],
+            "endTargetWgs84": [
+              110.302884084,
+              20.060303273
+            ],
+            "eyeWgs84": [
+              110.303123324,
+              20.060430904
+            ],
+            "focalMm35EquivalentVertical": 18.836,
+            "heightAboveAnchorM": 1.66,
+            "pitchDeg": -0.5377,
+            "targetWgs84": [
+              110.302893225,
+              20.060307649
+            ],
+            "verticalFovDeg": 65
+          },
+          "hour": 9.5,
+          "id": "S04",
+          "name": "东侧书架 · 透过玻璃看庭院",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 53,
+            "endEye": [
+              64.12,
+              1.66,
+              -36.95
+            ],
+            "endTarget": [
+              44.3,
+              1.52,
+              -23.5
+            ],
+            "eye": [
+              64.5,
+              1.65,
+              -35.55
+            ],
+            "fov": 53,
+            "georeference": {
+              "bearingDeg": 237.9093,
+              "endEyeWgs84": [
+                110.303107631,
+                20.060448727
+              ],
+              "endTargetWgs84": [
+                110.302918123,
+                20.060327904
+              ],
+              "eyeWgs84": [
+                110.303111264,
+                20.060436151
+              ],
+              "focalMm35EquivalentVertical": 24.068,
+              "heightAboveAnchorM": 1.65,
+              "pitchDeg": -0.4559,
+              "targetWgs84": [
+                110.302938202,
+                20.060334192
+              ],
+              "verticalFovDeg": 53
+            },
+            "target": [
+              46.4,
+              1.48,
+              -24.2
+            ]
+          },
+          "portraitValidation": "Asset-only correction: 21 samples / 20 BVH segments, zero continuous crossings, not full-city footage",
+          "sourceRole": "reader_gallery",
+          "target": [
+            41.696,
+            1.4,
+            -21.2452
+          ],
+          "type": "rig",
+          "verification": "static R4 asset sightline only, not in-world or recorded",
+          "weather": "clear",
+          "weatherIntent": "Daylight"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 60,
+          "duration": 16,
+          "endEye": [
+            -18,
+            1.68,
+            47
+          ],
+          "endTarget": [
+            -38,
+            2.5,
+            30
+          ],
+          "exposureEV": 0,
+          "eye": [
+            -15,
+            1.68,
+            49
+          ],
+          "fov": 60,
+          "georeference": {
+            "bearingDeg": 318.1798,
+            "endEyeWgs84": [
+              110.302322444,
+              20.059694592
+            ],
+            "endTargetWgs84": [
+              110.302131215,
+              20.059847305
+            ],
+            "eyeWgs84": [
+              110.302351128,
+              20.059676626
+            ],
+            "focalMm35EquivalentVertical": 20.785,
+            "heightAboveAnchorM": 1.68,
+            "pitchDeg": 1.8422,
+            "targetWgs84": [
+              110.302188583,
+              20.059847305
+            ],
+            "verticalFovDeg": 60
+          },
+          "hour": 14.0,
+          "id": "S05",
+          "name": "庭院南缘 · 掠过阶梯",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 50,
+            "endEye": [
+              -14,
+              1.7,
+              50
+            ],
+            "endTarget": [
+              -29.5,
+              2.7,
+              30
+            ],
+            "eye": [
+              -12,
+              1.8,
+              52
+            ],
+            "fov": 50,
+            "georeference": {
+              "bearingDeg": 319.8991,
+              "endEyeWgs84": [
+                110.30236069,
+                20.059667642
+              ],
+              "endTargetWgs84": [
+                110.302212487,
+                20.059847305
+              ],
+              "eyeWgs84": [
+                110.302379813,
+                20.059649676
+              ],
+              "focalMm35EquivalentVertical": 25.734,
+              "heightAboveAnchorM": 1.8,
+              "pitchDeg": 2.3054,
+              "targetWgs84": [
+                110.302226829,
+                20.059820356
+              ],
+              "verticalFovDeg": 50
+            },
+            "target": [
+              -28,
+              2.8,
+              33
+            ]
+          },
+          "sourceRole": "court_walk",
+          "target": [
+            -32,
+            2.5,
+            30
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Overcast"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 49,
+          "duration": 16,
+          "endEye": [
+            72,
+            1.7,
+            55
+          ],
+          "endTarget": [
+            48,
+            2.8,
+            40
+          ],
+          "exposureEV": 0,
+          "eye": [
+            78,
+            1.73,
+            59
+          ],
+          "fov": 49,
+          "georeference": {
+            "bearingDeg": 303.2749,
+            "endEyeWgs84": [
+              110.303182975,
+              20.059622727
+            ],
+            "endTargetWgs84": [
+              110.3029535,
+              20.059757474
+            ],
+            "eyeWgs84": [
+              110.303240344,
+              20.059586794
+            ],
+            "focalMm35EquivalentVertical": 26.332,
+            "heightAboveAnchorM": 1.73,
+            "pitchDeg": 2.1994,
+            "targetWgs84": [
+              110.302934377,
+              20.05977544
+            ],
+            "verticalFovDeg": 49
+          },
+          "hour": 9.5,
+          "id": "S06",
+          "name": "低檐进场 · 薄壳侧影",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 43,
+            "endEye": [
+              85,
+              1.7,
+              58
+            ],
+            "endTarget": [
+              48,
+              3.4,
+              35
+            ],
+            "eye": [
+              90,
+              1.8,
+              61
+            ],
+            "fov": 43,
+            "georeference": {
+              "bearingDeg": 303.3407,
+              "endEyeWgs84": [
+                110.303307274,
+                20.059595777
+              ],
+              "endTargetWgs84": [
+                110.3029535,
+                20.05980239
+              ],
+              "eyeWgs84": [
+                110.303355081,
+                20.059568828
+              ],
+              "focalMm35EquivalentVertical": 30.464,
+              "heightAboveAnchorM": 1.8,
+              "pitchDeg": 1.6371,
+              "targetWgs84": [
+                110.302991746,
+                20.059793406
+              ],
+              "verticalFovDeg": 43
+            },
+            "target": [
+              52,
+              3.1,
+              36
+            ]
+          },
+          "sourceRole": "threshold",
+          "target": [
+            46,
+            3.2,
+            38
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Daylight"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 67,
+          "duration": 16,
+          "endEye": [
+            -63.6609,
+            1.64,
+            37.9495
+          ],
+          "endTarget": [
+            -51.7197,
+            1.2,
+            51.7197
+          ],
+          "exposureEV": 0,
+          "eye": [
+            -64.4121,
+            1.64,
+            37.1883
+          ],
+          "fov": 67,
+          "georeference": {
+            "bearingDeg": 139.6204,
+            "endEyeWgs84": [
+              110.301885859,
+              20.059775894
+            ],
+            "endTargetWgs84": [
+              110.302000034,
+              20.059652194
+            ],
+            "eyeWgs84": [
+              110.301878676,
+              20.059782732
+            ],
+            "focalMm35EquivalentVertical": 18.13,
+            "heightAboveAnchorM": 1.64,
+            "pitchDeg": -1.7156,
+            "targetWgs84": [
+              110.301990357,
+              20.059659355
+            ],
+            "verticalFovDeg": 67
+          },
+          "hour": 9.5,
+          "id": "S07",
+          "name": "西侧咖啡 · 檐下反看书店",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 50,
+            "endEye": [
+              -65,
+              1.65,
+              37
+            ],
+            "endTarget": [
+              -54,
+              1.5,
+              47
+            ],
+            "eye": [
+              -66,
+              1.75,
+              35
+            ],
+            "fov": 50,
+            "georeference": {
+              "bearingDeg": 132.5104,
+              "endEyeWgs84": [
+                110.301873055,
+                20.059784423
+              ],
+              "endTargetWgs84": [
+                110.301978231,
+                20.059694592
+              ],
+              "eyeWgs84": [
+                110.301863494,
+                20.05980239
+              ],
+              "focalMm35EquivalentVertical": 25.734,
+              "heightAboveAnchorM": 1.75,
+              "pitchDeg": -0.176,
+              "targetWgs84": [
+                110.301978231,
+                20.059703575
+              ],
+              "verticalFovDeg": 50
+            },
+            "target": [
+              -54,
+              1.7,
+              46
+            ]
+          },
+          "sourceRole": "cafe",
+          "target": [
+            -52.7318,
+            1.1,
+            50.9225
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Daylight"
+        },
+        {
+          "approach": [
+            3.3435,
+            63.7972
+          ],
+          "authoredFovDeg": 64,
+          "duration": 16,
+          "endEye": [
+            6.643,
+            5.0958,
+            63.2039
+          ],
+          "endTarget": [
+            23.294,
+            2.9678,
+            57.6546
+          ],
+          "exposureEV": -0.12,
+          "eye": [
+            3.3435,
+            5.4214,
+            63.7972
+          ],
+          "fov": 64,
+          "georeference": {
+            "bearingDeg": 75.3573,
+            "endEyeWgs84": [
+              110.302558067,
+              20.05954903
+            ],
+            "endTargetWgs84": [
+              110.302717275,
+              20.05959888
+            ],
+            "eyeWgs84": [
+              110.302526519,
+              20.0595437
+            ],
+            "focalMm35EquivalentVertical": 19.204,
+            "heightAboveAnchorM": 5.4214,
+            "pitchDeg": -6.9859,
+            "targetWgs84": [
+              110.302669614,
+              20.059578826
+            ],
+            "verticalFovDeg": 64
+          },
+          "hour": 17.65,
+          "id": "S08",
+          "name": "人眼高度 · 向低谷走",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 47,
+            "endEye": [
+              5,
+              5.5,
+              63
+            ],
+            "endTarget": [
+              19,
+              3.3,
+              59
+            ],
+            "eye": [
+              2.9,
+              5.6,
+              64
+            ],
+            "fov": 47,
+            "georeference": {
+              "bearingDeg": 71.679,
+              "endEyeWgs84": [
+                110.302542357,
+                20.059550861
+              ],
+              "endTargetWgs84": [
+                110.302676218,
+                20.059586794
+              ],
+              "eyeWgs84": [
+                110.302522278,
+                20.059541878
+              ],
+              "focalMm35EquivalentVertical": 27.598,
+              "heightAboveAnchorM": 5.6,
+              "pitchDeg": -5.744,
+              "targetWgs84": [
+                110.302666656,
+                20.059586794
+              ],
+              "verticalFovDeg": 47
+            },
+            "target": [
+              18,
+              4,
+              59
+            ]
+          },
+          "sourceRole": "public_deck",
+          "target": [
+            18.3093,
+            3.526,
+            59.887
+          ],
+          "type": "walking",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Sunset"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 59,
+          "duration": 16,
+          "endEye": [
+            61.5899,
+            1.66,
+            -63.7782
+          ],
+          "endTarget": [
+            37.3377,
+            1.4,
+            -32.4572
+          ],
+          "exposureEV": 0,
+          "eye": [
+            60.2843,
+            1.66,
+            -64.647
+          ],
+          "fov": 59,
+          "georeference": {
+            "bearingDeg": 216.6996,
+            "endEyeWgs84": [
+              110.303083439,
+              20.060689729
+            ],
+            "endTargetWgs84": [
+              110.302851553,
+              20.060408368
+            ],
+            "eyeWgs84": [
+              110.303070956,
+              20.060697534
+            ],
+            "focalMm35EquivalentVertical": 21.21,
+            "heightAboveAnchorM": 1.66,
+            "pitchDeg": -0.5246,
+            "targetWgs84": [
+              110.302846301,
+              20.060414362
+            ],
+            "verticalFovDeg": 59
+          },
+          "hour": 9.5,
+          "id": "S09",
+          "name": "外侧玻璃至内侧草坪",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 47,
+            "endEye": [
+              61,
+              1.7,
+              -66
+            ],
+            "endTarget": [
+              39,
+              1.5,
+              -39
+            ],
+            "eye": [
+              64,
+              1.7,
+              -69
+            ],
+            "fov": 47,
+            "georeference": {
+              "bearingDeg": 216.2538,
+              "endEyeWgs84": [
+                110.303077799,
+                20.060709688
+              ],
+              "endTargetWgs84": [
+                110.302867447,
+                20.060467143
+              ],
+              "eyeWgs84": [
+                110.303106483,
+                20.060736638
+              ],
+              "focalMm35EquivalentVertical": 27.598,
+              "heightAboveAnchorM": 1.7,
+              "pitchDeg": 0.0,
+              "targetWgs84": [
+                110.302896131,
+                20.060467143
+              ],
+              "verticalFovDeg": 47
+            },
+            "target": [
+              42,
+              1.7,
+              -39
+            ]
+          },
+          "sourceRole": "glazing",
+          "target": [
+            36.7884,
+            1.3,
+            -33.1244
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Daylight"
+        },
+        {
+          "approach": [
+            84,
+            35
+          ],
+          "authoredFovDeg": 34,
+          "duration": 16,
+          "endEye": [
+            -167,
+            2.8,
+            70
+          ],
+          "endTarget": [
+            -20,
+            3.3,
+            27
+          ],
+          "exposureEV": -0.12,
+          "eye": [
+            -171,
+            2.9,
+            65
+          ],
+          "fov": 34,
+          "georeference": {
+            "bearingDeg": 75.5899,
+            "endEyeWgs84": [
+              110.300897786,
+              20.059487979
+            ],
+            "endTargetWgs84": [
+              110.302303321,
+              20.059874255
+            ],
+            "eyeWgs84": [
+              110.300859541,
+              20.059532895
+            ],
+            "focalMm35EquivalentVertical": 39.25,
+            "heightAboveAnchorM": 2.9,
+            "pitchDeg": 0.1541,
+            "targetWgs84": [
+              110.302236391,
+              20.059865272
+            ],
+            "verticalFovDeg": 34
+          },
+          "hour": 17.65,
+          "id": "S10",
+          "name": "滨海长焦 · 夕阳剪影",
+          "photoMatch": "planned interpretation; real photo camera calibration not available",
+          "portrait": {
+            "authoredFovDeg": 32,
+            "endEye": [
+              -197,
+              3.4,
+              63
+            ],
+            "endTarget": [
+              -26,
+              3.5,
+              21
+            ],
+            "eye": [
+              -202,
+              3.7,
+              72
+            ],
+            "fov": 32,
+            "georeference": {
+              "bearingDeg": 74.3205,
+              "endEyeWgs84": [
+                110.300610943,
+                20.059550861
+              ],
+              "endTargetWgs84": [
+                110.302245952,
+                20.059928154
+              ],
+              "eyeWgs84": [
+                110.300563135,
+                20.059470013
+              ],
+              "focalMm35EquivalentVertical": 41.849,
+              "heightAboveAnchorM": 3.7,
+              "pitchDeg": -0.0645,
+              "targetWgs84": [
+                110.302198145,
+                20.059901204
+              ],
+              "verticalFovDeg": 32
+            },
+            "target": [
+              -31,
+              3.5,
+              24
+            ]
+          },
+          "sourceRole": "sea_long",
+          "target": [
+            -27,
+            3.3,
+            28
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear",
+          "weatherIntent": "Sunset"
+        }
+      ],
+      "unloadRadiusM": 1240
+    },
+    {
+      "anchor": [
+        110.33722425,
+        20.04660615
+      ],
+      "approach": [
+        14,
+        13
+      ],
+      "collision": {
+        "sha256": "2d7c08d6b802a3e4f4a2aa44425c6dcd27ffdbd1010a87dfdbd655d0d672d135",
+        "url": "/__icons/clock/collision.json"
+      },
+      "farGeometry": {
+        "sha256": "12065f786b87ba3c10e88862f008e0d43451128fa8534aba487f16ebb2c310d7",
+        "url": "/__icons/clock/clock-lod2.glb"
+      },
+      "frameContext": {
+        "frame": "icon-local-EUS-metres",
+        "geometry": {
+          "bytes": 576880,
+          "sha256": "65657d00b5a6958515573775d2671dc0ef79588f5682fa179375930b21582a99",
+          "url": "/__icons/clock/context-near.glb"
+        },
+        "scope": "visual-only",
+        "sourceIds": [
+          "CT-R6-OBS01",
+          "CT-R6-MEDIAN",
+          "CT-R6-NATIVE"
+        ]
+      },
+      "geometry": {
+        "sha256": "0ee5f146793bf5e5f984754d09797374b7fbf500c51e5920b5baf67a021909a9",
+        "url": "/__icons/clock/clock.glb"
+      },
+      "groundOffset": 0,
+      "id": "clock",
+      "legacyOverlapPolicy": "No unidentified legacy object is removed",
+      "loadRadiusM": 725,
+      "lodNearM": 265,
+      "name": "海口钟楼",
+      "placementConfidence": "OSM footprint anchor; terrain and legacy intersections not yet field-verified",
+      "shots": [
+        {
+          "authoredFovDeg": 34,
+          "bearingDeg": 346.28,
+          "classification": "photo EXIF position / editorial framing and camera motion",
+          "duration": 16,
+          "endEye": [
+            15,
+            1.72,
+            63
+          ],
+          "endEyeWgs84": [
+            110.33736769,
+            20.04604021
+          ],
+          "endTarget": [
+            0,
+            12.7,
+            0
+          ],
+          "exposureEV": -0.08,
+          "eye": [
+            16.392,
+            1.65,
+            67.142
+          ],
+          "eyeWgs84": [
+            110.337381,
+            20.046003
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 39.25,
+          "fov": 34,
+          "georeference": {
+            "bearingDeg": 346.2802,
+            "endEyeWgs84": [
+              110.337367672,
+              20.046040211
+            ],
+            "endTargetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "eyeWgs84": [
+              110.337380981,
+              20.046003003
+            ],
+            "focalMm35EquivalentVertical": 39.25,
+            "heightAboveAnchorM": 1.65,
+            "pitchDeg": 8.5169,
+            "targetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "verticalFovDeg": 34
+          },
+          "heightAboveLocalDatumM": 1.65,
+          "hour": 14.21,
+          "id": "clock-01",
+          "motion": "smoothstep between endpoints",
+          "name": "长堤路对面 · 街口认钟楼",
+          "pitchDeg": 8.52,
+          "portrait": {
+            "authoredFovDeg": 39,
+            "endEye": [
+              16.05,
+              1.72,
+              67.41
+            ],
+            "endTarget": [
+              0,
+              12.7,
+              0
+            ],
+            "eye": [
+              17.539,
+              1.65,
+              71.842
+            ],
+            "fov": 39,
+            "georeference": {
+              "bearingDeg": 346.2806,
+              "endEyeWgs84": [
+                110.337377711,
+                20.046000596
+              ],
+              "endTargetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "eyeWgs84": [
+                110.337391948,
+                20.045960782
+              ],
+              "focalMm35EquivalentVertical": 33.887,
+              "heightAboveAnchorM": 1.65,
+              "pitchDeg": 7.9671,
+              "targetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "verticalFovDeg": 39
+            },
+            "target": [
+              0,
+              12,
+              0
+            ]
+          },
+          "productionNote": "实拍所标机位，机动车道不落脚，平缓推近；偏航以看向建筑面中心计算。",
+          "sourceRef": "CT-P01",
+          "target": [
+            0,
+            12,
+            0
+          ],
+          "targetWgs84": [
+            110.33722425,
+            20.04660615
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        },
+        {
+          "authoredFovDeg": 19,
+          "bearingDeg": 346.17,
+          "classification": "photo EXIF position / editorial framing and camera motion",
+          "duration": 15,
+          "endEye": [
+            16.1,
+            1.7,
+            65.6
+          ],
+          "endEyeWgs84": [
+            110.33737821,
+            20.04601686
+          ],
+          "endTarget": [
+            0,
+            17.4,
+            0
+          ],
+          "exposureEV": -0.18,
+          "eye": [
+            16.392,
+            1.7,
+            66.586
+          ],
+          "eyeWgs84": [
+            110.337381,
+            20.046008
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 71.71,
+          "fov": 20,
+          "georeference": {
+            "bearingDeg": 346.1701,
+            "endEyeWgs84": [
+              110.337378189,
+              20.046016855
+            ],
+            "endTargetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "eyeWgs84": [
+              110.337380981,
+              20.046007998
+            ],
+            "focalMm35EquivalentVertical": 68.055,
+            "heightAboveAnchorM": 1.7,
+            "pitchDeg": 12.5776,
+            "targetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "verticalFovDeg": 20
+          },
+          "heightAboveLocalDatumM": 1.7,
+          "hour": 14.22,
+          "id": "clock-02",
+          "motion": "smoothstep between endpoints",
+          "name": "长堤路轴线 · 金盘与四层窗",
+          "pitchDeg": 12.58,
+          "portrait": {
+            "authoredFovDeg": 24,
+            "endEye": [
+              17.227,
+              1.7,
+              70.192
+            ],
+            "endTarget": [
+              0,
+              17.4,
+              0
+            ],
+            "eye": [
+              17.539,
+              1.7,
+              71.247
+            ],
+            "fov": 24,
+            "georeference": {
+              "bearingDeg": 346.1704,
+              "endEyeWgs84": [
+                110.337388965,
+                20.045975605
+              ],
+              "endTargetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "eyeWgs84": [
+                110.337391948,
+                20.045966127
+              ],
+              "focalMm35EquivalentVertical": 56.456,
+              "heightAboveAnchorM": 1.7,
+              "pitchDeg": 11.7786,
+              "targetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "verticalFovDeg": 24
+            },
+            "target": [
+              0,
+              17,
+              0
+            ]
+          },
+          "productionNote": "同一街口不同镜头。以较长焦距压缩掉车流，非另一处建筑。",
+          "sourceRef": "CT-P02",
+          "target": [
+            0,
+            17,
+            0
+          ],
+          "targetWgs84": [
+            110.33722425,
+            20.04660615
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        },
+        {
+          "authoredFovDeg": 36,
+          "bearingDeg": 50.99,
+          "classification": "photo EXIF position / editorial framing and camera motion",
+          "duration": 18,
+          "endEye": [
+            -40.6,
+            1.72,
+            35.7
+          ],
+          "endEyeWgs84": [
+            110.33683601,
+            20.04628545
+          ],
+          "endTarget": [
+            0,
+            13,
+            0
+          ],
+          "exposureEV": -0.08,
+          "eye": [
+            -44.68,
+            1.65,
+            36.196
+          ],
+          "eyeWgs84": [
+            110.336797,
+            20.046281
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 36.93,
+          "fov": 36,
+          "georeference": {
+            "bearingDeg": 50.9885,
+            "endEyeWgs84": [
+              110.336836055,
+              20.046285451
+            ],
+            "endTargetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "eyeWgs84": [
+              110.336797044,
+              20.046280996
+            ],
+            "focalMm35EquivalentVertical": 36.932,
+            "heightAboveAnchorM": 1.65,
+            "pitchDeg": 10.3966,
+            "targetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "verticalFovDeg": 36
+          },
+          "heightAboveLocalDatumM": 1.65,
+          "hour": 14.37,
+          "id": "clock-03",
+          "motion": "smoothstep between endpoints",
+          "name": "公园西南角 · 斜向全塔",
+          "pitchDeg": 10.4,
+          "portrait": {
+            "authoredFovDeg": 41,
+            "endEye": [
+              -43.442,
+              1.72,
+              38.199
+            ],
+            "endTarget": [
+              0,
+              13,
+              0
+            ],
+            "eye": [
+              -47.808,
+              1.65,
+              38.73
+            ],
+            "fov": 41,
+            "georeference": {
+              "bearingDeg": 50.9885,
+              "endEyeWgs84": [
+                110.336808881,
+                20.046263003
+              ],
+              "endTargetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "eyeWgs84": [
+                110.336767136,
+                20.046258232
+              ],
+              "focalMm35EquivalentVertical": 32.095,
+              "heightAboveAnchorM": 1.65,
+              "pitchDeg": 9.7298,
+              "targetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "verticalFovDeg": 41
+            },
+            "target": [
+              0,
+              12.2,
+              0
+            ]
+          },
+          "productionNote": "临岸广场一侧的横移，同时读出砖色、角垛的层数与塔身厚度；EXIF只作粗定位。",
+          "sourceRef": "CT-P03",
+          "target": [
+            0,
+            12.2,
+            0
+          ],
+          "targetWgs84": [
+            110.33722425,
+            20.04660615
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        },
+        {
+          "authoredFovDeg": 53,
+          "bearingDeg": 350.29,
+          "classification": "photo EXIF position / editorial framing and camera motion",
+          "duration": 18,
+          "endEye": [
+            7.0,
+            1.84,
+            27.75
+          ],
+          "endEyeWgs84": [
+            110.33729119,
+            20.04635687
+          ],
+          "endTarget": [
+            0,
+            20.3,
+            0
+          ],
+          "exposureEV": -0.18,
+          "eye": [
+            4.784,
+            1.75,
+            27.958
+          ],
+          "eyeWgs84": [
+            110.33727,
+            20.046355
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 24.07,
+          "fov": 53,
+          "georeference": {
+            "bearingDeg": 350.2899,
+            "endEyeWgs84": [
+              110.33729118,
+              20.046356868
+            ],
+            "endTargetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "eyeWgs84": [
+              110.337269992,
+              20.046354999
+            ],
+            "focalMm35EquivalentVertical": 24.068,
+            "heightAboveAnchorM": 1.75,
+            "pitchDeg": 13.386,
+            "targetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "verticalFovDeg": 53
+          },
+          "heightAboveLocalDatumM": 1.75,
+          "hour": 14.38,
+          "id": "clock-04",
+          "motion": "smoothstep between endpoints",
+          "name": "低机位 · 门券到钟盘",
+          "pitchDeg": 13.39,
+          "portrait": {
+            "authoredFovDeg": 58,
+            "endEye": [
+              7.49,
+              1.84,
+              29.693
+            ],
+            "endTarget": [
+              0,
+              20.3,
+              0
+            ],
+            "eye": [
+              5.119,
+              1.75,
+              29.915
+            ],
+            "fov": 58,
+            "georeference": {
+              "bearingDeg": 350.2897,
+              "endEyeWgs84": [
+                110.337295865,
+                20.046339413
+              ],
+              "endTargetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "eyeWgs84": [
+                110.337273195,
+                20.046337419
+              ],
+              "focalMm35EquivalentVertical": 21.649,
+              "heightAboveAnchorM": 1.75,
+              "pitchDeg": 12.5389,
+              "targetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "verticalFovDeg": 58
+            },
+            "target": [
+              0,
+              8.5,
+              0
+            ]
+          },
+          "productionNote": "人眼高慢仰拍，起帧有门边，末帧对准金盘；原图写入位置不等于精确镜头姿态。",
+          "sourceRef": "CT-P04",
+          "target": [
+            0,
+            8.5,
+            0
+          ],
+          "targetWgs84": [
+            110.33722425,
+            20.04660615
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        },
+        {
+          "authoredFovDeg": 51,
+          "bearingDeg": 23.96,
+          "classification": "authored viewpoint, not surveyed or site-tested",
+          "duration": 15,
+          "endEye": [
+            -1.1,
+            1.62,
+            6.85
+          ],
+          "endEyeWgs84": [
+            110.33721373,
+            20.04654462
+          ],
+          "endTarget": [
+            0.15,
+            2.24,
+            0.65
+          ],
+          "exposureEV": -0.08,
+          "eye": [
+            -2.5,
+            1.55,
+            6.6
+          ],
+          "eyeWgs84": [
+            110.33720034,
+            20.04654686
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 25.16,
+          "fov": 51,
+          "georeference": {
+            "bearingDeg": 23.9625,
+            "endEyeWgs84": [
+              110.337213732,
+              20.046544615
+            ],
+            "endTargetWgs84": [
+              110.337225684,
+              20.046600311
+            ],
+            "eyeWgs84": [
+              110.337200346,
+              20.046546861
+            ],
+            "focalMm35EquivalentVertical": 25.159,
+            "heightAboveAnchorM": 1.55,
+            "pitchDeg": 4.9104,
+            "targetWgs84": [
+              110.337225206,
+              20.046599413
+            ],
+            "verticalFovDeg": 51
+          },
+          "heightAboveLocalDatumM": 1.55,
+          "hour": 9.5,
+          "id": "clock-05",
+          "motion": "smoothstep between endpoints",
+          "name": "门前两步 · 铸铁花格",
+          "pitchDeg": 4.91,
+          "portrait": {
+            "authoredFovDeg": 56,
+            "endEye": [
+              -1.177,
+              1.62,
+              7.33
+            ],
+            "endTarget": [
+              0.15,
+              2.24,
+              0.65
+            ],
+            "eye": [
+              -2.675,
+              1.55,
+              7.062
+            ],
+            "fov": 56,
+            "georeference": {
+              "bearingDeg": 23.7322,
+              "endEyeWgs84": [
+                110.337212996,
+                20.046540303
+              ],
+              "endTargetWgs84": [
+                110.337225684,
+                20.046600311
+              ],
+              "eyeWgs84": [
+                110.337198673,
+                20.046542711
+              ],
+              "focalMm35EquivalentVertical": 22.569,
+              "heightAboveAnchorM": 1.55,
+              "pitchDeg": 4.5607,
+              "targetWgs84": [
+                110.337225206,
+                20.046599413
+              ],
+              "verticalFovDeg": 56
+            },
+            "target": [
+              0.1,
+              2.1,
+              0.75
+            ]
+          },
+          "productionNote": "不穿门，不虚构室内；近机位观察门槛与金属格，不把门后空间当可游玩场景。",
+          "sourceRef": null,
+          "target": [
+            0.1,
+            2.1,
+            0.75
+          ],
+          "targetWgs84": [
+            110.33722521,
+            20.04659941
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        },
+        {
+          "authoredFovDeg": 53,
+          "bearingDeg": 185.1,
+          "classification": "authored viewpoint, not surveyed or site-tested",
+          "duration": 18,
+          "endEye": [
+            6.7,
+            1.83,
+            -28.5
+          ],
+          "endEyeWgs84": [
+            110.33728832,
+            20.04686217
+          ],
+          "endTarget": [
+            0,
+            12.5,
+            0
+          ],
+          "exposureEV": -0.08,
+          "eye": [
+            2.5,
+            1.8,
+            -28
+          ],
+          "eyeWgs84": [
+            110.33724816,
+            20.04685768
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 24.07,
+          "fov": 53,
+          "georeference": {
+            "bearingDeg": 185.1022,
+            "endEyeWgs84": [
+              110.337288312,
+              20.04686217
+            ],
+            "endTargetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "eyeWgs84": [
+              110.337248154,
+              20.046857678
+            ],
+            "focalMm35EquivalentVertical": 24.068,
+            "heightAboveAnchorM": 1.8,
+            "pitchDeg": 19.4008,
+            "targetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "verticalFovDeg": 53
+          },
+          "heightAboveLocalDatumM": 1.8,
+          "hour": 17.6,
+          "id": "clock-06",
+          "motion": "smoothstep between endpoints",
+          "name": "海甸溪方向 · 北侧回望",
+          "pitchDeg": 19.4,
+          "portrait": {
+            "authoredFovDeg": 58,
+            "endEye": [
+              7.169,
+              1.83,
+              -30.495
+            ],
+            "endTarget": [
+              0,
+              12.5,
+              0
+            ],
+            "eye": [
+              2.675,
+              1.8,
+              -29.96
+            ],
+            "fov": 58,
+            "georeference": {
+              "bearingDeg": 185.1022,
+              "endEyeWgs84": [
+                110.337292796,
+                20.046880091
+              ],
+              "endTargetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "eyeWgs84": [
+                110.337249827,
+                20.046875285
+              ],
+              "focalMm35EquivalentVertical": 21.649,
+              "heightAboveAnchorM": 1.8,
+              "pitchDeg": 18.218,
+              "targetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "verticalFovDeg": 58
+            },
+            "target": [
+              0,
+              11.7,
+              0
+            ]
+          },
+          "productionNote": "北面现状缺正射照片，明示为待实机复核的编排位，非史料机位。",
+          "sourceRef": null,
+          "target": [
+            0,
+            11.7,
+            0
+          ],
+          "targetWgs84": [
+            110.33722425,
+            20.04660615
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        },
+        {
+          "authoredFovDeg": 25,
+          "bearingDeg": 345.11,
+          "classification": "authored viewpoint, not surveyed or site-tested",
+          "duration": 16,
+          "endEye": [
+            4,
+            19.6,
+            18.1
+          ],
+          "endEyeWgs84": [
+            110.3372625,
+            20.04644355
+          ],
+          "endTarget": [
+            0,
+            22.0,
+            0
+          ],
+          "exposureEV": -0.18,
+          "eye": [
+            5,
+            19.3,
+            18.8
+          ],
+          "eyeWgs84": [
+            110.33727206,
+            20.04643727
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 54.13,
+          "fov": 25,
+          "georeference": {
+            "bearingDeg": 345.1065,
+            "endEyeWgs84": [
+              110.337262496,
+              20.046443555
+            ],
+            "endTargetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "eyeWgs84": [
+              110.337272057,
+              20.046437267
+            ],
+            "focalMm35EquivalentVertical": 54.129,
+            "heightAboveAnchorM": 19.3,
+            "pitchDeg": 6.4522,
+            "targetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "verticalFovDeg": 25
+          },
+          "heightAboveLocalDatumM": 19.3,
+          "hour": 16.5,
+          "id": "clock-07",
+          "motion": "smoothstep between endpoints",
+          "name": "钟盘与三角山花 · 建筑特写",
+          "pitchDeg": 6.45,
+          "portrait": {
+            "authoredFovDeg": 30,
+            "endEye": [
+              4.28,
+              19.6,
+              19.367
+            ],
+            "endTarget": [
+              0,
+              22.0,
+              0
+            ],
+            "eye": [
+              5.35,
+              19.3,
+              20.116
+            ],
+            "fov": 30,
+            "georeference": {
+              "bearingDeg": 345.1065,
+              "endEyeWgs84": [
+                110.337265173,
+                20.046432173
+              ],
+              "endTargetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "eyeWgs84": [
+                110.337275404,
+                20.046425445
+              ],
+              "focalMm35EquivalentVertical": 44.785,
+              "heightAboveAnchorM": 19.3,
+              "pitchDeg": 6.0333,
+              "targetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "verticalFovDeg": 30
+            },
+            "target": [
+              0,
+              21.5,
+              0
+            ]
+          },
+          "productionNote": "开发者自由摄影（非现实公共观景台），读出罗马数字、突出檐口与露空栏杆。",
+          "sourceRef": null,
+          "target": [
+            0,
+            21.5,
+            0
+          ],
+          "targetWgs84": [
+            110.33722425,
+            20.04660615
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        },
+        {
+          "authoredFovDeg": 31,
+          "bearingDeg": 345.56,
+          "classification": "authored viewpoint, not surveyed or site-tested",
+          "duration": 20,
+          "endEye": [
+            17.15,
+            1.8,
+            65.6
+          ],
+          "endEyeWgs84": [
+            110.33738825,
+            20.04601686
+          ],
+          "endTarget": [
+            0,
+            13.3,
+            0
+          ],
+          "exposureEV": -0.08,
+          "eye": [
+            17,
+            1.8,
+            66
+          ],
+          "eyeWgs84": [
+            110.33738681,
+            20.04601326
+          ],
+          "focalLengthBasis": "35mm-equivalent vertical fit; 24 mm full-frame sensor height",
+          "focalLengthMm35Equiv": 43.27,
+          "fov": 31,
+          "georeference": {
+            "bearingDeg": 345.556,
+            "endEyeWgs84": [
+              110.337388229,
+              20.046016855
+            ],
+            "endTargetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "eyeWgs84": [
+              110.337386795,
+              20.046013262
+            ],
+            "focalMm35EquivalentVertical": 43.271,
+            "heightAboveAnchorM": 1.8,
+            "pitchDeg": 9.4958,
+            "targetWgs84": [
+              110.33722425,
+              20.04660615
+            ],
+            "verticalFovDeg": 31
+          },
+          "heightAboveLocalDatumM": 1.8,
+          "hour": 18.55,
+          "id": "clock-08",
+          "motion": "smoothstep between endpoints",
+          "name": "蓝调长堤路 · 街口定镜",
+          "pitchDeg": 9.5,
+          "portrait": {
+            "authoredFovDeg": 36,
+            "endEye": [
+              18.351,
+              1.8,
+              70.192
+            ],
+            "endTarget": [
+              0,
+              13.3,
+              0
+            ],
+            "eye": [
+              18.19,
+              1.8,
+              70.62
+            ],
+            "fov": 36,
+            "georeference": {
+              "bearingDeg": 345.556,
+              "endEyeWgs84": [
+                110.337399712,
+                20.045975605
+              ],
+              "endTargetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "eyeWgs84": [
+                110.337398173,
+                20.04597176
+              ],
+              "focalMm35EquivalentVertical": 36.932,
+              "heightAboveAnchorM": 1.8,
+              "pitchDeg": 8.8848,
+              "targetWgs84": [
+                110.33722425,
+                20.04660615
+              ],
+              "verticalFovDeg": 36
+            },
+            "target": [
+              0,
+              13.2,
+              0
+            ]
+          },
+          "productionNote": "同街口检验昼夜轮廓；不声称已还原特定实景灯光程序。",
+          "sourceRef": null,
+          "target": [
+            0,
+            13.2,
+            0
+          ],
+          "targetWgs84": [
+            110.33722425,
+            20.04660615
+          ],
+          "type": "rig",
+          "verification": "authored camera intent; not evidence of a game recording",
+          "weather": "clear"
+        }
+      ],
+      "unloadRadiusM": 925
+    }
+  ],
+  "iconsRevision": "R6-whole-frame-review",
+  "legacySuppression": "two signed-source row replacements in the native worker; no bridge mask; far city HLOD not certified",
+  "manualVisualApprovalRequiredBeforeFilming": true,
+  "materialProvider": "Poly Haven (CC0 assets; no runtime internet dependency)",
+  "parentOverlaySha256": "df3303200f4c205958c9883e26f1c33273dfeba843c2171db4fe868f6e52f7c8",
+  "recordingAcceptance": false,
+  "reviewedNativeMaterial": {
+    "scope": "one city asphalt slot, original road mesh retained",
+    "sha256": "8da66585e1e9e1d023b5bab776df34e7ce0d1088419f93736d043d839c19faf2",
+    "url": "/__icons/runtime/material-binding.json"
+  },
+  "reviewedWaterFile": {
+    "safety": "known coastline data only; reject changed base",
+    "sha256": "c53d3199cf9a13fafb2ea8188a05c03001a9dc3bdbc38fbcb5e30529b641b0dc",
+    "sourceUnit": "closed native owner tile water rings in integer local decimetres",
+    "url": "/__icons/runtime/water-sidecar.json"
+  },
+  "schema": "hainan.project-icons.v1"
+}
