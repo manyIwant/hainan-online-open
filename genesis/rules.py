@@ -7,6 +7,11 @@ import hashlib
 import json
 import math
 
+try:
+    from .spatial import repair_tile_trees
+except ImportError:  # pragma: no cover - allows direct local tooling
+    from spatial import repair_tile_trees
+
 
 def _pairs(flat):
     return list(zip(flat[::2], flat[1::2]))
@@ -78,7 +83,8 @@ def apply(tile, district, config, styles=None, streets=None, life=None):
         raise ValueError('mount the R6 water layer before landscaping')
     stats = dict(facade_tint=0, lowrise_module=0, trees_added=0, props_added=0,
                  walk_fitted=0, reject_water=0, reject_building=0, reject_road=0,
-                 reject_spacing=0)
+                 reject_spacing=0, spatial_repaired=0, spatial_dropped=0,
+                 spatial_unresolved=0)
     if styles is not None:
         _facades(tile['b'], styles, config, stats)
     ox, oz = tile['ix']*1000, tile['iz']*1000
@@ -92,7 +98,9 @@ def apply(tile, district, config, styles=None, streets=None, life=None):
     water = [_pairs(poly[0]) for poly in tile['w']]
     water.extend(_pairs(a[2]) for a in tile['a'] if a[0]==1)
     trees = tile['t']
+    generated_tree_start = len(trees) // 3
     occupied = list(zip(trees[::3],trees[1::3]))
+
     if life is not None:
         if life['tile']!=key or life['v']!=1:
             raise ValueError('wrong life owner')
@@ -149,6 +157,17 @@ def apply(tile, district, config, styles=None, streets=None, life=None):
             else:
                 trees.extend([x,z,65 + rank[0] % 41])
                 stats['trees_added'] += 1
+    # Run one shared constraint pass after candidate generation.  The native
+    # points stay immutable.  Only Genesis-appended triples can move or be
+    # removed, which closes the gap between the local candidate checks above
+    # and the final cross-feature occupancy graph.
+    if len(trees) // 3 > generated_tree_start:
+        spatial = repair_tile_trees(tile, generated_tree_start,
+                                    max_shift_m=float(config.get('tree_repair_radius_m', 8.0)))
+        stats['spatial_repaired'] = sum(a['action'] in ('shift', 'raise_to_terrain')
+                                       for a in spatial['actions'])
+        stats['spatial_dropped'] = spatial['droppedTrees']
+        stats['spatial_unresolved'] = len(spatial['unresolved'])
     if life is not None:
         plans = life['plans']
         if props:
