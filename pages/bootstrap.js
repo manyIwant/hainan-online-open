@@ -2,7 +2,7 @@
 (() => {
   const url = new URL(location.href)
   for (const key of [...url.searchParams.keys()]) {
-    if (!['renderer', 'horizon', 'view', 'lang', 'adaptive', 'bike', 'lead', 'revision'].includes(key))
+    if (!['renderer', 'horizon', 'view', 'lang', 'adaptive', 'bike', 'lead', 'revision', 'spatial'].includes(key))
       url.searchParams.delete(key)
   }
   url.searchParams.set('localPlay', 'nanning') // 8815 world key. Geography comes from the Haikou index.

@@ -15,9 +15,11 @@ async function open(port, target, options={}) {
   const page=await context.newPage().catch(async e=>{await browser.close();throw e});
   const url=new URL(web[port] || 'http://127.0.0.1:'+port+'/index.html?localPlay=nanning&review=1&gov=0&adaptive=off');
   if(!web[port])url.searchParams.set('horizon',options.horizon?'1':'0');
+  if(web[port] && options.spatial!==undefined)url.searchParams.set('spatial',options.spatial?'1':'0');
   const base=web[port]||url.origin+'/';
   if(web[port]){
-    report.entry=base;
+    report.entry=url.href;
+    report.pilot=[];
     report.nativePaths=[];
     report.packed=0;
     report.outside=[];
@@ -39,6 +41,9 @@ async function open(port, target, options={}) {
        if(r.status()>=400)report.http.push([key,r.status()]);
        if(/\/city\/(tiles|life|styles|compounds|streets)\//.test(key))report.tiles.push([key,r.status(),Date.now()]);
     });
+  if(web[port])page.on('console',m=>{
+    if(m.text().startsWith('[8815 pilot] '))report.pilot.push(JSON.parse(m.text().slice(13)));
+  });
   const wait=t=>page.waitForTimeout(t);
   async function close(){
     const video=page.video();save();

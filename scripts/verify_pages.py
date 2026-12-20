@@ -59,6 +59,10 @@ def verify(folder=None):
     require('GLTFLoader' in read('__icons/runtime/city.mjs').decode(), 'missing R6')
     for name in ('native/m05.glb','native/v5.glb','native/palm-lod2.glb'):
         require(read(name)[:4]==b'glTF','invalid '+name)
+    pilot=json.loads(read('__genesis/forest-report.json'))
+    require(pilot['scope']==['-4_3','-6_-4','-8_-3'] and len(pilot['samples'])==3,'unexpected experiment scope')
+    require(sha(read('assets/tile.spatial-'+pilot['worker'][:16]+'.js'))==pilot['worker'],'pilot worker drift')
+    require(sha(read('assets/tile.worker-CLVxuCzz.js'))==pilot['source'],'default worker drift')
     if folder:
         from web_bundles import verify as verify_bundles
         verify_bundles(folder)

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import subprocess
 from pages_audit import (ADDRESS, ROOT, SITE, BASE, VERSION, PIN, INDEX, git,
                          check_content, check_path, sha)
 
@@ -16,7 +17,7 @@ from web_bundles import bundle_site
 
 LOADER = 'assets/GLTFLoader-6nDolQch.js'
 WORLD = '648759104e4518b8'
-EXTRAS = ('bootstrap.js','launch.mjs','sw.js','overlay.css','credits.txt','manifest.webmanifest',
+EXTRAS = ('bootstrap.js','launch.mjs','pilot.mjs','sw.js','overlay.css','credits.txt','manifest.webmanifest',
           'notosanssc-OFL.txt','barlowcondensed-OFL.txt','dmsans-OFL.txt',
           'meshoptimizer-LICENSE.txt','three-LICENSE.txt')
 R6 = ('manifest.json','runtime/entry.mjs','runtime/core.mjs','runtime/city.mjs',
@@ -76,6 +77,11 @@ def adapt(key, raw, meta, loader_hash):
                   .replace('DIGEST',loader_hash).replace('PARENT',PIN))
         s=s.replace("fetch('/__icons/", "fetch('"+BASE+"__icons/")
         s=replace(s,'details.open=true','details.open=false')
+        s=replace(s," const opts=()=>",''' if(new URLSearchParams(location.search).has('spatial')){
+   const {pilotButtons}=await import('../../pilot.mjs');
+   pilotButtons({state,controls,button,details,status,summary});
+ }
+ const opts=()=>''')
         s=replace(s,'海口城市名片 · 摄影','城市摄影 · 8815')
         label='v'+meta['version']+'  ·  '+meta['commit'][:12]+'  ·  '+meta['buildTime']
         s=replace(s,'details.append(summary);',"""details.append(summary);
@@ -159,6 +165,7 @@ def build(src,out):
     for name in EXTRAS:
         emit(name,(ROOT/'pages'/name).read_bytes())
     emit('build-info.json',(json.dumps(meta,indent=2)+'\n').encode())
+    subprocess.run(['node',str(ROOT/'scripts/pilot_worker.mjs'),str(out),'--stage'],check=True)
     bundle_site(out,assets)
     print('Staged',len(seen),'files',json.dumps(meta))
     return meta
