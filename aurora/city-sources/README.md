@@ -1,6 +1,0 @@
-# Independent source layers for large-area Haikou development preview
-
-- Building input, 236,600 candidate footprints: 3D-GloBFP (2020 modeled heights), CC BY 4.0, source notices and source catalog in buildings/globfp/. Source commit: data/haikou-reality-atlas. No author endorsement implied.
-- Roads: OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright), independently stored roads/osm/. The original snapshot was filtered to geometry and a small road tag allowlist; addresses, contact details, node lists and unused metadata removed. The road database and derived road records retain ODbL. Building records retain CC BY 4.0. 
-- Terrain: source Copernicus WorldDEM-30 GLO-30-F 1-second grids from GEODESY III Haikou First; see terrain/COPERNICUS-NOTICE.txt. Samples are modeled DSM, resampled for visual preview, not surveyed ground or road elevation.
-- Render output uses local-meter rectangular urban window, approximate footprint extrusion, inferred widths and roof outlines, and preserves the original 16 central Aurora tiles. No old client code or assets. Separate source layers remain accessible; generated tiles are not definitive map, navigation, engineering or surveying data.

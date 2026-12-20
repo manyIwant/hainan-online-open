@@ -25,6 +25,8 @@ export GENESIS_PORT=8822
 
 `GENESIS_REPLAY` 是同一输入复算出的 `city/`。挂载器会逐字段保护 `b`、`r`、`a`、`w`、`g`，再应用三片区规则。重复运行的压缩字节和报告哈希保持一致。`GENESIS_OUTPUT` 可以指定外部输出目录保存生成瓦片、样式、道路和生活层。
 
+默认还会挂载 HLD2 远景补充和实验区护栏连续修复。回退可设置 `GENESIS_HLOD=0`、`GENESIS_TOPOLOGY=1` 或 `GENESIS_TOPOLOGY=0`。`GENESIS_TOPOLOGY=2` 会在 1 的顺坡修复上恢复已验证的同向非机动车道断口。回退只影响内存挂载。
+
 ## 片区
 
 - `fucheng` 对应 `-4_3`，府城传统街区

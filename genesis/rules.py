@@ -109,7 +109,10 @@ def apply(tile, district, config, styles=None, streets=None, life=None):
         walk,bike = rp[j+3:j+5] if rp is not None else (0,0)
         if tpl==5 and flags==0 and walk==32 and rp is not None:
             # Bound inferred local-street footways; keep the full traffic corridor.
-            walk = min(walk,round(config['max_walk_m']*10))
+            cap = config.get('row_caps_dm', {}).get(str(i), 32)
+            if not isinstance(cap, int) or not 15 <= cap <= 32:
+                raise ValueError('invalid measured clearance bound')
+            walk = min(walk,round(config['max_walk_m']*10),cap)
             rp[j+3] = walk
             stats['walk_fitted'] += int(walk!=32)
         radius = width/2 + max(walk,bike) + 17

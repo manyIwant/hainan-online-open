@@ -43,3 +43,5 @@ cd hainan-online-open
 ## PROJECT HAIKOU GENESIS
 
 海口程序化城市生产层位于 [`genesis/`](genesis/)。它复用真实 8815 delivery-index、坐标和瓦片结构，读取固定 Haikou Reality Atlas，按府城、海甸岛和世纪大桥三个实验块生成确定性外观、步道、树点和生活层。原始研究报告、数据来源登记、海口形态规则、生产命令和性能记录见 [`genesis/README.md`](genesis/README.md)。本阶段输出只覆盖三个实验瓦片，尚未宣称整城生产完成。
+
+PROJECT REALITY 的空地诊断、街景来源、拓扑、远景和实机巡检工具在 [`genesis/docs/`](genesis/docs/) 与 [`reality/`](reality/) 中。PROJECT COGNITION 的只读交换契约见 [`reality/cognition.md`](reality/cognition.md)。这些工具不会让正式游戏依赖 Aurora，也不上传外部城市数据。

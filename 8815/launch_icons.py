@@ -154,10 +154,42 @@ def exact_mask(view, active, routes):
         tiles[key]={'s':[row]}
     return json.dumps({'v':1,'tileRevision':revision,'tiles':tiles},sort_keys=True,separators=(',',':')).encode()
 
+def display_labels(text):
+    # Keep internal IDs, worker data and attribution untouched.
+    for old,new in (('南宁伞具店','海南伞具店'),('青秀雨巷','椰城雨巷'),
+                    ('北海限定','滨海限定'),('邕江 / 世纪大桥','海甸溪 / 世纪大桥'),
+                    ('NANNING PARASOL ATELIER','HAINAN PARASOL ATELIER')):
+        text=text.replace(old,new)
+    return text
+
+
+def haikou_map(text, routes):
+    """Supply local places through the pinned UI's existing location list."""
+    from genesis.ingest import wgs
+    catalog=json.loads(routes[MANIFEST].file.read_bytes())
+    places=[]
+    for icon in catalog['icons']:
+        x,z=wgs(*icon['anchor'])
+        places.append(dict(id='ho-'+icon['id'], name=icon['name'], en='Hainan Online',
+                           x=x,z=z,kind='bridge' if icon['id']=='bridge' else 'place',
+                           order=len(places),teleport=False))
+    # The overview and user search still read the native Haikou search index.
+    # Individual coordinates from the host city's baked-in POI arrays are not portable.
+    expr = r'this\.places=\(e\.id==="nanning"\?jd:xo\)\(t,\[.*?\]\),this\.minimap\.setWorld'
+    text,n=re.subn(expr,lambda m:'this.places='+json.dumps(places,ensure_ascii=False)+',this.minimap.setWorld',text)
+    if n!=1:
+        raise ValueError('unexpected 8815 place list')
+    text,n=re.subn(r'Math\.hypot\(e-Ei\[0\],t-Ei\[1\]\)<=45\?\{[^}]+\}:ad\(this.searchIndex,e,t\)',
+                   'ad(this.searchIndex,e,t)',text)
+    if n!=1 or text.count('qa[fa(e,t)]')!=2:
+        raise ValueError('unexpected district fallback')
+    return text.replace('qa[fa(e,t)]','({zh:"海口",en:"HAIKOU"})')
+
+
 def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=None):
     massing=exact_mask(view,active,routes)
     motors={}
-    root=pathlib.Path(__file__).resolve().parents[1]/'aurora/assets/motor'
+    root=pathlib.Path(__file__).resolve().parent/'motor'
     for alias,model in [('m01','m01_ebike'),('m02_scooter_lod1','m02_scooter'),('m03','m03_rickshaw'),('m05','m05_micro')]:
         uri='/native/'+alias+'.glb'
         payload=(root/model/(model+'_lod1.glb')).read_bytes()
@@ -189,7 +221,9 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
                     # UI labels only. Keep route identifiers and the original external files.
                     text=re.sub(r'<span>北海限定伞[^\n]{1,120}?</span>','<span>已收集的雨伞可在背包里切换。</span>',text)
                     text=text.replace('南宁大桥','世纪大桥').replace('NANNING BRIDGE','CENTURY BRIDGE')
-                    text=text.replace('NANNING PARASOL ATELIER','HAINAN PARASOL ATELIER')
+                    if raw.endswith('GameUI-46ua2qt_.js'):
+                        text=haikou_map(text,routes)
+                    text=display_labels(text)
                     text=text.replace('海口 Online','海南 Online')
                     return self._bytes(text.encode(),'text/javascript',write)
                 if raw == '/assets/LanguagePicker-DO2gxQ8w.js':
@@ -201,6 +235,7 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
                     return self._bytes(data,'text/javascript',write)
                 if raw in ('/assets/GMDebugOverlay-ni4c78E4.js','/assets/NameTag-DDSvvhw-.js','/assets/main-DiIRlPxv.js'):
                     with view.resource('game'+raw) as (f,_): data=f.read()
+                    data=display_labels(data.decode()).encode()
                     data=data.replace('TinyEV 敞篷车'.encode(),b'MOTOR M05').replace(b'TINYEV CONVERTIBLE',b'MOTOR M05')
                     return self._bytes(data,'text/javascript',write)
                 if raw == '/native/actors.js':
@@ -221,8 +256,6 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
                     return self._bytes(pathlib.Path(__file__).with_name('motor.js').read_bytes(),'text/javascript',write)
                 if raw == '/v1/announcements':
                     self.send_response(204);self.end_headers();return
-                if raw.startswith('/city/compounds/') and raw.endswith('.json'):
-                    return self._bytes(json.dumps({'v':1,'tile':raw.rsplit('/',1)[-1][:-5],'c':[],'rev':'genesis-empty'},separators=(',',':')).encode(),'application/json',write)
                 if raw == '/native/adapter.js':
                     with view.resource('game/native/adapter.js') as (f,_): code=f.read()
                     code=code.replace(b"assets: query.get('assets') !== 'original'",b"assets: true")
@@ -237,7 +270,7 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
                     if data.count(b'</body>')!=1:raise ValueError('8815 entrypoint no longer has unique body')
                     bootstrap=(b'<script>window.__iconsCaptureToken=' + json.dumps(capture_token).encode()
                                +b';</script>') if capture_token else b''
-                    return self._bytes(data.replace(b'</body>',bootstrap+ENTRY_TAG+b'</body>'), 'text/html; charset=utf-8',write)
+                    return self._bytes(data.replace(b'</body>',bootstrap+ENTRY_TAG+b'<script type="module" src="/__genesis/horizon.mjs"></script></body>'), 'text/html; charset=utf-8',write)
                 if raw == '/city/massing-patches.json' and massing is not None:
                     return self._bytes(massing,'application/json',write,hashlib.sha256(massing).hexdigest())
                 if raw.startswith(URL_PREFIX):
@@ -246,8 +279,11 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
                     data=pinned.file.read_bytes()
                     if len(data)!=pinned.size or hashlib.sha256(data).hexdigest()!=pinned.sha256:
                         self.send_error(409,'Pinned landmark asset changed; rebuild bundle');return
-                    if port == 8825 and pinned.file.name == 'entry.mjs':
-                        data=data.replace(b"location.port!==String(PORT)",b"location.port!=='8825'")
+                    if port == 8822 and pinned.file.name == 'entry.mjs':
+                        guard=b"location.port!=='8818'"
+                        if data.count(guard)!=1:
+                            raise ValueError('unknown R6 local port guard')
+                        data=data.replace(guard,b"location.port!=='8822'").replace(b' 8818',b' 8822')
                         return self._bytes(data,pinned.mime,write,hashlib.sha256(data).hexdigest())
                     return self._bytes(data,pinned.mime,write,pinned.sha256)
                 return super()._serve(write)
@@ -345,7 +381,9 @@ def main(argv=None):
         print(json.dumps(dict(nativeRoadMaterial=mat_proof,recordingHold=True)),flush=True)
         sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
         from genesis.mount import mount
-        return mount_water.decorate(parent,mount(view,transport),port)
+        from genesis.delivery import decorate as city_transport
+        mounted = mount(view,transport)
+        return city_transport(mount_water.decorate(parent,mounted,port),view,mounted,port)
     d.make_handler=make
     try:d.serve(a.base,a.signed,a.state,PIN,PORT,True)
     finally:d.make_handler=stock

@@ -7,6 +7,9 @@ from pathlib import Path
 
 from .rules import apply
 from .ingest import ORIGIN
+from .delivery import restrict
+from .region_profiles import suggestions
+from .topology import mount as mount_topology
 
 OWNERS = {'fucheng':'-4_3', 'haidian':'-6_-4', 'century':'-8_-3'}
 REV = '648759104e4518b8'
@@ -35,6 +38,18 @@ def write_delta(folder, name, data):
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_bytes(data)
     tmp.replace(path)
+
+
+def compound_fingerprint(tile):
+    """Native worker Xle binds the sidecar to both ordered geometry arrays."""
+    value = 2166136261
+    for name in ('b','r'):
+        rows = tile[name]
+        value = (value ^ len(rows)) * 16777619 & 0xffffffff
+        for row in rows:
+            for number in (len(row), *row):
+                value = (value ^ int(number)) * 16777619 & 0xffffffff
+    return f'{value:08x}'
 
 
 def build(view, routes, selected=None, output=None, replay=None):
@@ -81,10 +96,9 @@ def build(view, routes, selected=None, output=None, replay=None):
     # share a numeric tile key, but can never be used as geographic evidence.
     if read('city/compounds/index.bin.gz')['stats']['compounds'] != 0:
         raise ValueError('new compound data requires review')
-    for rel in list(assets):
-        if rel.startswith(('city/life/', 'city/compounds/')) and '/index.' not in rel:
-            del assets[rel]
+    owners = restrict(assets, index, read)
 
+    compounds = {}
     for district in selected:
         key = OWNERS[district]
         tile_path = f'city/tiles/{key}.bin.gz'
@@ -102,7 +116,12 @@ def build(view, routes, selected=None, output=None, replay=None):
         styles, streets = read(style_path), read(street_path)
         life = {'v':1, 'tile':key, 'plans':[]}
         protected = digest(encode([tile[k] for k in ('b','r','a','w','g')]))
-        stats = apply(tile, district, profiles[district], styles, streets, life)
+        compounds[key] = compound_fingerprint(tile)
+        advisory = suggestions(tile, streets, profiles[district])
+        config = dict(profiles[district], max_walk_m=advisory['max_walk_m'],
+                      row_caps_dm=advisory['row_caps_dm'])
+        stats = apply(tile, district, config, styles, streets, life)
+        stats['walk_evidence'] = advisory
         if protected != digest(encode([tile[k] for k in ('b','r','a','w','g')])):
             raise ValueError('collision or coastline drift')
         if len(tile['t'])%3 or len(streets['ri']) != len(tile['r']):
@@ -127,13 +146,25 @@ def build(view, routes, selected=None, output=None, replay=None):
     put('city/compounds/index.bin.gz', compound_index)
     for district in selected:
         key = OWNERS[district]
-        obj = dict(empty_compound, tile=key)
+        obj = dict(empty_compound, tile=compounds[key])
         put(f'city/compounds/{key}.bin.gz', obj)
-    if read('city/tiles/-9_-6.bin.gz')['b'] or read('city/appearance/-9_-6.json.gz')['b']:
-        raise ValueError('empty coastline tile changed')
-    routes['/city/styles/-9_-6.json'] = (encode(dict(v=2,tile='811c9dc5',b=[],p=[],c=[])), 'application/json')
+    # The 8815 loader asks for a style even on an indexed road-only owner.
+    for key, count in owners.items():
+        if not count:
+            routes[f'/city/styles/{key}.json'] = (encode(dict(v=2,tile='811c9dc5',b=[],p=[],c=[])), 'application/json')
+    # No reviewed quay segments for this engine layer. R6 supplies the Haikou shoreline.
+    put('city/riverfront/index.bin.gz', dict(v=1, revision=REV, segments=[], treeFree=[]))
+    # Bind the minimap to the same new R6 overview as the worker.
+    with view.resource('game/haikou-ui/config.json') as (stream, _):
+        ui = json.load(stream)
+    if not ui.get('version','').endswith(REV) or ui.get('worldId') != 'haikou-meilan':
+        raise ValueError('unexpected 8815 minimap')
+    ui['overviewUrl'] = '/assets/public/'+assets['city/overview-lite.bin.gz'][0]+'/city/overview-lite.bin.gz'
+    routes['/haikou-ui/config.json'] = (encode(ui), 'application/json')
+    routes['/__genesis/horizon.mjs'] = ((ROOT/'horizon.mjs').read_bytes(), 'text/javascript')
     routes[SCRIPT] = (b'export const publicAssets='+encode(assets)+b';\nexport const collisionDelivery='+collision+b';\n',routes[SCRIPT][1])
     routes['/__genesis/report.json'] = (encode(proof),'application/json')
+    routes, _ = mount_topology(view, routes, tuple(OWNERS[d] for d in selected))
     return routes,proof
 
 
@@ -143,4 +174,5 @@ def mount(view, transport):
     routes, proof = build(view,transport,output=Path(output) if output else None,
                           replay=Path(replay) if replay else None)
     print(json.dumps({'genesis':proof}),flush=True)
-    return routes
+    from .horizon import mount_hlod
+    return mount_hlod(view, routes)
