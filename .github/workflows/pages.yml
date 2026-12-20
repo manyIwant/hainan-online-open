@@ -1,0 +1,51 @@
+name: Publish 8815 Pages handoff
+
+on:
+  push:
+    branches: ["collaboration/8815-convergence"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Audit public release boundary
+        run: python3 scripts/pages_audit.py
+      - name: Stage static Pages artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -R pages/. _site/
+          touch _site/.nojekyll
+          git rev-parse HEAD > _site/commit.txt
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: audit-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

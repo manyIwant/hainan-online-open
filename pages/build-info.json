@@ -1,0 +1,12 @@
+{
+  "schema": "hainan-online.pages-audit.v1",
+  "ok": true,
+  "branch": "local",
+  "commit": "c21960aed46fe8bd00a09009c036b13c8a042386",
+  "buildTime": "2026-12-20T09:47:43Z",
+  "trackedFiles": 188,
+  "privateRuntimeExcluded": true,
+  "nativeRuntimeGuardPresent": true,
+  "staticPagesPlayable": false,
+  "reason": "8815 requires the signed external Mac runtime and a loopback 8818 service; GitHub Pages cannot host or start that service."
+}
