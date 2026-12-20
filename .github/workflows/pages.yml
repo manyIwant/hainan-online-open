@@ -32,7 +32,7 @@ jobs:
           ref: ${{ inputs.source_ref || github.ref }}
           fetch-depth: 0
       - name: Audit public release boundary
-        run: python3 scripts/pages_audit.py
+        run: PAGES_OUT=pages python3 scripts/pages_audit.py
       - name: Stage static Pages artifact
         run: |
           rm -rf _site

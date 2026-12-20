@@ -46,7 +46,7 @@ def main() -> int:
     if not native_only:
         print(json.dumps({"ok": False, "reason": "native runtime guard missing"}))
         return 1
-    out = Path(os.environ.get("PAGES_OUT", ROOT / "pages"))
+    out = Path(os.environ.get("PAGES_OUT", ROOT / ".pages-build"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "build-info.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, ensure_ascii=False))
