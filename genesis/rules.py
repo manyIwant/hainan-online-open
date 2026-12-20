@@ -84,7 +84,8 @@ def apply(tile, district, config, styles=None, streets=None, life=None):
     stats = dict(facade_tint=0, lowrise_module=0, trees_added=0, props_added=0,
                  walk_fitted=0, reject_water=0, reject_building=0, reject_road=0,
                  reject_spacing=0, spatial_repaired=0, spatial_dropped=0,
-                 spatial_unresolved=0)
+                 spatial_unresolved=0, spatial_unresolved_errors=0,
+                 spatial_unresolved_warnings=0)
     if styles is not None:
         _facades(tile['b'], styles, config, stats)
     ox, oz = tile['ix']*1000, tile['iz']*1000
@@ -168,6 +169,10 @@ def apply(tile, district, config, styles=None, streets=None, life=None):
                                        for a in spatial['actions'])
         stats['spatial_dropped'] = spatial['droppedTrees']
         stats['spatial_unresolved'] = len(spatial['unresolved'])
+        stats['spatial_unresolved_errors'] = sum(x['severity'] == 'error'
+                                                for x in spatial['unresolved'])
+        stats['spatial_unresolved_warnings'] = sum(x['severity'] == 'warning'
+                                                  for x in spatial['unresolved'])
     if life is not None:
         plans = life['plans']
         if props:
