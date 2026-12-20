@@ -131,9 +131,14 @@ async function run(port,out,site,video){
     await wait(2800);const day=await writeRecord(client,'clear-day');assert.ok(day.rain===0&&day.hour===15);
     console.log('run',report.walkM,report.driveDisplacementM,report.errors,report.http.slice(0,3));
     assert.equal(report.errors.length+report.http.length,0);
+    if(report.entry){
+      assert.deepEqual(report.outside,[],'off-origin network request');
+      assert.ok(report.tiles.length>0 && report.ready.hero==='ready' && report.ready.car==='m05');
+      assert.ok(report.records.every(r=>r.errorCount===0 && r.shows && r.collision && r.ground));
+    }
   }catch(e){report.error=e.message;report.last=await state(p).catch(()=>null);console.log('last',report.last);await client.shot('patrol-failure');throw e}
   finally{await client.close()}
 }
 module.exports={board,state,exit,stage,hold,writeRecord};
-if(require.main===module)run(+process.argv[2],process.argv[3],require('./pilot.json')[+(process.argv[4]||0)],process.env.CAPTURE!=='0')
+if(require.main===module)run(Number(process.argv[2])||process.argv[2],process.argv[3],require('./pilot.json')[+(process.argv[4]||0)],process.env.CAPTURE!=='0')
   .catch(e=>{console.error(e);process.exitCode=1});

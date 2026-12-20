@@ -1,0 +1,16 @@
+html,body{margin:0;background:#1c1f22;color:#f7f5ee}
+#web-loading,#web-retry{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:13px;font:14px system-ui;color:#dae5e3;background:#1c1f22;z-index:10}
+#web-loading[hidden],#web-retry{display:none}
+.boot-failed #web-retry{display:grid;z-index:2147483647}
+#web-loading b{font-size:31px;letter-spacing:.06em;color:#faf7f1}
+#web-loading span{color:#b4cecc}
+#web-loading i{width:min(260px,60vw);height:2px;background:linear-gradient(90deg,#334345,#80c5c1,#334345);background-size:200% 100%;animation:load-sweep 1.6s ease-in-out infinite alternate}
+@keyframes load-sweep{from{background-position:100% 0}to{background-position:0 0}}
+#web-retry a,#hainan-icons-control a{color:#b2e8dd;text-decoration:underline}
+#hainan-icons-control{max-height:calc(100dvh - 80px);overflow:auto;max-width:min(calc(100vw - 28px),520px)!important;top:66px!important}
+#hainan-icons-control:not(:has(details[open])){font-size:12px!important;padding:7px 10px!important;background:#132529cc!important;border-color:#ffffff47!important}
+#hainan-icons-control summary{cursor:pointer;color:#fcfcf6}
+#hainan-icons-control button,#hainan-icons-control select{font:13px system-ui;color:#f2f8f5;background:#273e41;border:1px solid #617c7e;border-radius:5px;padding:5px 7px;cursor:pointer;max-width:95%}
+#hainan-icons-control button:hover{background:#316768}
+#hainan-icons-control small{display:block;line-height:1.6;color:#cfe4e3;padding-block:6px}
+@media(prefers-reduced-motion:reduce){#web-loading i{animation:none}}

@@ -1,56 +1,101 @@
-#!/usr/bin/env python3
-"""Build a truthful GitHub Pages handoff for the native 8815 project.
-
-Pages can publish documentation and build metadata. The signed 8815 runtime stays
-outside Git and is intentionally not copied into the static artifact.
-"""
-from __future__ import annotations
-import json, os, subprocess, sys
-from datetime import datetime, timezone
-from pathlib import Path
+"""Fail closed on unexpected release routes. Audit the commit graph separately from the artifact."""
+from collections import Counter
+import gzip
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-FORBIDDEN_PARTS = (".env", ".pem", ".key", ".p12", ".private.zip", ".private.tar")
-FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".private.zip", ".private.tar", ".sqlite", ".db")
-REQUIRED = ("README.md", "8815/bootstrap.py", "8815/start.command", "8815/bundle/runtime/entry.mjs")
+BASE = '/hainan-online-open/'
+SITE = 'https://manyiwant.github.io' + BASE
+VERSION = '0.8.63-8815.1'
+PIN = 'df3303200f4c205958c9883e26f1c33273dfeba843c2171db4fe868f6e52f7c8'
+INDEX = 'assets/delivery-index-a4d5994c55cc8c8a117e94e3.js'
+ADDRESS = re.compile(r'assets/public/([0-9a-f]{64})/((?:city|audio|garage|meiyijia|models|textures|fonts|loading)/.+)')
+STATIC = re.compile(r'(?:assets/land-cover\.bin-BVjgRdOn\.gz|assets/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:js|css|webp|glb|woff2|jpg|png)|'
+                    r'city/(?:massing-patches|styles/-?\d+_-?\d+)\.json|'
+                    r'native/[\w.-]+\.(?:js|glb)|haikou/(?:population\.js|population-config\.json)|'
+                    r'haikou-ui/(?:[\w.-]+/)?[\w.-]+\.(?:js|css|json|woff2|txt)|'
+                    r'culture/(?:engine/[\w-]+\.mjs|index\.json|haikou\.release\.json)|'
+                    r'fonts/[\w.-]+\.(?:woff2|css)|(?:ui|loading)/[\w./-]+\.webp|'
+                    r'brand/icon-192\.png|apple-touch-icon\.png|favicon\.svg|index\.html)')
+BANNED = re.compile(r'(?i)(?:^|/)(?:\.env(?:\..*)?|\.ssh|\.git|credentials(?:\.\w+)?|id_(?:rsa|dsa|ed25519)|'
+                    r'cookies?(?:\.\w+)?|secrets?(?:\.\w+)?|.*\.(?:pem|pfx|p12|key|keystore|mobileprovision|private\.zip|sqlite|db))$')
+# Only report the path and object ID. Never echo matching values.
+SENSITIVE = re.compile(rb'-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----|'
+                       rb'\b(?:gh[pousr]_[A-Za-z0-9]{35,}|github_pat_[A-Za-z0-9_]{60,}|AKIA[A-Z0-9]{16})\b|'
+                       rb'(?:https?://)[^/\s:@]{1,100}:[^/\s@]{6,}@|'
+                       rb'(?i:(?:api[_-]?key|client[_-]?secret|access[_-]?token|password)["\x27 ]{0,3}[:=]\s*["\x27][a-z0-9._+/=-]{16,}["\x27])')
+BINARY = {'.gz','.bin','.glb','.webp','.woff2','.ttf','.mp3','.ogg','.png','.jpg','.json'}
 
-def tracked():
-    out = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
-    return [Path(p) for p in out.decode().split("\0") if p]
 
-def main() -> int:
-    files = tracked()
-    missing = [p for p in REQUIRED if Path(p) not in files]
-    leaks = []
-    for p in files:
-        s = p.as_posix().lower()
-        if any(part in s for part in FORBIDDEN_PARTS) or s.endswith(FORBIDDEN_SUFFIXES):
-            leaks.append(s)
-    if missing or leaks:
-        print(json.dumps({"ok": False, "missing": missing, "forbidden": leaks}, ensure_ascii=False))
-        return 1
-    entry = (ROOT / "8815/bundle/runtime/entry.mjs").read_text(encoding="utf-8")
-    native_only = "location.port!=='8818'" in entry and "__hoBridge" in entry
-    payload = {
-        "schema": "hainan-online.pages-audit.v1",
-        "ok": True,
-        "branch": os.environ.get("GITHUB_REF_NAME", "local"),
-        "commit": os.environ.get("GITHUB_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "buildTime": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-        "trackedFiles": len(files),
-        "privateRuntimeExcluded": True,
-        "nativeRuntimeGuardPresent": native_only,
-        "staticPagesPlayable": False,
-        "reason": "8815 requires the signed external Mac runtime and a loopback 8818 service; GitHub Pages cannot host or start that service.",
-    }
-    if not native_only:
-        print(json.dumps({"ok": False, "reason": "native runtime guard missing"}))
-        return 1
-    out = Path(os.environ.get("PAGES_OUT", ROOT / ".pages-build"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "build-info.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(payload, ensure_ascii=False))
-    return 0
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+
+def check_path(name):
+    if (not re.fullmatch(r'[a-zA-Z0-9_./-]+', name) or len(name)>280 or
+        any(not p or p.startswith('.') for p in name.split('/')) or BANNED.search(name)):
+        raise ValueError('unsafe path '+name)
+    address = ADDRESS.fullmatch(name)
+    if address and PurePosixPath(name).suffix in BINARY:
+        return
+    if not STATIC.fullmatch(name):
+        raise ValueError('not in browser delivery '+name)
+
+
+def check_content(name, data):
+    if not (0 < len(data) < 50_000_000) or data.startswith(b'version https://git-lfs.'):
+        raise ValueError('invalid runtime file '+name)
+    m = ADDRESS.fullmatch(name)
+    if m and sha(data) != m[1]:
+        raise ValueError('content address mismatch '+name)
+    if data[:2]==b'\x1f\x8b':
+        data=gzip.decompress(data)
+    if SENSITIVE.search(data) or b'/Users/' in data or b'/.ssh/' in data:
+        raise ValueError('restricted material in '+name)
+
+
+def git(*args):
+    return subprocess.check_output(['git',*args],cwd=ROOT)
+
+
+def history():
+    if git('rev-parse','--is-shallow-repository').strip()!=b'false':
+        raise ValueError('full history required')
+    objects = {}
+    for line in git('-c','core.quotePath=false','rev-list','--objects','--all').splitlines():
+        oid, _, name = line.partition(b' ')
+        objects[oid] = name.decode('utf-8','replace')
+    # Paths can share a blob, so check historical file names independently.
+    names=set(git('log','--all','--format=','--name-only','-z').decode().split('\0'))-{''}
+    forbidden=[n for n in names if BANNED.search(n)]
+    if forbidden:
+        raise ValueError('restricted historical paths '+str(forbidden[:5]))
+    counts=Counter()
+    with subprocess.Popen(['git','cat-file','--batch'],cwd=ROOT,stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE) as batch:
+        for oid, name in objects.items():
+            batch.stdin.write(oid+b'\n')
+            batch.stdin.flush()
+            _, kind, size = batch.stdout.readline().split()
+            data=batch.stdout.read(int(size))
+            if len(data)!=int(size) or batch.stdout.read(1)!=b'\n':
+                raise ValueError('incomplete historical audit')
+            counts[kind.decode()]+=1
+            if kind in (b'blob',b'commit',b'tag'):
+                if data.startswith(b'\x1f\x8b'):
+                    data=gzip.decompress(data)
+                if SENSITIVE.search(data):
+                    raise ValueError('restricted content '+oid[:12].decode()+' '+name)
+        batch.stdin.close()
+        if batch.wait():
+            raise RuntimeError('git audit failed')
+    print(json.dumps(dict(history=counts, paths=len(names),
+                          historicalAurora=sum(n.startswith('aurora/') for n in names))))
+
+
+if __name__=='__main__':
+    history()

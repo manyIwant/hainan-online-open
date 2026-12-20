@@ -10,3 +10,7 @@ dist/
 .pages-build/
 .DS_Store
 *.private.zip
+_site/
+
+__pycache__/
+*.pyc

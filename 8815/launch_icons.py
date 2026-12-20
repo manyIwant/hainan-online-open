@@ -328,6 +328,41 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
             self._bytes(json.dumps(conf).encode(),'application/json',True,h.hexdigest())
     return Icons
 
+def assemble(view, active, port, stock, routes, captures=None, take_token=None):
+    """Use one verified mount graph for loopback and the browser distribution."""
+    # Assemble the unchanged R3 exact-identity replacement before wrapping the water routes.
+    parent=decorate(stock,view,active,port,routes,captures,take_token)
+    water=routes.get('runtime/water-sidecar.json')
+    if not water:
+        raise ValueError('R4 requires a pinned native shoreline package')
+    m=json_file(routes[MANIFEST].file,1024*1024)
+    dsc=m.get('reviewedWaterFile',{})
+    if dsc.get('url')!='/__icons/runtime/water-sidecar.json' or dsc.get('sha256')!=water.sha256:
+        raise ValueError('R4 shoreline manifest disagrees with allowlist')
+    import mount_water
+    transport,proof=mount_water.build_mount(view,active,water.file.read_bytes(),water.sha256)
+    print(json.dumps({'R4NativeCoast':True,'modifiedAssets':len(proof),'httpRoutes':len(transport),'originalOverlay':active,
+                      'runtimeStarted':False,'shotsRecorded':False}),flush=True)
+    material=routes.get('runtime/material-binding.json')
+    descriptor=m.get('reviewedNativeMaterial',{})
+    if not material or descriptor.get('url')!='/__icons/runtime/material-binding.json' or descriptor.get('sha256')!=material.sha256:
+        raise ValueError('R5 asphalt binding does not match pinned catalogue')
+    def load_bound(name):
+        row=routes.get('runtime/'+name)
+        if not row:raise ValueError('unreviewed native image slot '+name)
+        data=row.file.read_bytes()
+        if len(data)!=row.size or hashlib.sha256(data).hexdigest()!=row.sha256:raise ValueError('native image mutated')
+        return data
+    import mount_material
+    transport,mat_proof=mount_material.build_material_routes(view,active,transport,material.file.read_bytes(),material.sha256,load_bound)
+    print(json.dumps(dict(nativeRoadMaterial=mat_proof,recordingHold=True)),flush=True)
+    sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+    from genesis.mount import mount
+    from genesis.delivery import decorate as city_transport
+    mounted = mount(view,transport)
+    return city_transport(mount_water.decorate(parent,mounted,port),view,mounted,port), mounted
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--bundle', required=True,type=pathlib.Path)
@@ -353,37 +388,7 @@ def main(argv=None):
         if not a.captures.is_dir():p.error('capture folder is invalid')
         take_token=secrets.token_urlsafe(32)
     def make(view,active,port):
-        # Assemble the unchanged R3 exact-identity replacement before wrapping the water routes.
-        parent=decorate(stock,view,active,port,routes,a.captures,take_token)
-        water=routes.get('runtime/water-sidecar.json')
-        if not water:
-            raise ValueError('R4 requires a pinned native shoreline package')
-        m=json_file(routes[MANIFEST].file,1024*1024)
-        dsc=m.get('reviewedWaterFile',{})
-        if dsc.get('url')!='/__icons/runtime/water-sidecar.json' or dsc.get('sha256')!=water.sha256:
-            raise ValueError('R4 shoreline manifest disagrees with allowlist')
-        import mount_water
-        transport,proof=mount_water.build_mount(view,active,water.file.read_bytes(),water.sha256)
-        print(json.dumps({'R4NativeCoast':True,'modifiedAssets':len(proof),'httpRoutes':len(transport),'originalOverlay':active,
-                          'runtimeStarted':False,'shotsRecorded':False}),flush=True)
-        material=routes.get('runtime/material-binding.json')
-        descriptor=m.get('reviewedNativeMaterial',{})
-        if not material or descriptor.get('url')!='/__icons/runtime/material-binding.json' or descriptor.get('sha256')!=material.sha256:
-            raise ValueError('R5 asphalt binding does not match pinned catalogue')
-        def load_bound(name):
-            row=routes.get('runtime/'+name)
-            if not row:raise ValueError('unreviewed native image slot '+name)
-            data=row.file.read_bytes()
-            if len(data)!=row.size or hashlib.sha256(data).hexdigest()!=row.sha256:raise ValueError('native image mutated')
-            return data
-        import mount_material
-        transport,mat_proof=mount_material.build_material_routes(view,active,transport,material.file.read_bytes(),material.sha256,load_bound)
-        print(json.dumps(dict(nativeRoadMaterial=mat_proof,recordingHold=True)),flush=True)
-        sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
-        from genesis.mount import mount
-        from genesis.delivery import decorate as city_transport
-        mounted = mount(view,transport)
-        return city_transport(mount_water.decorate(parent,mounted,port),view,mounted,port)
+        return assemble(view, active, port, stock, routes, a.captures, take_token)[0]
     d.make_handler=make
     try:d.serve(a.base,a.signed,a.state,PIN,PORT,True)
     finally:d.make_handler=stock

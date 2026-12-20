@@ -3,7 +3,8 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'), path=require('node:path');
 async function open(port, target, options={}) {
-  if (![8815,8818,8822].includes(port)) throw Error('Use an approved loopback build');
+  const web = {staging:'http://127.0.0.1:8831/hainan-online-open/',pages:'https://manyiwant.github.io/hainan-online-open/'};
+  if (![8815,8818,8822].includes(port) && !Object.hasOwn(web,port)) throw Error('Unknown preview target');
   const out=path.resolve(target);
   if ((out+'/').startsWith(path.resolve(__dirname,'..')+'/')) throw Error('Store captures outside Git');
   fs.mkdirSync(out,{recursive:true});
@@ -12,9 +13,15 @@ async function open(port, target, options={}) {
   const report={port,browser:browser.version(),viewport,start:new Date().toISOString(),errors:[],failures:[],http:[],tiles:[],direct:{},warnings:[],records:[]};
   const context=await browser.newContext({viewport,deviceScaleFactor:1,...(options.video?{recordVideo:{dir:out,size:viewport}}:{})});
   const page=await context.newPage().catch(async e=>{await browser.close();throw e});
-  const url=new URL('http://127.0.0.1:'+port+'/index.html?localPlay=nanning&review=1&gov=0&adaptive=off');
-  url.searchParams.set('horizon',options.horizon?'1':'0');
-  const local=u=>u.startsWith(url.origin+'/');
+  const url=new URL(web[port] || 'http://127.0.0.1:'+port+'/index.html?localPlay=nanning&review=1&gov=0&adaptive=off');
+  if(!web[port])url.searchParams.set('horizon',options.horizon?'1':'0');
+  const base=web[port]||url.origin+'/';
+  if(web[port]){
+    report.entry=base;
+    report.nativePaths=[];
+    report.outside=[];
+  }
+  const local=u=>u.startsWith(base);
   const safe=u=>local(u)?new URL(u).pathname:'external resource';
   const save=()=>fs.writeFileSync(path.join(out,'run.json'),JSON.stringify(report,null,2)+'\n');
   const consoleError=e=>report.errors.push(String(e).slice(0,200));
@@ -22,6 +29,10 @@ async function open(port, target, options={}) {
     .on('requestfailed',r=>report.failures.push([safe(r.url()),r.failure()?.errorText]))
     .on('response',r=>{
        const key=safe(r.url());
+       if(web[port] && r.url().startsWith('http')){
+         if(!local(r.url())) report.outside.push(key);
+         else if (!key.includes('/assets/public/'))report.nativePaths.push(key);
+       }
        if (key.startsWith('/city/'))report.direct[key]=r.status();
        if(r.status()>=400)report.http.push([key,r.status()]);
        if(/\/city\/(tiles|life|styles|compounds|streets)\//.test(key))report.tiles.push([key,r.status(),Date.now()]);
@@ -41,7 +52,7 @@ async function open(port, target, options={}) {
     await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000});
     await page.bringToFront();
     const start=page.getByRole('button',{name:'开始漫游',exact:true});
-    await start.click({timeout:70000});
+    await start.click({timeout:web[port]?200000:70000});
     await page.waitForFunction(()=>!!window.__hoBridge?.state?.explorer?.playing && window.hainan?.actors?.car==='ready',null,{timeout:75000});
     await page.bringToFront();
     await page.waitForFunction(()=>{

@@ -1,0 +1,32 @@
+海南 Online · Haikou 8815
+海口单人漫游预览。保留原版引擎和内容权利人的署名与权利。
+本次网页试玩授权不授予对客户端或资产的进一步分发权。另有开放许可的材料按各自许可使用。
+
+道路、岸线、地标周边　© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+ODbL 1.0   https://opendatacommons.org/licenses/odbl/1-0/
+建筑轮廓与模型高度　Che, Yangzi et al. 3D-GloBFP
+https://doi.org/10.5281/zenodo.15487037
+https://doi.org/10.6084/m9.figshare.28904453.v4
+高度、投影和简化外观为游戏适配。CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+地形　Mapzen. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+PROJECT ICONS R6 · PROJECT MOTOR · Genesis · Reality · Hainan Online
+Powered by Poly Haven   https://polyhaven.com/license
+CC0   Asphalt Track, Rough Concrete, Concrete Wall 009, Smooth Concrete Floor,
+Granite Tile 03, Red Brick. Adapted for roadway and landmark materials.
+https://polyhaven.com/a/asphalt_track
+https://polyhaven.com/a/rough_concrete
+https://polyhaven.com/a/concrete_wall_009
+https://polyhaven.com/a/smooth_concrete_floor
+https://polyhaven.com/a/granite_tile_03
+https://polyhaven.com/a/red_brick
+
+字体许可请参阅随附的 NOTO.txt 和 haikou-ui/fonts/Inter-LICENSE-debian-copyright.txt。
+人口权重　European Commission, Joint Research Centre (JRC), GHS-POP R2023A
+https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php
+仅用于游戏人流和车流的区域权重。游戏内数值为模拟值。
+字体子集　Noto Sans SC（Nanning Sans SC）、Barlow Condensed、DM Sans
+notosanssc-OFL.txt · barlowcondensed-OFL.txt · dmsans-OFL.txt
+Three.js　three-LICENSE.txt
+meshoptimizer　meshoptimizer-LICENSE.txt

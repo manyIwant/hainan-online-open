@@ -1,0 +1,69 @@
+{
+  "schema": "haikou.8815.web.v1",
+  "parent": "df3303200f4c205958c9883e26f1c33273dfeba843c2171db4fe868f6e52f7c8",
+  "sha256": "b75e2bad11b308b3fd4f011db57400d4c82b907a41a83e272949ad906cb959fc",
+  "files": 11177,
+  "tag": "web-8815-b75e2bad11b3",
+  "parts": [
+    {
+      "file": "web-000.pack",
+      "sha256": "082ea09cf20fa0c1dd7ae59777d38e3d71bf1ec702ecade147424e247047df55",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-001.pack",
+      "sha256": "c50d4fe9503c6feaba764ce3a12e54b9e065e4c53336c2d97905951ca4401ae3",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-002.pack",
+      "sha256": "f00ecc7dbe988922d0e65be09c1f16a0dfd24f3d16a905c4d3bb4475bfcfc20f",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-003.pack",
+      "sha256": "ecef4e5543e0895df9c94d4529849087043d2f15e6bb54e6605382d2a660a9df",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-004.pack",
+      "sha256": "9cd7ad530b84f1d3dad1c6766fd400fde55e016975a82caa56c8a0c4053a8f48",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-005.pack",
+      "sha256": "6f30f4a316e0172d01b05069539921f02229366aa2b566ad52ee647243d8d006",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-006.pack",
+      "sha256": "0c18d20d9471303a7615bb91ce312328aebb1732aa4b231d9203f37a91f294fc",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-007.pack",
+      "sha256": "c969da93ca3a16d0f0ae9f00dc70baf25ba0b6a13d84589e8e2b39c970b1f9f5",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-008.pack",
+      "sha256": "3bb21d6798e37583ca53056cc4f4f75c61652141b68ad2c4c5c20f9b21c25a47",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-009.pack",
+      "sha256": "6b2d6803cafe1af19306bc9de7e3807532637a2c15d1fb4a54954d30e6f2bf8b",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-010.pack",
+      "sha256": "33a022156a6222284275fcbf16be153c68d70144e0e9a06a8157fefe133f241a",
+      "bytes": 12582912
+    },
+    {
+      "file": "web-011.pack",
+      "sha256": "6f9a8cc5a5c3532a820bdec57edbce167f691108f5fb2609b2f5d3a17d761e72",
+      "bytes": 7436239
+    }
+  ]
+}

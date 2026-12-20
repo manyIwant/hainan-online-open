@@ -1,13 +1,37 @@
-# GitHub Pages 交付边界
+# 8815 网页版发布和回滚
 
-固定地址是 <https://manyiwant.github.io/hainan-online-open/>。`.github/workflows/pages.yml` 只把 `pages/` 中的交接页和构建证明发布到 Pages。每次推送先运行 `scripts/pages_audit.py`，再生成 Pages artifact，最后由 `actions/deploy-pages` 发布。
+[固定入口](https://manyiwant.github.io/hainan-online-open/) 直接加载 8815 单人客户端。桌面端使用键盘和鼠标。进入「城市摄影」查看实际构建标识。设备上的首次资源加载速度会影响进城时间。浏览器存档和本机 8818 的存档分属不同来源。
 
-## 为什么没有把 8815 游戏放到 Pages
+## 授权与输入
 
-真实 8815 客户端、签名底包和 `CONVERGENCE-III-8815-dev-router.private.zip` 不在仓库，也没有公开再分发许可。`8815/bootstrap.py` 必须在获授权的 Mac 上验证外部工具和签名，再由本机 8818 服务挂载原生客户端。`8815/bundle/runtime/entry.mjs` 会拒绝非 `127.0.0.1:8818` 的来源，并通过 `__hoBridge` 连接真实引擎。GitHub Pages 是静态托管，不能启动这个服务。修改 guard 或上传底包会破坏授权边界，也不会产生真实 8815 运行环境。
+2026-12-20 制作人明确确认现版客户端及随附浏览器运行内容已获公开部署授权，指出包内私有研究说明是此前记录。本仓库记录此项确认，未改签外部包。仅此版本的网页交付文件在授权范围内。保留游戏内署名、第三方许可证和 [credits.txt](../pages/credits.txt)。构建产物不包含签名材料、原始归档、账号、编辑源文件、原始测绘资料、录像、研判明细、开发者工具或早期 Aurora 工程。
 
-因此 Pages 页面显示版本、提交号和构建时间，并给出本机启动入口。它不是可玩游戏，也不把自动化模拟或离线渲染当成游玩验收。
+Mac 上的导出器核对开发工具摘要，通过原有验签流程检查 8814、增量和整个底包。开发服务器和导出器调用同一个 `launch_icons.assemble`，以最终 delivery-index 选择资源。旧城市裸文件不参与覆盖。9,997 条装配地址中移除仅用于离线重建的三份 TTF 和字体来源元数据，保留 WOFF2 和许可证。原生地图有 2,394 个已存在的瓦片，Genesis 仍局限于府城、海甸岛和世纪大桥的三个实验瓦片。
 
-## 回滚
+## 本机复算
 
-Pages 部署由 GitHub Pages 保留历史 deployment。发现构建问题时，在仓库 **Actions → Publish 8815 Pages handoff** 重新运行已知通过的历史 workflow run，即可把同一 artifact 重新部署。先检查该 run 的 `public release boundary` 审计步骤，再执行部署。新提交必须重新通过审计，私有底包和凭据永远不进入 artifact。
+```sh
+export HAIKOU_8815_HOME="$HOME/Downloads/Hainan-8815-Preview.本机后缀"
+WORK=$(mktemp -d)
+python3 -B scripts/export_8815.py "$HAIKOU_8815_HOME" "$WORK/web"
+python3 -B scripts/web_payload.py pack "$WORK/web" "$WORK/parts"
+cmp "$WORK/parts/runtime.lock.json" pages/runtime.lock.json
+python3 -B scripts/web_payload.py unpack "$WORK/parts" "$WORK/runtime"
+python3 -B scripts/build_pages.py "$WORK/runtime" "$WORK/http/hainan-online-open"
+python3 -B scripts/verify_pages.py --folder "$WORK/http/hainan-online-open"
+python3 -m http.server 8831 -b 127.0.0.1 -d "$WORK/http"
+```
+
+保持生成设置为默认值。Python 和 zlib 版本差异可能改变压缩哈希。锁不匹配时先比较实际交付表和字节差异。每次更改 Python 挂载、外部资产、原生 worker 或生成规则后在受权机器重新导出、审核并发布新的浏览器分片，再更新锁。禁止对旧标签覆盖上传。普通网页改动直接在 CI 构建，CI 无需私有底包。
+
+## Actions
+
+协作分支 push 触发回归、完整可达 Git 历史检查、已锁定分片下载、逐片与整包 SHA-256 比对、路由与内容审计、瓦片所有者及地标资源检查。构建从空目录开始，只上传 `_site`。部署作业拥有 Pages 与 OIDC 写权限。部署后校对 HTTPS 返回的提交、入口、ES 模块、索引、模型及样本瓦片。浏览器实机复核另做，不用网络探针代替驾驶。
+
+开发机安装 Playwright 和 Chromium 后运行 `CAPTURE=0 node reality/patrol.cjs pages "$WORK/patrol" 0`，将 pages 换成 staging 可测本机纯静态目录。脚本明确记录机位传送，传送不计里程，随后才通过键盘测步行、视角、召车、上车、驾驶、下车、雨夜和晴天。脚本驾驶属于自动化测试。
+
+回滚时在 Actions 选择最近一次通过线上验证的 **8815 native Pages** 运行，选择 **Re-run all jobs**，或执行 `gh run rerun <运行号>`。原运行固定 `github.sha` 并使用对应版本的运行锁，重新构建并校验，构建时间更新。只重试 deploy 可能依赖已经过期的产物。早期交接页没有游戏，不能作为游戏回滚目标。后续要持久保留回滚，可在协作分支撤回问题提交并重新走流水线。不要强推或改写历史。
+
+## 静态边界
+
+原生物理、角色、天气、昼夜、光照、车辆、地图流送与碰撞仍由游戏执行。浏览器版按项目子路径定位资源，R6 用实际模块 SHA-256 代替本机服务专用响应头。静态页没有实时公告，沿用原单机版的空公告语义。账号、联机、云端存档和服务器录像接收均未启用。若以后需要这些服务，应另设获授权的 HTTPS 后端并单独处理身份验证与存储。
