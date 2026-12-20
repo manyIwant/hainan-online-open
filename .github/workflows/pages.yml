@@ -34,6 +34,8 @@ jobs:
           python3 -B scripts/web_payload.py unpack "$RUNNER_TEMP/parts" "$RUNNER_TEMP/runtime"
           python3 -B scripts/build_pages.py "$RUNNER_TEMP/runtime" _site
           python3 -B scripts/verify_pages.py --folder _site
+          PAGES_SITE=_site node --test scripts/test_minimap.mjs
+          node --check _site/haikou-ui/components/minimap.js
           node --check _site/__icons/runtime/entry.mjs
           node --check _site/assets/startGame-BHCmz2UI.js
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

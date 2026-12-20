@@ -166,6 +166,8 @@ def build(src,out):
         emit(name,(ROOT/'pages'/name).read_bytes())
     emit('build-info.json',(json.dumps(meta,indent=2)+'\n').encode())
     subprocess.run(['node',str(ROOT/'scripts/pilot_worker.mjs'),str(out),'--stage'],check=True)
+    from minimap import stage as stage_minimap
+    stage_minimap(out,assets)
     bundle_site(out,assets)
     print('Staged',len(seen),'files',json.dumps(meta))
     return meta

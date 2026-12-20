@@ -59,6 +59,11 @@ def verify(folder=None):
     require('GLTFLoader' in read('__icons/runtime/city.mjs').decode(), 'missing R6')
     for name in ('native/m05.glb','native/v5.glb','native/palm-lod2.glb'):
         require(read(name)[:4]==b'glTF','invalid '+name)
+    minimap=read('haikou-ui/components/minimap.js').decode()
+    detail=re.search(r"loadRoads\('(roads-[a-f0-9]{16}\.bin\.gz)','([a-f0-9]{64})'\)",minimap)
+    require(detail is not None and b'drawRoads' in read('haikou-ui/mini-roads.mjs'),'minimap not installed')
+    roads=read('haikou-ui/'+detail[1])
+    require(sha(roads)==detail[2] and len(gzip.decompress(roads))==8+16*92194,'minimap index mismatch')
     pilot=json.loads(read('__genesis/forest-report.json'))
     require(pilot['scope']==['-4_3','-6_-4','-8_-3'] and len(pilot['samples'])==3,'unexpected experiment scope')
     require(sha(read('assets/tile.spatial-'+pilot['worker'][:16]+'.js'))==pilot['worker'],'pilot worker drift')

@@ -10,7 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 BASE = '/hainan-online-open/'
 SITE = 'https://manyiwant.github.io' + BASE
-VERSION = '0.8.63-8815.3'
+VERSION = '0.8.63-8815.4'
 PIN = 'df3303200f4c205958c9883e26f1c33273dfeba843c2171db4fe868f6e52f7c8'
 INDEX = 'assets/delivery-index-a4d5994c55cc8c8a117e94e3.js'
 ADDRESS = re.compile(r'assets/public/([0-9a-f]{64})/((?:city|audio|garage|meiyijia|models|textures|fonts|loading)/.+)')

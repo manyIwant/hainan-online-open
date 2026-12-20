@@ -11,7 +11,7 @@ async function open(port, target, options={}) {
   const viewport=options.viewport||{width:1040,height:650};
   const browser=await chromium.launch({headless:false,executablePath:process.env.REALITY_CHROME||undefined});
   const report={port,browser:browser.version(),viewport,start:new Date().toISOString(),errors:[],failures:[],http:[],tiles:[],direct:{},warnings:[],records:[]};
-  const context=await browser.newContext({viewport,deviceScaleFactor:1,...(options.video?{recordVideo:{dir:out,size:viewport}}:{})});
+  const context=await browser.newContext({viewport,deviceScaleFactor:options.deviceScaleFactor||1,...(options.video?{recordVideo:{dir:out,size:viewport}}:{})});
   const page=await context.newPage().catch(async e=>{await browser.close();throw e});
   const url=new URL(web[port] || 'http://127.0.0.1:'+port+'/index.html?localPlay=nanning&review=1&gov=0&adaptive=off');
   if(!web[port])url.searchParams.set('horizon',options.horizon?'1':'0');
