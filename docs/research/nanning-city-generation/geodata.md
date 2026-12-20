@@ -4,10 +4,11 @@
 
 - 世界索引：`city/index.bin.gz`，解压后为 JSON。
 - 瓦片边长：1000 m。
-- 原点与投影：学习包的局部坐标以 `origin` 为基准，X 向东、Z 向南。研究包中的海口迁移记录采用 `D = 6378137*pi/180`，`x=(lon-lon0)*D*cos(lat0)`，`z=(lat0-lat)*D` 的近似框架。南宁包的最终数值应以其 `city/index.bin.gz` 的 `origin` 和 `extent` 为准。
+- 原点与投影：南宁学习包实测 `origin = {lon:108.385, lat:22.81135}`，局部 X 向东、Z 向南。研究包中的海口迁移记录采用 `D = 6378137*pi/180`，`x=(lon-lon0)*D*cos(lat0)`，`z=(lat0-lat)*D` 的近似框架。南宁包的最终数值应以其 `city/index.bin.gz` 的 `origin` 和 `extent` 为准。
 - 瓦片键：`floor(x / 1000)_floor(z / 1000)`。负坐标必须向负无穷取整。
 - 局部几何：建筑和道路点在瓦片中量化为整数。研究脚本观察到建筑轮廓以分米级整数存储，旧笔记中“厘米”表述不可靠，不能作为新实现单位依据。
 - 范围：903 个瓦片，196,920 个索引建筑统计，15,248 条道路，538 个地标，608 个 playableAreas，5 个 gatewayAreas。
+- 索引清洗统计：`droppedRoad=2,386`、`droppedWater=159`、`droppedLandmark=55`、`osmHeight=0`、`osmModelled=732`、`replacedByOsm=549`、`compounds=4,046`、`gated=2,420`、`partial=1,626`、`gates=3,377`。这些是交付索引的结果性统计，不是原作者完整 ETL 源码。
 
 ## 建议的数据清洗顺序
 
