@@ -12,10 +12,11 @@ from pages_audit import (ADDRESS, ROOT, SITE, BASE, VERSION, PIN, INDEX, git,
 sys.path.insert(0,str(ROOT/'8815'))
 from launch_icons import reviewed_bundle
 from mount_material import split
+from web_bundles import bundle_site
 
 LOADER = 'assets/GLTFLoader-6nDolQch.js'
 WORLD = '648759104e4518b8'
-EXTRAS = ('bootstrap.js','sw.js','overlay.css','credits.txt','manifest.webmanifest',
+EXTRAS = ('bootstrap.js','launch.mjs','sw.js','overlay.css','credits.txt','manifest.webmanifest',
           'notosanssc-OFL.txt','barlowcondensed-OFL.txt','dmsans-OFL.txt',
           'meshoptimizer-LICENSE.txt','three-LICENSE.txt')
 R6 = ('manifest.json','runtime/entry.mjs','runtime/core.mjs','runtime/city.mjs',
@@ -51,6 +52,10 @@ def adapt(key, raw, meta, loader_hash):
         s=replace(s,'<head>','<head>\n    '+HEAD)
         s=replace(s,'<body>','<body>\n    '+LOADING)
         s=replace(s,'<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />','')
+        s,n=re.subn(r'<script type="module"(?: crossorigin)? src=', '<script type="application/x-8815" data-engine-src=', s)
+        if n!=4:
+            raise ValueError('native module list changed')
+        s=replace(s,'</body>','<script type="module" src="./launch.mjs"></script></body>')
         s=s.replace('src="/','src="./')
     elif key=='haikou-ui/config.json':
         ui=json.loads(s)
@@ -154,6 +159,7 @@ def build(src,out):
     for name in EXTRAS:
         emit(name,(ROOT/'pages'/name).read_bytes())
     emit('build-info.json',(json.dumps(meta,indent=2)+'\n').encode())
+    bundle_site(out,assets)
     print('Staged',len(seen),'files',json.dumps(meta))
     return meta
 

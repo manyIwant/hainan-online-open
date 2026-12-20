@@ -19,6 +19,7 @@ async function open(port, target, options={}) {
   if(web[port]){
     report.entry=base;
     report.nativePaths=[];
+    report.packed=0;
     report.outside=[];
   }
   const local=u=>u.startsWith(base);
@@ -30,10 +31,11 @@ async function open(port, target, options={}) {
     .on('response',r=>{
        const key=safe(r.url());
        if(web[port] && r.url().startsWith('http')){
+         if(r.headers()['x-8815-bundle'])report.packed++;
          if(!local(r.url())) report.outside.push(key);
          else if (!key.includes('/assets/public/'))report.nativePaths.push(key);
        }
-       if (key.startsWith('/city/'))report.direct[key]=r.status();
+       if (key.startsWith('/city/') || key.startsWith('/hainan-online-open/city/'))report.direct[key]=r.status();
        if(r.status()>=400)report.http.push([key,r.status()]);
        if(/\/city\/(tiles|life|styles|compounds|streets)\//.test(key))report.tiles.push([key,r.status(),Date.now()]);
     });

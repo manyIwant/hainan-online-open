@@ -48,11 +48,20 @@ def verify(folder=None):
     for key in ('-4_3','-6_-4','-8_-3','-4_0'):
         tile=json.loads(gzip.decompress(address('city/tiles/'+key+'.bin.gz')))
         require(f"{tile['ix']}_{tile['iz']}"==key,'owner mismatch')
-    require('landing' not in html and 'localPlay' in read('bootstrap.js').decode(),'bad startup configuration')
+    require('localPlay' in read('bootstrap.js').decode(),'bad startup configuration')
+    require(html.count('data-engine-src=')==4 and './launch.mjs' in html, 'native module order')
+    worker=read('sw.js').decode()
+    require('/* BUNDLE_TABLE */' not in worker and 'resolveAsset' in worker,'missing transport')
+    table=json.loads(next(line for line in worker.splitlines() if line.startswith('const table = ')).split(' = ',1)[1])
+    if not folder:
+        for h in {row[0] for row in table.values()}:
+            require(sha(read('bundles/'+h+'.pack'))==h,'remote bundle metadata changed')
     require('GLTFLoader' in read('__icons/runtime/city.mjs').decode(), 'missing R6')
     for name in ('native/m05.glb','native/v5.glb','native/palm-lod2.glb'):
         require(read(name)[:4]==b'glTF','invalid '+name)
     if folder:
+        from web_bundles import verify as verify_bundles
+        verify_bundles(folder)
         size=0
         for path in folder.rglob('*'):
             require(not path.is_symlink(),'symlink in output')
