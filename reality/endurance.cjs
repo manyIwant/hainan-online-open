@@ -2,6 +2,7 @@
 // After boarding, all commands to the vehicle are native keyboard inputs.
 'use strict';
 const {open}=require('./native.cjs');
+const {startInput,stopInput}=require('./drive-input.cjs');
 const {stage,board,exit}=require('./patrol.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const round=n=>Math.round(n*1000)/1000;
@@ -68,7 +69,8 @@ async function read(page) {
       speed:b.speed,rate:c.r,steer:c.controls.steer,trip:c.trip-v.tripStart,odometer:c.odometer-v.startedWith,
       collisions:c.collisions-v.collisionsAtStart,dist:v.metres,bad:v.discontinuities,hidden:v.background,ground:v.missingGround,
       missing:v.missingBuildingSignal,missingCollision:v.missingCollision,frames:v.frames,waypoints:v.tiles.length,
-      tileErrors:s.stats.errors,pressure:s.stats.memoryPressure};
+      tileErrors:s.stats.errors,pressure:s.stats.memoryPressure,
+      controllerError:window.__hoDriveInput?.error,completed:window.__hoDriveInput?.finished};
   });
 }
 async function endMetrics(page) {
@@ -86,7 +88,11 @@ async function run(port,out,route,distance){
   const client=await open(port,out,{horizon:process.env.HORIZON!=='0',video:process.env.CAPTURE==='1'});
   const {page,wait,report,save,shot}=client;
   const origin=Number(process.env.START_M||44),start=point(route,origin),speed=Number(process.env.SPEED||43);
-  assert.ok(distance>0&&origin+distance<route.length-30);
+  if(!(route.revision==='648759104e4518b8' && Number.isFinite(speed) && speed>0 && speed<106 &&
+      distance>0 && origin>=0 && origin+distance<route.length-30)){
+    await client.close()
+    throw Error('Invalid route, station or speed')
+  }
   const held=new Set(),cmd=async(k,use)=>{
     if(use&&!held.has(k)){await page.keyboard.down(k);held.add(k)}
     if(!use&&held.has(k)){await page.keyboard.up(k);held.delete(k)}
@@ -94,12 +100,18 @@ async function run(port,out,route,distance){
   const allUp=async()=>{for(const k of held)await cmd(k,false)};
   let active=false;
   try{
+    if(port==='pages')report.build=await page.locator('#hainan-icons-control small').textContent().catch(()=>null)
     report.route={name:route.name,origin,target:distance,revision:route.revision,kmh:speed};
     await stage(client,{x:start.x+3,z:start.z-1.75});
-    await page.evaluate(()=>{hainan.environment.setDisplayHourOverride(15);hainan.environment.setWeather('clear',true)});
+    if(process.env.NATIVE_CYCLE!=='1'){
+      await page.evaluate(()=>{hainan.environment.setDisplayHourOverride(15);hainan.environment.setWeather('clear',true)});
+    }
     const boardState=await board(client,start.heading);
     await startMetrics(page);active=true;
     const begin=closest(route,boardState.pose);report.start=begin;
+    const perFrame=process.env.DRIVE_INPUT==='frame'
+    report.input=perFrame?'automated frame keyboard events':'Playwright key events'
+    if(perFrame)await startInput(page,route,speed,distance)
     let next=0,stopped=0,nextShot=190,prevTime=0,priorYaw=boardState.pose.bodyYaw,yawRate=0,throttle=true;
     let last,progress=0,shoot=0;
     while(true){
@@ -122,10 +134,19 @@ async function run(port,out,route,distance){
         }
       }
       if(p.mode!=='motor'||p.bad||p.hidden||p.missingCollision||p.tileErrors)throw Error('Driving continuity lost: '+JSON.stringify(sample));
-      if(progress>distance && p.dist>distance)break;
+      if(p.controllerError)throw Error(p.controllerError)
+      if(perFrame?p.completed:(progress>distance && p.dist>distance))break;
       if(near.distance>6.3 || Math.abs(error)>1.2)throw Error('Off route: '+JSON.stringify(sample));
       if(p.speed<1&&p.ms>2500)stopped+=dt;else stopped=0;
       if(stopped>3||p.ms>Math.max(30000, distance*245))throw Error('Stalled: '+JSON.stringify(sample));
+      if(perFrame){
+        if(progress>nextShot && Math.abs(error)<.025){
+          await shot('driving-'+String(++shoot).padStart(2,'0'))
+          nextShot=progress+3000
+        }
+        await wait(180)
+        continue
+      }
       if(p.speed>speed+.3)throttle=false;
       if(p.speed<speed-1.6)throttle=true;
       await cmd('w',throttle);
@@ -140,17 +161,20 @@ async function run(port,out,route,distance){
     report.last=last;
     await allUp();await cmd('Space',true);
     await page.waitForFunction(()=>Math.abs(__hoBridge.state.speed)<.4,null,{timeout:10000});
+    if(perFrame)report.inputSummary=await stopInput(page)
     await cmd('Space',false);report.stop=await read(page);
     report.metrics=await endMetrics(page);active=false;save();await shot('finish');
     assert.ok(report.metrics.discontinuities===0 && report.metrics.background===0 && report.metrics.missingCollision===0);
     assert.ok(report.stop.odometer*1000>=distance*.96,'odometer discrepancy');
     await exit(client);
+    if(report.entry)assert.deepEqual(report.outside,[])
     assert.equal(report.errors.length+report.http.length,0);
     console.log('finished',report.stop);
   } catch(e) {
-    await allUp();report.error=e.message;
-    if(active){report.last=await read(page);report.metrics=await endMetrics(page)}
-    await shot('drive-stop');throw e;
+    await allUp().catch(()=>{});report.error=e.message;
+    if(!page.isClosed())report.inputSummary=await stopInput(page).catch(()=>null)
+    if(active&&!page.isClosed()){report.last=await read(page).catch(()=>null);report.metrics=await endMetrics(page).catch(()=>null)}
+    await shot('drive-stop').catch(()=>{});throw e;
   }finally{
     if(report.metrics){
       fs.writeFileSync(path.join(client.out,'frames.json'),JSON.stringify(report.metrics.dtsInTenthsMs));
@@ -160,5 +184,5 @@ async function run(port,out,route,distance){
   }
 }
 module.exports={point,closest,read,startMetrics,endMetrics};
-if(require.main===module)run(+process.argv[2],process.argv[3],JSON.parse(fs.readFileSync(process.argv[4])),+process.argv[5])
+if(require.main===module)run(process.argv[2]==='pages'?'pages':+process.argv[2],process.argv[3],JSON.parse(fs.readFileSync(process.argv[4])),+process.argv[5])
   .catch(e=>{console.error(e);process.exitCode=1});

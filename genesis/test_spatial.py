@@ -71,13 +71,14 @@ class SpatialConstraints(unittest.TestCase):
         self.assertEqual(repaired.features[-1].center, (12.0, 5.0))
         self.assertEqual(proof["unresolved"][0]["severity"], "warning")
 
-    def test_repair_drops_impossible_generated_tree(self):
+    def test_repair_reports_impossible_generated_tree_without_thinning(self):
         building = Feature("b", "building", ((0, 0), (10, 0), (10, 10), (0, 10)))
         water = Feature("w", "water", ((-20, -20), (30, -20), (30, 30), (-20, 30)))
         tree = Feature("t", "tree", ((5, 5),), generated=True)
         repaired, proof = repair(SpatialWorld((building, water, tree)), max_shift_m=0)
-        self.assertEqual({f.id for f in repaired.features}, {"b", "w"})
-        self.assertEqual(proof["dropped"], ["t"])
+        self.assertEqual({f.id for f in repaired.features}, {"b", "w", "t"})
+        self.assertEqual(proof["dropped"], [])
+        self.assertEqual(proof["actions"], [dict(id='t',action='retain',reason='no_safe_position')])
         self.assertTrue(proof["unresolved"])
 
     def test_native_native_conflict_does_not_block_generated_repair(self):
@@ -116,8 +117,69 @@ class SpatialConstraints(unittest.TestCase):
         before = tile["t"][:3]
         proof = repair_tile_trees(tile, 1, max_shift_m=0)
         self.assertEqual(tile["t"][:3], before)
-        self.assertEqual(len(tile["t"]), 3)
-        self.assertEqual(proof["droppedTrees"], 1)
+        self.assertEqual(tile["t"],before+[50,50,30])
+        self.assertEqual(proof["droppedTrees"],0)
+        self.assertEqual(proof["updatedTrees"],0)
+        self.assertEqual(proof["unresolved"][0]["reason"],"tree_trunk_occupancy")
+
+    def test_preserve_green_and_yard_planting(self):
+        shape=((0,0),(10,0),(10,10),(0,10))
+        world=SpatialWorld([Feature("t","tree",((1,1),),trunk_radius=.3),
+                            Feature("garden","green",shape),Feature("yard","yard",shape)])
+        self.assertFalse(scan(world))
+
+    def test_dry_island_and_strict_water_inputs(self):
+        tile=dict(ix=-1,iz=2,t=[50,50,80,21,50,80,10,50,80],w=[[
+            [0,0,100,0,100,100,0,100],[20,20,20,80,80,80,80,20]]])
+        conflicts=scan(tile_world(tile))
+        self.assertEqual([c.a for c in conflicts],["-1_2:tree:1","-1_2:tree:2"])
+        self.assertTrue(all(c.reason=="water_occupancy" for c in conflicts))
+        for invalid in (dict(tile,w=[[]]),dict(tile,w=[[[0,0,1,1]]]),dict(tile,t=[1])):
+            with self.assertRaises(ValueError):
+                tile_world(invalid)
+
+    def test_road_width_on_water_and_combined_clearance_at_grid_edge(self):
+        road=Feature('road','road',((47,-2),(47,2)),width=4,clearance=1.1)
+        water=Feature('water','water',((50,0),(53,0),(53,5),(50,5)))
+        self.assertEqual(scan(SpatialWorld([road,water]))[0].reason,'water_occupancy')
+        tree=Feature('tree','tree',((50.25,0),),trunk_radius=.2,generated=True)
+        self.assertEqual(scan(SpatialWorld([road,tree]))[0].reason,'tree_trunk_occupancy')
+
+    def test_canopy_does_not_hit_a_lower_roof_beneath_it(self):
+        tree=Feature('tree','tree',((1,5),),trunk_radius=.3,root_radius=.6,
+                     crown_radius=4,z_min=0,z_max=10,crown_base=6)
+        low=Feature('low','building',((2,0),(20,0),(20,10),(2,10)),z_max=3)
+        self.assertFalse(scan(SpatialWorld([tree,low])))
+        root=Feature('shrub','tree',((1.8,5),),trunk_radius=.1,root_radius=.4)
+        self.assertEqual(scan(SpatialWorld([tree,root]))[0].reason,'tree_root_spacing')
+
+    def test_quantised_clearance_and_no_transfer_across_negative_seam(self):
+        tile=dict(ix=-1,iz=0,b=[[0,120,0,0,9980,0,10020,0,10020,100,9980,100]],t=[9999,50,75])
+        proof=repair_tile_trees(tile,0,max_shift_m=4)
+        self.assertEqual(proof['updatedTrees'],1)
+        self.assertLess(tile['t'][0],10000)
+        self.assertTrue(all(type(v)==int for v in tile['t']))
+        self.assertFalse([c for c in scan(tile_world(tile)) if c.severity=='error'])
+
+    def test_zero_radius_and_malformed_geometry(self):
+        f=Feature('lamp','lamp',((1,0),),width=.3,generated=True)
+        edge=Feature('edge','building',((0,0),(1,0),(1,1),(0,1)))
+        after,proof=repair(SpatialWorld([edge,f]),max_shift_m=0)
+        self.assertIn(f,after.features)
+        self.assertEqual(proof['actions'][0]['action'],'retain')
+        with self.assertRaises(ValueError):
+            Feature('x','tree',((float('nan'),0),))
+        with self.assertRaises(ValueError):
+            Feature('x','building',((0,0),(1,1),(0,0)))
+
+    def test_rail_support_includes_endpoints(self):
+        rail=Feature('rail','rail',((0,0),(10,0)),ground_z=0,z_max=1.2,generated=True)
+        world=SpatialWorld([rail])
+        after,proof=repair(world,terrain=lambda x,z:x*.1)
+        self.assertEqual(after.features[0].ground_z,1)
+        self.assertEqual(proof['actions'][0]['action'],'raise_to_terrain')
+        self.assertFalse(scan(after,lambda x,z:x*.1))
+
 
 
 if __name__ == "__main__":

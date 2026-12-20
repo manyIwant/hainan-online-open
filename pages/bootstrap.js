@@ -20,9 +20,24 @@
   }, true)
   addEventListener('DOMContentLoaded', () => {
     const loading = document.getElementById('web-loading')
+    if (!loading) return
+    let dismissed = false
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    function dismiss() {
+      if (dismissed) return
+      dismissed = true
+      if (reduced) {
+        loading.hidden = true
+        return
+      }
+      loading.classList.add('is-done')
+      const finish = () => { loading.hidden = true }
+      loading.addEventListener('transitionend', finish, {once:true})
+      setTimeout(finish, 520)
+    }
     function refresh() {
       if (document.getElementById('ho-loading') || document.getElementById('start')) {
-        loading.hidden = true
+        dismiss()
         observer.disconnect()
       }
     }

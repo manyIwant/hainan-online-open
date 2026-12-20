@@ -159,12 +159,13 @@ def apply(tile, district, config, styles=None, streets=None, life=None):
                 trees.extend([x,z,65 + rank[0] % 41])
                 stats['trees_added'] += 1
     # Run one shared constraint pass after candidate generation.  The native
-    # points stay immutable.  Only Genesis-appended triples can move or be
-    # removed, which closes the gap between the local candidate checks above
-    # and the final cross-feature occupancy graph.
+    # points stay immutable. Only new triples can move. An impossible placement
+    # fails the build rather than reducing density or publishing a trunk conflict.
     if len(trees) // 3 > generated_tree_start:
         spatial = repair_tile_trees(tile, generated_tree_start,
                                     max_shift_m=float(config.get('tree_repair_radius_m', 8.0)))
+        if any(c['repairable'] and c['severity']=='error' for c in spatial['unresolved']):
+            raise ValueError('unresolved Genesis placement '+key)
         stats['spatial_repaired'] = sum(a['action'] in ('shift', 'raise_to_terrain')
                                        for a in spatial['actions'])
         stats['spatial_dropped'] = spatial['droppedTrees']

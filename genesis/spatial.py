@@ -11,7 +11,7 @@ Schema: ``hainan.spatial-constraints.v1``.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from math import atan2, cos, hypot, pi, sin
+from math import cos, floor, hypot, isfinite, pi, sin
 from typing import Callable, Iterable, Iterator, Mapping, MutableMapping, Optional, Sequence, Tuple
 
 Point = Tuple[float, float]
@@ -109,7 +109,7 @@ def _normalise_polygon(points: Iterable[Point]) -> Polygon:
     out = tuple((float(x), float(z)) for x, z in points)
     if len(out) >= 2 and out[0] == out[-1]:
         out = out[:-1]
-    if len(out) < 3:
+    if len(set(out)) < 3 or not all(isfinite(v) for p in out for v in p):
         raise ValueError("polygon needs at least three points")
     return out
 
@@ -139,15 +139,32 @@ class Feature:
     allow_water: bool = False
     metadata: Mapping[str, object] = field(default_factory=dict, compare=False)
 
+    holes: Tuple[Polygon, ...] = ()
+    root_radius: float = 0.0
+    crown_base: Optional[float] = None
+
     def __post_init__(self) -> None:
+        if not self.id or not all(isfinite(v) for v in (self.z_min, self.z_max, self.width,
+                                                        self.trunk_radius, self.crown_radius,
+                                                        self.root_radius, self.clearance)):
+            raise ValueError("invalid occupancy dimensions")
+        if self.ground_z is not None and not isfinite(self.ground_z):
+            raise ValueError("invalid base")
+        if self.crown_base is not None and not self.z_min <= self.crown_base <= self.z_max:
+            raise ValueError("invalid canopy height")
+        if self.kind == 'tree' and len(self.geometry) != 1:
+            raise ValueError("tree requires a single root")
+        if self.holes and self.kind not in {'water','building','yard','green'}:
+            raise ValueError("holes require an area")
+        object.__setattr__(self, "holes", tuple(_normalise_polygon(r) for r in self.holes))
         if self.kind in {"building", "water", "yard", "green"}:
             object.__setattr__(self, "geometry", _normalise_polygon(self.geometry))
         else:
             points = tuple((float(x), float(z)) for x, z in self.geometry)
-            if not points:
-                raise ValueError("empty feature geometry")
+            if not points or not all(isfinite(v) for p in points for v in p):
+                raise ValueError("invalid point or line")
             object.__setattr__(self, "geometry", points)
-        if self.width < 0 or self.trunk_radius < 0 or self.crown_radius < 0 or self.clearance < 0:
+        if self.root_radius < 0 or self.width < 0 or self.trunk_radius < 0 or self.crown_radius < 0 or self.clearance < 0:
             raise ValueError("negative occupancy radius")
         if self.z_max < self.z_min:
             raise ValueError("invalid vertical extent")
@@ -169,7 +186,7 @@ class Feature:
 
     @property
     def bounds(self) -> tuple[float, float, float, float]:
-        pad = max(self.width / 2, self.trunk_radius, self.crown_radius, self.clearance)
+        pad = max(self.width / 2, self.trunk_radius, self.crown_radius, self.root_radius) + self.clearance
         return _bounds(self.geometry, pad)
 
 
@@ -192,12 +209,13 @@ class SpatialWorld:
     """A deterministic spatial index over one or more 8815 tiles."""
 
     def __init__(self, features: Iterable[Feature] = (), cell_size: float = 50.0):
-        if cell_size <= 0:
+        if not isfinite(cell_size) or cell_size <= 0:
             raise ValueError("cell_size must be positive")
         self.cell_size = float(cell_size)
         self.features = tuple(sorted(features, key=lambda f: f.id))
         if len({f.id for f in self.features}) != len(self.features):
             raise ValueError("duplicate feature id")
+        self._bounds = {f.id: f.bounds for f in self.features}
         self._index: dict[tuple[int, int], list[Feature]] = {}
         for feature in self.features:
             x1, z1, x2, z2 = feature.bounds
@@ -211,8 +229,11 @@ class SpatialWorld:
         for ix in range(int(x1 // self.cell_size), int(x2 // self.cell_size) + 1):
             for iz in range(int(z1 // self.cell_size), int(z2 // self.cell_size) + 1):
                 for other in self._index.get((ix, iz), ()):
-                    if other.id not in seen:
-                        seen.add(other.id)
+                    if other.id in seen:
+                        continue
+                    seen.add(other.id)
+                    u, v, r, s = self._bounds[other.id]
+                    if x1 <= r+_EPS and z1 <= s+_EPS and x2+_EPS >= u and z2+_EPS >= v:
                         yield other
 
     def with_features(self, features: Iterable[Feature]) -> "SpatialWorld":
@@ -225,7 +246,28 @@ def _line_distance(a: Feature, b: Feature) -> float:
                for u, v in zip(b.geometry, b.geometry[1:]))
 
 
+def _inside_hole(area, feature):
+    # All vertices inside is insufficient for a concave hole. Check every segment as well.
+    for ring in area.holes:
+        if not all(point_in_polygon(p,ring) for p in feature.geometry):
+            continue
+        edges=list(zip(ring, (*ring[1:],ring[0])))
+        if len(feature.geometry)==1:
+            return min(_point_segment_distance(feature.center,a,b) for a,b in edges)
+        path=feature.geometry + (feature.geometry[:1] if feature.is_area else ())
+        return min(segment_distance(a,b,c,d) for a,b in edges for c,d in zip(path,path[1:]))
+    return None
+
+
 def _feature_distance(a: Feature, b: Feature) -> float:
+    if a.holes:
+        distance=_inside_hole(a,b)
+        if distance is not None:
+            return distance
+    if b.holes:
+        distance=_inside_hole(b,a)
+        if distance is not None:
+            return distance
     if a.is_area and b.is_area:
         return polygon_distance(a.geometry, b.geometry)
     if a.is_area and b.is_line:
@@ -257,6 +299,11 @@ def _vertical_overlap(a: Feature, b: Feature) -> bool:
 
 
 def _pair_conflicts(a: Feature, b: Feature, max_crown_penetration: float) -> list[Conflict]:
+    # Green space and yards are planting context, not solid blockers.
+    if a.kind in ('green','yard') or b.kind in ('green','yard'):
+        return []
+    if a.kind==b.kind and a.kind in ('water','road','bridge'):
+        return []
     if not _vertical_overlap(a, b):
         return []
     # Water and buildings/roots are hard exclusions. Bridges can opt into water.
@@ -265,23 +312,34 @@ def _pair_conflicts(a: Feature, b: Feature, max_crown_penetration: float) -> lis
         if other.allow_water or other.kind == "bridge":
             return []
         distance = _feature_distance(water, other)
-        radius = other.trunk_radius if other.kind == "tree" else other.clearance
+        radius = max(other.trunk_radius,other.root_radius,other.width/2) + other.clearance
         if distance <= radius + _EPS:
             return [Conflict(a.id, b.id, "water_occupancy", "error", max(0.0, radius - distance), other.generated)]
         return []
 
     distance = _feature_distance(a, b)
+    if a.kind == b.kind == "tree":
+        limit = max(a.root_radius,a.trunk_radius)+max(b.root_radius,b.trunk_radius)+a.clearance+b.clearance
+        return ([Conflict(a.id,b.id,"tree_root_spacing","error",max(0.,limit-distance),
+                          a.generated or b.generated)] if distance<=limit+_EPS else [])
     if a.kind == "tree" or b.kind == "tree":
         tree, other = (a, b) if a.kind == "tree" else (b, a)
         # Roads and other linear facilities use a swept corridor.  A trunk
         # close to the carriageway is a hard conflict even when its centre is
         # outside the centreline geometry.
-        corridor = other.width / 2 + other.clearance if other.is_line else 0.0
+        corridor = other.width / 2 + other.clearance
         trunk = tree.trunk_radius + tree.clearance + corridor
+        if tree.crown_base is not None and other.z_min > tree.crown_base:
+            trunk = -1
         if distance <= trunk + _EPS:
             return [Conflict(a.id, b.id, "tree_trunk_occupancy", "error", max(0.0, trunk-distance), tree.generated)]
-        if tree.crown_radius:
-            penetration = tree.crown_radius + tree.clearance - distance
+        if tree.root_radius and other.z_min<=tree.z_min<=other.z_max:
+            root = tree.root_radius+tree.clearance+corridor
+            if distance <= root+_EPS:
+                return [Conflict(a.id,b.id,"root_occupancy","error",max(0.,root-distance),tree.generated)]
+        if (tree.crown_radius and other.kind in ('building','bridge','lamp','facility') and
+                (tree.crown_base is None or tree.crown_base<=other.z_max)):
+            penetration = tree.crown_radius + tree.clearance + corridor - distance
             if penetration > _EPS:
                 # A shallow crown overlap is permitted at an edge.  Deep
                 # penetration indicates a tree wall intersection and is a hard
@@ -295,8 +353,6 @@ def _pair_conflicts(a: Feature, b: Feature, max_crown_penetration: float) -> lis
     # facilities cannot occupy that corridor.  Two road rows may meet at a
     # junction, therefore roads are excluded from generic road-road checks.
     if {a.kind, b.kind} <= {"road", "bridge", "sidewalk", "rail", "fence", "facility"}:
-        if a.kind == b.kind == "road":
-            return []
         clearance = a.width / 2 + b.width / 2 + a.clearance + b.clearance
         if distance <= clearance + _EPS:
             return [Conflict(a.id, b.id, "corridor_overlap", "error", max(0.0, clearance-distance),
@@ -313,16 +369,16 @@ def _pair_conflicts(a: Feature, b: Feature, max_crown_penetration: float) -> lis
                              max(0.0, clearance-distance), a.generated or b.generated)]
         return []
 
-    if distance <= a.clearance + b.clearance + _EPS:
+    if distance <= a.clearance + b.clearance + (a.width+b.width)/2 + _EPS:
         return [Conflict(a.id, b.id, "occupancy_overlap", "error",
-                         max(0.0, a.clearance+b.clearance-distance), a.generated or b.generated)]
+                         max(0.0, a.clearance+b.clearance+(a.width+b.width)/2-distance), a.generated or b.generated)]
     return []
 
 
 def scan(world: SpatialWorld, terrain: Optional[Terrain] = None,
          max_crown_penetration: float = 2.0) -> tuple[Conflict, ...]:
     """Return sorted conflicts, including ground/terrain penetration checks."""
-    if max_crown_penetration < 0:
+    if not isfinite(max_crown_penetration) or max_crown_penetration < 0:
         raise ValueError("negative crown penetration limit")
     conflicts: list[Conflict] = []
     for a in world.features:
@@ -331,85 +387,90 @@ def scan(world: SpatialWorld, terrain: Optional[Terrain] = None,
                 continue
             conflicts.extend(_pair_conflicts(a, b, max_crown_penetration))
         if terrain is not None and a.ground_z is not None:
-            ground = terrain(*a.center)
+            ground = _support(a, terrain)
             if a.ground_z < ground - 0.05:
                 conflicts.append(Conflict(a.id, "terrain", "ground_penetration", "error",
                                           ground-a.ground_z, a.generated))
     return tuple(sorted(conflicts, key=lambda c: (c.a, c.b, c.reason)))
 
 
-def _safe(feature: Feature, others: Sequence[Feature], terrain: Optional[Terrain],
-         max_crown_penetration: float) -> bool:
-    world = SpatialWorld((*others, feature))
-    # Existing native/native defects remain evidence.  They must not prevent a
-    # generated candidate from finding a safe location around them.  A shallow
-    # crown overlap is an allowed warning, so only hard errors reject a point.
-    return not any(c.severity == "error" and (c.a == feature.id or c.b == feature.id)
-                   for c in scan(world, terrain, max_crown_penetration))
+def _support(feature, terrain):
+    heights=[terrain(*p) for p in (*feature.geometry,feature.center)]
+    if not all(isfinite(y) for y in heights):
+        raise ValueError('non-finite terrain height')
+    return max(heights)
+
+
+def placement_conflicts(world: SpatialWorld, feature: Feature,
+                        max_crown_penetration: float = 2.0) -> tuple[Conflict, ...]:
+    """Query just the neighbours of a proposed point, never rescan native/native pairs."""
+    if not isfinite(max_crown_penetration) or max_crown_penetration<0:
+        raise ValueError('invalid penetration limit')
+    found=[]
+    for other in world.candidates(feature):
+        if feature.id == other.id:
+            continue
+        a,b = (feature,other) if feature.id<other.id else (other,feature)
+        found.extend(_pair_conflicts(a,b,max_crown_penetration))
+    return tuple(sorted(found,key=lambda c:(c.a,c.b,c.reason)))
 
 
 def repair(world: SpatialWorld, terrain: Optional[Terrain] = None,
            max_shift_m: float = 8.0, max_crown_penetration: float = 2.0) -> tuple[SpatialWorld, dict]:
-    """Repair generated objects deterministically and report every action.
-
-    Trees and point facilities are moved on a concentric 16-direction lattice.
-    When no safe point exists they are dropped.  Native/source features are
-    retained even if they already conflict, and all such conflicts remain in
-    ``unresolved``.  Ground penetration is corrected by raising a generated
-    feature to the terrain datum when possible.
-    """
-    if max_shift_m < 0:
-        raise ValueError("negative max_shift_m")
-    current = list(world.features)
-    actions: list[dict] = []
-    dropped: list[str] = []
-    # Process generated objects in stable id order, preserving native features.
-    for original in sorted((f for f in current if f.generated), key=lambda f: f.id):
-        if original not in current:
+    """Keep every source and generated object. Explicitly report impossible placements."""
+    if not isfinite(max_shift_m) or max_shift_m < 0:
+        raise ValueError("invalid shift bound")
+    current = {f.id:f for f in world.features}
+    actions = []
+    directions=[(cos(i*pi/8),sin(i*pi/8)) for i in range(16)]
+    for original in world.features:
+        if not original.generated or original.kind not in ('tree','lamp','facility','rail','fence'):
             continue
-        others = [f for f in current if f.id != original.id]
-        candidate = original
-        if terrain is not None and original.ground_z is not None:
-            target = terrain(*original.center)
-            if original.ground_z < target - 0.05:
-                candidate = replace(candidate, ground_z=target, z_min=candidate.z_min + target-original.ground_z,
-                                    z_max=candidate.z_max + target-original.ground_z)
-                actions.append({"id": original.id, "action": "raise_to_terrain",
-                                "deltaM": round(target-original.ground_z, 3)})
-        if _safe(candidate, others, terrain, max_crown_penetration):
-            if candidate != original and original in current:
-                current[current.index(original)] = candidate
-            continue
-        cx, cz = candidate.center
-        directions = sorted((angle, dx, dz) for i in range(16)
-                            for angle in (2*pi*i/16,)
-                            for dx, dz in ((cos(angle), sin(angle)),))
-        found = None
-        steps = max(1, int(max_shift_m / 0.5))
-        for step in range(1, steps + 1):
-            distance = step * 0.5
-            for _, dx, dz in directions:
-                moved = replace(candidate, geometry=tuple((x + dx*distance, z + dz*distance)
-                                                          for x, z in candidate.geometry))
-                if _safe(moved, others, terrain, max_crown_penetration):
-                    found = moved
+        def grounded(candidate):
+            if terrain is None or candidate.ground_z is None:
+                return candidate
+            y = _support(candidate,terrain)
+            delta = y - candidate.ground_z
+            if abs(delta)<=.05:
+                return candidate
+            return replace(candidate,ground_z=y,z_min=candidate.z_min+delta,z_max=candidate.z_max+delta,
+                           crown_base=None if candidate.crown_base is None else candidate.crown_base+delta)
+        def safe(candidate):
+            return not any(c.severity=='error' for c in placement_conflicts(world,candidate,max_crown_penetration))
+        candidate=grounded(original)
+        if not safe(candidate) and len(candidate.geometry)==1:
+            x,z=original.center
+            found=None
+            for step in range(1,int(max_shift_m*2)+1):
+                for dx,dz in directions:
+                    point=x+dx*step/2,z+dz*step/2
+                    if 'treeIndex' in original.metadata:
+                        point=tuple(round(v*10)/10 for v in point)
+                        if any(floor(p/1000)!=floor(q/1000) for p,q in zip(point,(x,z))):
+                            continue
+                    if hypot(point[0]-x,point[1]-z)>max_shift_m+_EPS:
+                        continue
+                    move=grounded(replace(original,geometry=(point,)))
+                    if safe(move):
+                        found=move
+                        break
+                if found is not None:
                     break
-            if found is not None:
-                break
-        if found is not None:
-            current[current.index(original)] = found
-            actions.append({"id": original.id, "action": "shift", "from": [round(cx,3),round(cz,3)],
-                            "to": [round(found.center[0],3),round(found.center[1],3)],
-                            "distanceM": round(hypot(found.center[0]-cx, found.center[1]-cz),3)})
-        else:
-            current.remove(original)
-            dropped.append(original.id)
-            actions.append({"id": original.id, "action": "drop", "reason": "no_safe_position"})
-    repaired = SpatialWorld(current, world.cell_size)
-    unresolved = [c.as_dict() for c in scan(repaired, terrain, max_crown_penetration)]
-    return repaired, {"schema": SCHEMA, "actions": actions, "dropped": dropped,
-                      "unresolved": unresolved, "inputCount": len(world.features),
-                      "outputCount": len(repaired.features)}
+            if found is None:
+                actions.append(dict(id=original.id,action='retain',reason='no_safe_position'))
+                continue
+            candidate=found
+            actions.append({'id':original.id,'action':'shift','from':[x,z],'to':list(found.center),
+                            'distanceM':round(hypot(found.center[0]-x,found.center[1]-z),3)})
+        if candidate.ground_z!=original.ground_z:
+            actions.append(dict(id=original.id,action='raise_to_terrain' if candidate.ground_z>original.ground_z
+                                else 'lower_to_terrain',deltaM=round(candidate.ground_z-original.ground_z,3)))
+        if candidate!=original:
+            current[original.id]=candidate
+            world=SpatialWorld(current.values(),world.cell_size)
+    unresolved=[c.as_dict() for c in scan(world,terrain,max_crown_penetration)]
+    return world,dict(schema=SCHEMA,actions=actions,dropped=[],unresolved=unresolved,
+                      inputCount=len(current),outputCount=len(world.features))
 
 
 def _flat_ring(tile: Mapping[str, object], flat: Sequence[float]) -> Polygon:
@@ -426,7 +487,7 @@ def tile_world(tile: Mapping[str, object], tree_indices: Optional[Iterable[int]]
 
     ``tree_indices`` defaults to every point in ``tile['t']``.  Callers that
     know which points Genesis appended can pass ``generated_tree_indices`` so
-    repair may move/drop only those points.
+    repair may move only those points.
     """
     features: list[Feature] = []
     key = f"{tile['ix']}_{tile['iz']}"
@@ -434,7 +495,7 @@ def tile_world(tile: Mapping[str, object], tree_indices: Optional[Iterable[int]]
         if len(row) < 10:
             raise ValueError("malformed building row")
         features.append(Feature(f"{key}:building:{i}", "building", _flat_ring(tile, row[4:]),
-                                z_min=0.0, z_max=float(row[1])/10.0, clearance=0.05))
+                                z_min=float(row[3])/10.0, z_max=float(row[1])/10.0, clearance=0.05))
     for i, row in enumerate(tile.get("r", ())):
         if len(row) != 9:
             raise ValueError("malformed road row")
@@ -446,26 +507,24 @@ def tile_world(tile: Mapping[str, object], tree_indices: Optional[Iterable[int]]
                                 z_min=min(float(row[5]),float(row[8]))/10,
                                 z_max=max(float(row[5]),float(row[8]))/10,
                                 width=float(row[1])/10.0, clearance=0.1))
-    waters = tile.get("w", ())
-    water_records = list(waters)
-    # Native area sidecars use type 1 for water polygons.  Keep the same
-    # conservative interpretation as Genesis rules.py instead of dropping a
-    # shoreline that is represented outside ``w``.
-    for area in tile.get("a", ()):
-        if isinstance(area, (list, tuple)) and len(area) > 2 and area[0] == 1:
-            water_records.append(area[2])
+    water_records = list(tile.get('w', ()))
+    for area in tile.get('a', ()):
+        if area[0]==1:
+            water_records.append([area[2]])
     for i, water in enumerate(water_records):
-        flat = water[0] if isinstance(water, (list, tuple)) and water and isinstance(water[0], (list, tuple)) else water
-        try:
-            features.append(Feature(f"{key}:water:{i}", "water", _flat_ring(tile, flat), clearance=0.0))
-        except (TypeError, ValueError):
-            # Water sidecars may contain metadata before the ring. Skip only
-            # unrecognised records so a malformed explicit ring still fails.
-            continue
+        if not water:
+            raise ValueError('empty water ring')
+        rings=water if isinstance(water[0],(list,tuple)) else [water]
+        outer,*holes=(_flat_ring(tile,r) for r in rings)
+        features.append(Feature(f"{key}:water:{i}","water",outer,holes=tuple(holes)))
+    if len(tile.get('t',()))%3:
+        raise ValueError('malformed tree triples')
     points = list(range(len(tile.get("t", ())) // 3)) if tree_indices is None else list(tree_indices)
     generated = set(generated_tree_indices or ())
     trees = tile.get("t", ())
     ox, oz = int(tile["ix"])*1000.0, int(tile["iz"])*1000.0
+    if not generated.issubset(points):
+        raise ValueError('generated tree index outside selection')
     for i in points:
         if i < 0 or i >= len(trees)//3:
             raise ValueError("tree index out of range")
@@ -483,7 +542,7 @@ def repair_tile_trees(tile: MutableMapping[str, object], generated_start: int,
 
     Native tree points before ``generated_start`` remain byte-for-byte
     untouched.  Moved points are quantised back to the tile's decimetre
-    representation, and dropped points are removed as complete triples.  The
+    representation, and unresolved points retain their original order and coordinates.  The
     returned proof is suitable for the delivery report and regression tests.
     """
     trees = tile.get("t", ())
@@ -492,53 +551,28 @@ def repair_tile_trees(tile: MutableMapping[str, object], generated_start: int,
     generated = set(range(generated_start, len(trees)//3))
     world = tile_world(tile, generated_tree_indices=generated)
     repaired, proof = repair(world, terrain=terrain, max_shift_m=max_shift_m)
-    key = f"{tile['ix']}_{tile['iz']}"
-    updates = {}
-    dropped = set(proof["dropped"])
+    updated=list(trees)
+    ox,oz=int(tile["ix"])*1000.0,int(tile["iz"])*1000.0
+    changed=0
     for feature in repaired.features:
-        index = feature.metadata.get("treeIndex") if feature.kind == "tree" else None
-        if index in generated:
-            ox, oz = int(tile["ix"])*1000.0, int(tile["iz"])*1000.0
-            updates[int(index)] = (round((feature.center[0]-ox)*10),
-                                   round((feature.center[1]-oz)*10))
-    native = list(trees[:generated_start*3])
-    appended = []
-    for index in sorted(generated):
-        feature_id = f"{key}:tree:{index}"
-        if feature_id in dropped:
+        if feature.kind!='tree' or not feature.generated:
             continue
-        if index not in updates:
-            raise ValueError("repair lost generated tree")
-        appended.extend((*updates[index], trees[index*3+2]))
-    # Mapping is intentionally explicit, so a future tree record format cannot
-    # silently produce malformed triples.
-    tile["t"] = native + appended
-    # Re-scan after decimetre quantisation.  A diagonal move can round by up to
-    # five centimetres, so the proof must describe the bytes that will really
-    # be delivered rather than the unquantised candidate.
-    final_world = tile_world(tile, generated_tree_indices=range(generated_start,
-                                                                  len(tile["t"]) // 3))
-    proof["unresolved"] = [c.as_dict() for c in scan(final_world)]
-    proof["updatedTrees"] = len(updates)
-    proof["droppedTrees"] = len(dropped)
+        index=3*feature.metadata['treeIndex']
+        point=[round((feature.center[0]-ox)*10),round((feature.center[1]-oz)*10)]
+        if point!=updated[index:index+2]:
+            updated[index:index+2]=point
+            changed+=1
+    tile['t']=updated
+    proof['updatedTrees']=changed
+    proof['droppedTrees']=0
     return proof
-
-
-def placement_conflicts(world: SpatialWorld, feature: Feature,
-                        max_crown_penetration: float = 2.0) -> tuple[Conflict, ...]:
-    """Check one candidate against an existing world without adding it."""
-    return tuple(c for c in scan(world.with_features((*world.features, feature)),
-                                 max_crown_penetration=max_crown_penetration)
-                 if c.a == feature.id or c.b == feature.id)
 
 
 def report(world: SpatialWorld, terrain: Optional[Terrain] = None) -> dict:
     conflicts = scan(world, terrain)
+    from collections import Counter
     return {"schema": SCHEMA, "featureCount": len(world.features),
-            "counts": {"building": sum(f.kind == "building" for f in world.features),
-                       "road": sum(f.kind == "road" for f in world.features),
-                       "water": sum(f.kind == "water" for f in world.features),
-                       "tree": sum(f.kind == "tree" for f in world.features)},
+            "counts": dict(sorted(Counter(f.kind for f in world.features).items())),
             "conflictCount": len(conflicts),
             "errors": sum(c.severity == "error" for c in conflicts),
             "warnings": sum(c.severity == "warning" for c in conflicts),
