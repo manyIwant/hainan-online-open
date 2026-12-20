@@ -39,3 +39,7 @@ cd hainan-online-open
 仅限获授权团队私有使用。原引擎和随附内容的版权、署名和其他权利归各自权利人，保留外部包原有声明。混合客户端、音频、贴图、人物与交通系统保留在外部依赖中。使用授权不等于重新许可或公开分发。Git 仅保存本项目增量。MOTOR 直接读取本仓库已有的四个 LOD1 模型并核对绑定，人物 V5 与光照适配器从已校验的外部环境加载。未迁入研究历史。
 
 地标、周边环境及材质由项目团队提供。地图 © OpenStreetMap contributors，遵循 [ODbL](https://www.openstreetmap.org/copyright)。详见 [材质来源](8815/MATERIAL-LICENSES.md)、[字形许可](8815/LETTERING-NOTO-LICENSE.txt)、[地标环境来源](8815/周边环境来源与回滚.md) 和 [贡献规则](docs/CONTRIBUTING.zh.md)。
+
+## PROJECT HAIKOU GENESIS
+
+海口程序化城市生产层位于 [`genesis/`](genesis/)。它复用真实 8815 delivery-index、坐标和瓦片结构，读取固定 Haikou Reality Atlas，按府城、海甸岛和世纪大桥三个实验块生成确定性外观、步道、树点和生活层。原始研究报告、数据来源登记、海口形态规则、生产命令和性能记录见 [`genesis/README.md`](genesis/README.md)。本阶段输出只覆盖三个实验瓦片，尚未宣称整城生产完成。

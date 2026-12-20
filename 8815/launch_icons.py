@@ -13,7 +13,10 @@ import urllib.parse
 from dataclasses import dataclass
 
 PIN = 'df3303200f4c205958c9883e26f1c33273dfeba843c2171db4fe868f6e52f7c8'
-PORT = 8818
+import os
+PORT = int(os.environ.get('GENESIS_PORT','8818'))
+if PORT not in (8818,8822):
+    raise ValueError('unsupported loopback port')
 URL_PREFIX = '/__icons/'
 MANIFEST = 'manifest.json'
 ENTRY = 'runtime/entry.mjs'
@@ -218,13 +221,8 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
                     return self._bytes(pathlib.Path(__file__).with_name('motor.js').read_bytes(),'text/javascript',write)
                 if raw == '/v1/announcements':
                     self.send_response(204);self.end_headers();return
-                if raw == '/city/styles/-9_-6.json':
-                    with view.resource('game/city/styles/-9_-6.bin.gz') as (f,_):
-                        payload=gzip.decompress(f.read())
-                    obj=json.loads(payload)
-                    if obj['v']!=2 or obj['tile']!='8933c9ac' or not obj['b']:
-                        raise ValueError('incorrect style tile')
-                    return self._bytes(payload,'application/json',write)
+                if raw.startswith('/city/compounds/') and raw.endswith('.json'):
+                    return self._bytes(json.dumps({'v':1,'tile':raw.rsplit('/',1)[-1][:-5],'c':[],'rev':'genesis-empty'},separators=(',',':')).encode(),'application/json',write)
                 if raw == '/native/adapter.js':
                     with view.resource('game/native/adapter.js') as (f,_): code=f.read()
                     code=code.replace(b"assets: query.get('assets') !== 'original'",b"assets: true")
@@ -248,6 +246,9 @@ def decorate(stock, view, active, port, routes, capture_dir=None, capture_token=
                     data=pinned.file.read_bytes()
                     if len(data)!=pinned.size or hashlib.sha256(data).hexdigest()!=pinned.sha256:
                         self.send_error(409,'Pinned landmark asset changed; rebuild bundle');return
+                    if port == 8825 and pinned.file.name == 'entry.mjs':
+                        data=data.replace(b"location.port!==String(PORT)",b"location.port!=='8825'")
+                        return self._bytes(data,pinned.mime,write,hashlib.sha256(data).hexdigest())
                     return self._bytes(data,pinned.mime,write,pinned.sha256)
                 return super()._serve(write)
             except (BrokenPipeError,ConnectionResetError):
@@ -342,7 +343,9 @@ def main(argv=None):
         import mount_material
         transport,mat_proof=mount_material.build_material_routes(view,active,transport,material.file.read_bytes(),material.sha256,load_bound)
         print(json.dumps(dict(nativeRoadMaterial=mat_proof,recordingHold=True)),flush=True)
-        return mount_water.decorate(parent,transport,port)
+        sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+        from genesis.mount import mount
+        return mount_water.decorate(parent,mount(view,transport),port)
     d.make_handler=make
     try:d.serve(a.base,a.signed,a.state,PIN,PORT,True)
     finally:d.make_handler=stock
