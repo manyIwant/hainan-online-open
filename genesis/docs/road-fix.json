@@ -1,0 +1,54 @@
+{
+  "worker": "aba41b747b878fb3bac44975dc9d7029dd2f47de8d3c05f284a312b2519dd49b",
+  "test": "Z2 row decoding only",
+  "rows": [
+    {
+      "owner": "-4_3",
+      "row": 0,
+      "hash": 2047143036,
+      "input": [
+        0,
+        0
+      ],
+      "n": "unchanged",
+      "y": [
+        -5,
+        7
+      ],
+      "wrongHash": "unchanged",
+      "wrongCount": "unchanged"
+    },
+    {
+      "owner": "-6_-4",
+      "row": 0,
+      "hash": 2798386188,
+      "input": [
+        0,
+        0
+      ],
+      "n": "unchanged",
+      "y": [
+        -5,
+        7
+      ],
+      "wrongHash": "unchanged",
+      "wrongCount": "unchanged"
+    },
+    {
+      "owner": "-8_-3",
+      "row": 0,
+      "hash": 3998316034,
+      "input": [
+        0,
+        0
+      ],
+      "n": "unchanged",
+      "y": [
+        -5,
+        7
+      ],
+      "wrongHash": "unchanged",
+      "wrongCount": "unchanged"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "scope": "three pilot owners only",
+  "count": 649,
+  "structure": {
+    "ground": 625,
+    "bridge": 22,
+    "tunnel": 2
+  },
+  "regions": {
+    "fucheng": {
+      "owner": "-4_3",
+      "segments": 59,
+      "structure": {
+        "ground": 56,
+        "bridge": 3
+      },
+      "selected": {
+        "row": 4,
+        "way": "osm:w1236221935",
+        "length_m": 186.36719131864413
+      },
+      "samples": 519,
+      "ground_samples": 504,
+      "ground_relative_to_dem": {
+        "count_below_minus_0_1m": 149,
+        "count_above_0_1m": 203,
+        "min_m": -4.457373808443009,
+        "max_m": 2.9883261420604477
+      },
+      "proposal_relative_to_dem": {
+        "cut_below_terrain_gt_0_1m": 149,
+        "above_terrain_gt_0_1m": 211,
+        "max_cut_m": -4.457373808443009,
+        "max_fill_m": 2.9883261420604477
+      },
+      "caveat": "samples are estimates; bridge/tunnel clearance and cut/fill, mesh intrusion and vehicle collision are unverified"
+    },
+    "haidian": {
+      "owner": "-6_-4",
+      "segments": 293,
+      "structure": {
+        "ground": 282,
+        "bridge": 11
+      },
+      "selected": {
+        "row": 201,
+        "way": "osm:w215213979",
+        "length_m": 197.3900960028134
+      },
+      "samples": 2398,
+      "ground_samples": 2338,
+      "ground_relative_to_dem": {
+        "count_below_minus_0_1m": 721,
+        "count_above_0_1m": 846,
+        "min_m": -6.727745584035823,
+        "max_m": 4.197819253034889
+      },
+      "proposal_relative_to_dem": {
+        "cut_below_terrain_gt_0_1m": 753,
+        "above_terrain_gt_0_1m": 858,
+        "max_cut_m": -6.727745584035823,
+        "max_fill_m": 4.197819253034889
+      },
+      "caveat": "samples are estimates; bridge/tunnel clearance and cut/fill, mesh intrusion and vehicle collision are unverified"
+    },
+    "century": {
+      "owner": "-8_-3",
+      "segments": 297,
+      "structure": {
+        "ground": 287,
+        "tunnel": 2,
+        "bridge": 8
+      },
+      "selected": {
+        "row": 67,
+        "way": "osm:w1166044658",
+        "length_m": 195.70206948318165
+      },
+      "samples": 1739,
+      "ground_samples": 1708,
+      "ground_relative_to_dem": {
+        "count_below_minus_0_1m": 845,
+        "count_above_0_1m": 552,
+        "min_m": -9.022072158314256,
+        "max_m": 7.621760284801287
+      },
+      "proposal_relative_to_dem": {
+        "cut_below_terrain_gt_0_1m": 854,
+        "above_terrain_gt_0_1m": 562,
+        "max_cut_m": -9.022072158314256,
+        "max_fill_m": 7.621760284801287
+      },
+      "caveat": "samples are estimates; bridge/tunnel clearance and cut/fill, mesh intrusion and vehicle collision are unverified"
+    }
+  },
+  "method": "native bilinear DEM and independent profile solver, no worker integration",
+  "junctions": {
+    "pairs": 589,
+    "cross_way": 126,
+    "cross_owner": 0,
+    "pilot_edge": 0,
+    "pilot_edge_max_residual_m": null,
+    "max_residual_m": 0.0,
+    "cross_way_max_residual_m": 0.0,
+    "definition": "endpoint pairs within 0.25m, same layer and structure; excludes geometric interior intersections"
+  }
+}

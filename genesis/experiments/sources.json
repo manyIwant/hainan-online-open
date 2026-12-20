@@ -1,0 +1,204 @@
+{
+  "purpose": "Road foundation research only. No third-party engine or code imported.",
+  "projects": [
+    {
+      "name": "Autoware RoadGen",
+      "repository": "https://github.com/autowarefoundation/roadgen",
+      "license": "Apache-2.0",
+      "evidence": [
+        "canonical IR",
+        "station-based road surface features",
+        "junction connectors with tangent constraints",
+        "OpenDRIVE superelevation and OpenCRG export"
+      ],
+      "commit": "b3bf159afb9a60864b215bb924b9dd96aaf978b0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "url": "https://github.com/autowarefoundation/roadgen/blob/b3bf159afb9a60864b215bb924b9dd96aaf978b0/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "e9d38c877027262447d755abf3715d10e493177949a66b8408e07dc2ef176ec4",
+          "url": "https://github.com/autowarefoundation/roadgen/blob/b3bf159afb9a60864b215bb924b9dd96aaf978b0/README.md"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "cffefa273910751072332ac1915812f590698017fc8a8e121b591d28b231095e",
+          "url": "https://github.com/autowarefoundation/roadgen/blob/b3bf159afb9a60864b215bb924b9dd96aaf978b0/NOTICE"
+        },
+        {
+          "path": "docs/highway-design.md",
+          "sha256": "e9d59e5566f5d96410ac42a325b65f65837b54d42687cc1ceab3dd10c5da2a1b",
+          "url": "https://github.com/autowarefoundation/roadgen/blob/b3bf159afb9a60864b215bb924b9dd96aaf978b0/docs/highway-design.md"
+        },
+        {
+          "path": "crates/roadgen-core/src/geometry/vertical.rs",
+          "sha256": "66b320a7a42b673a1ae7d1dd0f54fa9b0fe9f951657b9c30eff0adbda98b6161",
+          "url": "https://github.com/autowarefoundation/roadgen/blob/b3bf159afb9a60864b215bb924b9dd96aaf978b0/crates/roadgen-core/src/geometry/vertical.rs"
+        }
+      ]
+    },
+    {
+      "name": "Symbios Tensor",
+      "repository": "https://github.com/TheJanusStream/symbios-tensor",
+      "license": "MIT",
+      "evidence": [
+        "tensor-field RK2 tracing",
+        "spatial-hash node snapping",
+        "graph rationalization",
+        "Bezier fillets",
+        "Laplacian elevation smoothing with grade clamp",
+        "hub, strip and embankment passes with road-surface exclusion mask"
+      ],
+      "commit": "67faa1bb7c4110d8809b5615ebaea934a94b07d2",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "528e065a5b9087bfcdd540b0cff4121c7f5b339b9cefd734781804f0a8c7efd0",
+          "url": "https://github.com/TheJanusStream/symbios-tensor/blob/67faa1bb7c4110d8809b5615ebaea934a94b07d2/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "6464379386656db7bd8a8cd0627cc6e17f2163c79e6201e4c6ffc6f43916a86e",
+          "url": "https://github.com/TheJanusStream/symbios-tensor/blob/67faa1bb7c4110d8809b5615ebaea934a94b07d2/README.md"
+        },
+        {
+          "path": "src/carve.rs",
+          "sha256": "d8fc20577c6616869d93dcda7f8ad567e5998d763494751b9b01377cf80bff7d",
+          "url": "https://github.com/TheJanusStream/symbios-tensor/blob/67faa1bb7c4110d8809b5615ebaea934a94b07d2/src/carve.rs"
+        },
+        {
+          "path": "src/rationalize.rs",
+          "sha256": "84a296b21d420b710dd221807bc6c0eec8293a603159f7295891f3fa33c57fd0",
+          "url": "https://github.com/TheJanusStream/symbios-tensor/blob/67faa1bb7c4110d8809b5615ebaea934a94b07d2/src/rationalize.rs"
+        }
+      ]
+    },
+    {
+      "name": "CityGraph",
+      "repository": "https://github.com/boozegar/procedural-citygraph",
+      "license": "MIT",
+      "evidence": [
+        "deterministic road topology",
+        "accessibility and hierarchy analysis",
+        "road profiles",
+        "block and parcel extraction",
+        "explicit 2D-only scope"
+      ],
+      "commit": "7d88cf1ddbeba4a100b32556bd1a55a6855074bb",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "04c6a47beb9ecc81dd52c2aa2a70ec1366cd37fb182a256a9248924cc9c8ec17",
+          "url": "https://github.com/boozegar/procedural-citygraph/blob/7d88cf1ddbeba4a100b32556bd1a55a6855074bb/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "bd0340b4234a9cac4e970b298779abe0d793ef8192a015f37da8095f0b043dc1",
+          "url": "https://github.com/boozegar/procedural-citygraph/blob/7d88cf1ddbeba4a100b32556bd1a55a6855074bb/README.md"
+        },
+        {
+          "path": "src/citygraph/generator.py",
+          "sha256": "301387f1e4bcc3ea08600f12e978f6dfcba09b3fae36b08a8273dd458e23e773",
+          "url": "https://github.com/boozegar/procedural-citygraph/blob/7d88cf1ddbeba4a100b32556bd1a55a6855074bb/src/citygraph/generator.py"
+        }
+      ]
+    },
+    {
+      "name": "CARLA OpenDRIVE",
+      "repository": "https://github.com/carla-simulator/carla",
+      "license": "MIT for CARLA-specific code, CC BY for CARLA-specific assets, separate Unreal Engine terms",
+      "evidence": [
+        "shape reaches mesh; superelevation and crossfall ignored in pinned branch",
+        "junction smoothing and optional lane widening",
+        "fixed sidewalk height",
+        "ground skirt, collider and navigation paths"
+      ],
+      "commit": "3e446dd2bf03bcf1b21d934a46e8af2b42a5050b",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "41dfdc66f64b59ffb73f66ec6986ee554b97a84c3a701c20df7d5b0e6115ac68",
+          "url": "https://github.com/carla-simulator/carla/blob/3e446dd2bf03bcf1b21d934a46e8af2b42a5050b/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "8c3cd3cbc506713023cea93a786f9ec68e8c69e869aba9d3cae73543e23c8989",
+          "url": "https://github.com/carla-simulator/carla/blob/3e446dd2bf03bcf1b21d934a46e8af2b42a5050b/README.md"
+        },
+        {
+          "path": "Docs/core_opendrive.md",
+          "sha256": "b1c4300bc3e8acf0107a0b2838d006dac7c05a7ae5f7c459dc60e3a357fadd4b",
+          "url": "https://github.com/carla-simulator/carla/blob/3e446dd2bf03bcf1b21d934a46e8af2b42a5050b/Docs/core_opendrive.md"
+        },
+        {
+          "path": "Docs/content_authoring_maps_openstreetmap.md",
+          "sha256": "2820a460096983267e105fb6ef5e8fc7ea6891649db6af4494f43c32c0c181f7",
+          "url": "https://github.com/carla-simulator/carla/blob/3e446dd2bf03bcf1b21d934a46e8af2b42a5050b/Docs/content_authoring_maps_openstreetmap.md"
+        },
+        {
+          "path": "LibCarla/source/carla/opendrive/parser/ProfilesParser.cpp",
+          "sha256": "51bd85fc627bf6bd4d0af2de84308cd6b0ae800f989f314e072afe8ebb8a0f66",
+          "url": "https://github.com/carla-simulator/carla/blob/3e446dd2bf03bcf1b21d934a46e8af2b42a5050b/LibCarla/source/carla/opendrive/parser/ProfilesParser.cpp"
+        }
+      ]
+    },
+    {
+      "name": "Procgen Maps",
+      "repository": "https://github.com/Beneking102/bene-proggen-maps",
+      "license": "GPL-3.0-or-later",
+      "evidence": [
+        "node fans and road ribbons",
+        "Blender authoring and collision export",
+        "constant road lift and terrain lowering not adopted",
+        "terrain vertex BVH checks"
+      ],
+      "commit": "f883ddb59eadcff319d3b28eee59da90d7c8c21f",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "e9f744bffbfaee76d7ecd2a154d5eaec50dec9d68beb0e88f031c69a7a2b8f9e",
+          "url": "https://github.com/Beneking102/bene-proggen-maps/blob/f883ddb59eadcff319d3b28eee59da90d7c8c21f/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "sha256": "3ef4058eaca5afb136db98f288666d9fc37bc801abe9b105956fdaeb1844340d",
+          "url": "https://github.com/Beneking102/bene-proggen-maps/blob/f883ddb59eadcff319d3b28eee59da90d7c8c21f/README.md"
+        },
+        {
+          "path": "ARCHITECTURE.md",
+          "sha256": "38703b853f63b36d5269b000594057a5da3599e8934e95d2abae64b7dd30dc9a",
+          "url": "https://github.com/Beneking102/bene-proggen-maps/blob/f883ddb59eadcff319d3b28eee59da90d7c8c21f/ARCHITECTURE.md"
+        },
+        {
+          "path": "procgen_maps/generators/city/streets.py",
+          "sha256": "c08c428a54fed393f75cda245feb2fc0eee3762dc726cbca39cab2784553f2e3",
+          "url": "https://github.com/Beneking102/bene-proggen-maps/blob/f883ddb59eadcff319d3b28eee59da90d7c8c21f/procgen_maps/generators/city/streets.py"
+        },
+        {
+          "path": "procgen_maps/validation.py",
+          "sha256": "c5ec5728704078a7fd40f88c245d09bb19749015967a23542c01cf1ebf5e4e97",
+          "url": "https://github.com/Beneking102/bene-proggen-maps/blob/f883ddb59eadcff319d3b28eee59da90d7c8c21f/procgen_maps/validation.py"
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "name": "ASAM OpenDRIVE",
+      "url": "https://www.asam.net/standards/detail/opendrive/",
+      "use": "reference line, elevation profile, lateral profile, lanes, junctions"
+    },
+    {
+      "name": "ASAM OpenDRIVE BS 1.9.0",
+      "url": "https://publications.pages.asam.net/standards/ASAM_OpenDRIVE/ASAM_OpenDRIVE_Specification/v1.9.0/specification/",
+      "license": "ASAM e.V. standard-specific terms, see specification disclaimer",
+      "use": "reference-line geometry and vertical/elevation profile"
+    }
+  ],
+  "decision": "Adopt principles only. Keep Hainan-specific Road Surface Authority and sidecar profile as the source of truth.",
+  "baseline": "7e3ca434a9475495bc6eb75a1f30f2982b950795",
+  "verification": "Selected upstream files fetched at fixed commit and inspected. SHA-256 refers to file bytes. No engine, source or assets included. No simulator benchmark."
+}

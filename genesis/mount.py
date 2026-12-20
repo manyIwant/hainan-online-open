@@ -175,4 +175,5 @@ def mount(view, transport):
                           replay=Path(replay) if replay else None)
     print(json.dumps({'genesis':proof}),flush=True)
     from .horizon import mount_hlod
-    return mount_hlod(view, routes)
+    from .road_surface import mount as mount_surface
+    return mount_surface(view, mount_hlod(view, routes))

@@ -1,28 +1,24 @@
-"""Experimental road geometry validation and profile fitting.
+"""Pilot-only graph fitting in native world metres, without third-party packages.
 
-The native 8815 worker owns rendering and collision delivery.  This module is
-an offline, dependency-free geometry layer for the three reviewed Haikou pilot
-owners.  It makes two properties explicit before a worker integration is
-attempted:
-
-* road rows are converted to world metres with one stable owner frame
-* a longitudinal profile is shared by all rows of a way, including rows that
-  cross a 1 km tile boundary
-
-The profile fitter is intentionally conservative.  It reports terrain cut/fill
-and grade violations instead of silently changing a published tile.  A future
-worker adapter may consume a reviewed profile sidecar after player acceptance.
+Station is horizontal arclength. A sample stores signed dy/ds. The authoritative
+between-sample curve is cubic Hermite, not a linear road-fix offset. This module
+does not mount patches. Structural spans require separate height verification.
 """
+
 from __future__ import annotations
 
-from dataclasses import dataclass
-from math import floor, hypot, isfinite
-from typing import Callable, Iterable, Mapping, Sequence
+from bisect import bisect_right
+from collections import defaultdict
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
+from heapq import heappop, heappush
+from math import ceil, floor, hypot, isfinite
+from typing import Callable
 
 Point3 = tuple[float, float, float]
 Terrain = Callable[[float, float], float]
 
-SCHEMA = "hainan.road-geometry.v1"
+SCHEMA = "hainan.road-geometry.v2"
 TILE_SIZE_M = 1000.0
 _ENDPOINT_EPS_M = 0.25
 
@@ -37,6 +33,16 @@ class RoadSegment:
     flags: int
     start: Point3
     end: Point3
+    structure: str = "ground"
+    layer: int = 0
+
+    @property
+    def key(self):
+        return self.owner, self.row
+
+    @property
+    def level(self):
+        return self.structure, self.layer
 
     @property
     def length_m(self) -> float:
@@ -51,12 +57,19 @@ class RoadSegment:
     def crosses_owner_edge(self) -> bool:
         i, j = self.tile
         x0, z0 = i * TILE_SIZE_M, j * TILE_SIZE_M
-        return any(abs(v - q) <= _ENDPOINT_EPS_M for v, q in (
-            (self.start[0], x0), (self.start[0], x0 + TILE_SIZE_M),
-            (self.start[1], z0), (self.start[1], z0 + TILE_SIZE_M),
-            (self.end[0], x0), (self.end[0], x0 + TILE_SIZE_M),
-            (self.end[1], z0), (self.end[1], z0 + TILE_SIZE_M),
-        ))
+        return any(
+            abs(v - q) <= _ENDPOINT_EPS_M
+            for v, q in (
+                (self.start[0], x0),
+                (self.start[0], x0 + TILE_SIZE_M),
+                (self.start[1], z0),
+                (self.start[1], z0 + TILE_SIZE_M),
+                (self.end[0], x0),
+                (self.end[0], x0 + TILE_SIZE_M),
+                (self.end[1], z0),
+                (self.end[1], z0 + TILE_SIZE_M),
+            )
+        )
 
 
 @dataclass(frozen=True)
@@ -78,9 +91,7 @@ class ProfileSample:
     design_m: float
     cut_fill_m: float
 
-    @property
-    def grade(self) -> float | None:
-        return None
+    grade: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -89,14 +100,45 @@ class RoadProfile:
     samples: tuple[ProfileSample, ...]
     max_grade: float
     source_owners: tuple[str, ...]
+    spans: tuple[tuple[str, int, bool, int, int], ...] = ()
+
+    @property
+    def max_abs_curvature(self):
+        return max(
+            (abs(k) for a, b in zip(self.samples, self.samples[1:]) for k in _bezier(a, b)[1]),
+            default=0.0,
+        )
 
     @property
     def max_abs_grade(self) -> float:
-        if len(self.samples) < 2:
-            return 0.0
-        return max(abs((b.design_m - a.design_m) / (b.distance_m - a.distance_m))
-                   for a, b in zip(self.samples, self.samples[1:])
-                   if b.distance_m > a.distance_m)
+        peak = 0.0
+        for a, b in zip(self.samples, self.samples[1:]):
+            (left, mid, right), _ = _bezier(a, b)
+            peak = max(peak, abs(left), abs(right))
+            den = left - 2 * mid + right
+            t = (left - mid) / den if den else -1
+            if 0 < t < 1:
+                peak = max(peak, abs((1 - t) ** 2 * left + 2 * t * (1 - t) * mid + t * t * right))
+        return peak
+
+    def height_at(self, station_m):
+        """Interpolate the signed tangent and elevation data at a station."""
+        if (
+            not self.samples
+            or not self.samples[0].distance_m <= station_m <= self.samples[-1].distance_m
+        ):
+            raise ValueError("station out of range")
+        k = bisect_right([s.distance_m for s in self.samples], station_m)
+        if k == len(self.samples):
+            return self.samples[-1].design_m
+        a, b = self.samples[k - 1 : k + 1]
+        d = b.distance_m - a.distance_m
+        t = (station_m - a.distance_m) / d
+        return (
+            a.design_m
+            + (b.design_m - a.design_m) * t * t * (3 - 2 * t)
+            + d * t * (1 - t) * ((1 - t) * a.grade - t * b.grade)
+        )
 
     @property
     def max_cut_m(self) -> float:
@@ -114,7 +156,9 @@ def _owner(tile: Mapping[str, object]) -> str:
         raise ValueError("tile requires integer ix and iz") from exc
 
 
-def load_segments(tile: Mapping[str, object], streets: Mapping[str, object]) -> tuple[RoadSegment, ...]:
+def load_segments(
+    tile: Mapping[str, object], streets: Mapping[str, object], tags_by_way=None
+) -> tuple[RoadSegment, ...]:
     """Decode one native tile and its row-aligned street sidecar."""
     owner = _owner(tile)
     rows = tile.get("r", ())
@@ -133,9 +177,31 @@ def load_segments(tile: Mapping[str, object], streets: Mapping[str, object]) -> 
         width_m = float(width_dm) / 10.0
         if width_m <= 0:
             raise ValueError(f"non-positive road width {owner}:{row}")
-        out.append(RoadSegment(owner, row, way, int(template), width_m, int(flags),
-                               (ox + float(ax) / 10.0, oz + float(az) / 10.0, float(ay) / 10.0),
-                               (ox + float(bx) / 10.0, oz + float(bz) / 10.0, float(by) / 10.0)))
+        tags = tags_by_way or {}
+        t = tags.get(way, tags.get(way.removeprefix("osm:"), {}))
+        kinds = [
+            k
+            for k in ("bridge", "tunnel")
+            if str(t.get(k, "no")).lower() not in ("no", "false", "0", "")
+        ]
+        if len(kinds) > 1:
+            raise ValueError(f"ambiguous structure {way}")
+        kind = kinds[0] if kinds else "ground"
+        layer = int(t.get("layer", {"ground": 0, "bridge": 1, "tunnel": -1}[kind]))
+        out.append(
+            RoadSegment(
+                owner,
+                row,
+                way,
+                int(template),
+                width_m,
+                int(flags),
+                (ox + float(ax) / 10.0, oz + float(az) / 10.0, float(ay) / 10.0),
+                (ox + float(bx) / 10.0, oz + float(bz) / 10.0, float(by) / 10.0),
+                kind,
+                layer,
+            )
+        )
     return tuple(out)
 
 
@@ -143,8 +209,9 @@ def _near(a: Point3, b: Point3, eps: float) -> bool:
     return hypot(a[0] - b[0], a[1] - b[1]) <= eps
 
 
-def endpoint_pairs(segments: Iterable[RoadSegment], tolerance_m: float = _ENDPOINT_EPS_M,
-                   same_way_only: bool = False) -> tuple[tuple[Endpoint, Endpoint, float, float], ...]:
+def endpoint_pairs(
+    segments: Iterable[RoadSegment], tolerance_m: float = _ENDPOINT_EPS_M, same_way_only: bool = False
+) -> tuple[tuple[Endpoint, Endpoint, float, float], ...]:
     """Find endpoint joins with horizontal and vertical residuals.
 
     A pair is emitted once.  The vertical residual is useful even when native
@@ -168,10 +235,18 @@ def endpoint_pairs(segments: Iterable[RoadSegment], tolerance_m: float = _ENDPOI
                 for right in cells.get((x, z), ()):
                     if left is right or left.segment is right.segment:
                         continue
+                    if left.segment.level != right.segment.level:
+                        continue
                     if same_way_only and left.segment.way != right.segment.way:
                         continue
-                    key = (left.segment.owner, left.segment.row, left.at_start,
-                           right.segment.owner, right.segment.row, right.at_start)
+                    key = (
+                        left.segment.owner,
+                        left.segment.row,
+                        left.at_start,
+                        right.segment.owner,
+                        right.segment.row,
+                        right.at_start,
+                    )
                     reverse = (key[3], key[4], key[5], key[0], key[1], key[2])
                     if key in seen or reverse in seen:
                         continue
@@ -180,102 +255,338 @@ def endpoint_pairs(segments: Iterable[RoadSegment], tolerance_m: float = _ENDPOI
                         continue
                     seen.add(key)
                     found.append((left, right, horizontal, p[2] - right.point[2]))
-    return tuple(sorted(found, key=lambda r: (
-        r[0].segment.way, r[0].segment.owner, r[0].segment.row,
-        r[1].segment.owner, r[1].segment.row)))
+    return tuple(
+        sorted(
+            found,
+            key=lambda r: (
+                r[0].segment.way,
+                r[0].segment.owner,
+                r[0].segment.row,
+                r[1].segment.owner,
+                r[1].segment.row,
+            ),
+        )
+    )
 
 
-def _ordered_way_segments(segments: Sequence[RoadSegment], way: str) -> tuple[RoadSegment, ...]:
-    """Order rows by connected endpoints, retaining a deterministic fallback."""
-    rows = [s for s in segments if s.way == way]
-    if not rows:
-        return ()
-    remaining = set(rows)
-    first = min(remaining, key=lambda s: (s.start[0], s.start[1], s.owner, s.row))
-    ordered = [first]
-    remaining.remove(first)
-    while remaining:
-        tail = ordered[-1].end
-        candidates: list[tuple[float, RoadSegment, bool]] = []
-        for row in remaining:
-            candidates.append((hypot(tail[0] - row.start[0], tail[1] - row.start[1]), row, False))
-            candidates.append((hypot(tail[0] - row.end[0], tail[1] - row.end[1]), row, True))
-        distance, row, reverse = min(candidates, key=lambda r: (r[0], r[1].owner, r[1].row, r[2]))
-        if distance > _ENDPOINT_EPS_M:
-            # Disconnected pieces of one OSM way are kept in a stable order. A
-            # caller can report this as a topology break instead of inventing a
-            # join.
-            row = min(remaining, key=lambda s: (s.owner, s.row))
-            reverse = False
-        if reverse:
-            row = RoadSegment(row.owner, row.row, row.way, row.template, row.width_m,
-                              row.flags, row.end, row.start)
-        ordered.append(row)
-        remaining.remove(next(s for s in remaining if s.owner == row.owner and s.row == row.row))
-    return tuple(ordered)
+def _paths(segments, tolerance=_ENDPOINT_EPS_M):
+    """Return maximal nonbranching paths in a level-aware undirected multigraph."""
+    rows = sorted(segments, key=lambda s: s.key)
+    if len({s.key for s in rows}) != len(rows):
+        raise ValueError("duplicate road row")
+    for row in rows:
+        if not all(map(isfinite, row.start + row.end)) or row.length_m < 1e-7:
+            raise ValueError(f"invalid or zero length {row.key}")
+        if row.structure not in ("ground", "bridge", "tunnel"):
+            raise ValueError("unknown road structure")
+    # Use complete-link cliques so a chain of near-misses cannot bridge a gap.
+    adj, node, cells = defaultdict(list), {}, defaultdict(list)
+    ends = [Endpoint(s, at) for s in rows for at in (True, False)]
+    for e in sorted(ends, key=lambda e: (e.segment.level, e.point[:2], e.segment.key)):
+        x, z, _ = e.point
+        i, j = floor(x / tolerance), floor(z / tolerance)
+        choices = []
+        for a in range(i - 1, i + 2):
+            for b in range(j - 1, j + 2):
+                for k in cells[e.segment.level, a, b]:
+                    if all(
+                        q.segment != e.segment and _near(q.point, e.point, tolerance) for q in adj[k]
+                    ):
+                        choices.append((hypot(k[1] - x, k[2] - z), k))
+        if choices:
+            k = min(choices)[1]
+        else:
+            k = (e.segment.level, x, z, len(adj))
+            cells[e.segment.level, i, j].append(k)
+        node[e] = k
+        adj[k].append(e)
+    paths, seen = [], set()
+    # Consume branches from their true boundaries first. Leftovers are cycles.
+    for start in sorted(adj, key=lambda k: (len(adj[k]) == 2, k)):
+        for e in adj[start]:
+            if e.segment.key in seen:
+                continue
+            path = []
+            while True:
+                row = e.segment
+                seen.add(row.key)
+                path.append((row, e.at_start))
+                end = node[Endpoint(row, not e.at_start)]
+                if len(adj[end]) != 2:
+                    break
+                e = next(q for q in adj[end] if q.segment != row)
+                if e.segment.key in seen:
+                    break
+            paths.append((start, end, path))
+    return adj, paths
 
 
-def _sample_segment(segment: RoadSegment, terrain: Terrain, spacing_m: float) -> list[tuple[float, float, float, float]]:
-    length = segment.length_m
-    if length <= 1e-9:
-        return [(0.0, segment.start[0], segment.start[1], float(terrain(segment.start[0], segment.start[1])))]
-    count = max(1, int((length + spacing_m - 1e-9) // spacing_m))
-    samples = []
-    for i in range(count + 1):
-        t = i / count
-        x = segment.start[0] + (segment.end[0] - segment.start[0]) * t
-        z = segment.start[1] + (segment.end[1] - segment.start[1]) * t
-        y = float(terrain(x, z))
-        if not isfinite(y):
-            raise ValueError(f"non-finite terrain at {x},{z}")
-        samples.append((length * t, x, z, y))
-    return samples
+def way_chains(segments, way):
+    _, paths = _paths(s for s in segments if s.way == way)
+    return tuple(
+        tuple(s if forward else replace(s, start=s.end, end=s.start) for s, forward in path)
+        for _, _, path in paths
+    )
 
 
-def _constrain_grade(raw: Sequence[float], distances: Sequence[float], max_grade: float) -> list[float]:
-    """Project heights onto a symmetric max-grade envelope.
+def _ordered_way_segments(segments, way):
+    chains = way_chains(segments, way)
+    if len(chains) > 1:
+        raise ValueError("branched or disconnected way, use way_chains or fit_network")
+    return chains[0] if chains else ()
 
-    The two passes keep the profile close to sampled terrain while preventing a
-    single DEM spike from becoming an impossible road slope. Endpoints remain
-    terrain anchored. This is a proposal for review, not a published edit.
-    """
-    if len(raw) != len(distances):
-        raise ValueError("profile arrays differ")
-    if not raw:
-        return []
-    out = list(raw)
-    for i in range(1, len(out)):
-        limit = max_grade * max(0.0, distances[i] - distances[i - 1])
-        out[i] = max(out[i - 1] - limit, min(out[i], out[i - 1] + limit))
-    for i in range(len(out) - 2, -1, -1):
-        limit = max_grade * max(0.0, distances[i + 1] - distances[i])
-        out[i] = max(out[i + 1] - limit, min(out[i], out[i + 1] + limit))
+
+def _bezier(a, b):
+    """Quadratic grade control polygon and exact endpoint second derivatives."""
+    d = b.distance_m - a.distance_m
+    m = 3 * (b.design_m - a.design_m) / d - a.grade - b.grade
+    return (a.grade, m, b.grade), (2 * (m - a.grade) / d, 2 * (b.grade - m) / d)
+
+
+def _envelope(graph, targets):
+    # Multi-source shortest paths compute min_j(target[j] + distance[j,i]).
+    out = dict(targets)
+    queue = []
+    for k, v in targets.items():
+        heappush(queue, (v, k))
+    while queue:
+        v, k = heappop(queue)
+        if v != out[k]:
+            continue
+        for j, cost in graph[k]:
+            if v + cost < out.get(j, float("inf")):
+                out[j] = v + cost
+                heappush(queue, (v + cost, j))
     return out
 
 
-def fit_profile(segments: Sequence[RoadSegment], way: str, terrain: Terrain,
-                max_grade: float = 0.08, spacing_m: float = 10.0) -> RoadProfile:
-    """Build a terrain-backed longitudinal profile for one OSM way."""
-    if not isfinite(max_grade) or not 0 < max_grade <= .5:
-        raise ValueError("max_grade must be in (0,.5]")
-    if not isfinite(spacing_m) or spacing_m <= 0:
-        raise ValueError("spacing_m must be positive")
-    ordered = _ordered_way_segments(tuple(segments), way)
-    if not ordered:
+def _junctions(adj, paths, grade, curvature, anchor, terrain):
+    graph = defaultdict(list)
+    for a, b, path in paths:
+        d = sum(s.length_m for s, _ in path)
+        # At a junction the baseline cubic starts/ends flat. A free isolated
+        # chain can use a straight grade, retaining its full allowable slope.
+        cap = (
+            grade * d
+            if len(adj[a]) == len(adj[b]) == 1
+            else min(grade * d / 1.5, curvature * d * d / 6)
+        )
+        graph[a].append((b, cap))
+        graph[b].append((a, cap))
+    targets = {}
+    for k in graph:
+        values = [float(terrain(*e.point[:2])) + e.point[2] for e in adj[k]]
+        if not all(map(isfinite, values)):
+            raise ValueError("non-finite junction height")
+        targets[k] = sum(values) / len(values)
+
+    def bounds(values):
+        return _envelope(graph, values), _envelope(graph, {k: -v for k, v in values.items()})
+
+    ceiling, floor_neg = bounds(targets)
+    fixed = {k: v for k, v in targets.items() if anchor and len(adj[k]) == 1}
+    hi, lo = bounds(fixed)
+    for k in hi:
+        if hi[k] + lo[k] < -1e-8:
+            raise ValueError("infeasible endpoint anchors for junction envelope")
+    return {
+        k: fixed.get(
+            k, max(-lo.get(k, float("inf")), min(hi.get(k, float("inf")), (v - floor_neg[k]) / 2))
+        )
+        for k, v in ceiling.items()
+    }
+
+
+def _curve(stations, raw, start, end, straight, grade, curvature):
+    """Diffuse DEM noise then blend with a feasible cubic using analytic bounds."""
+    length = stations[-1]
+    heights = list(raw)
+    heights[0], heights[-1] = start, end
+    # Distance-weighted Laplacian preserves an affine profile even on short rows.
+    for _ in range(6):
+        old = heights[:]
+        for i in range(1, len(old) - 1):
+            l, r = stations[i] - stations[i - 1], stations[i + 1] - stations[i]
+            heights[i] = (old[i] + (r * old[i - 1] + l * old[i + 1]) / (l + r)) * 0.5
+    proposed, base = [], []
+    slope = (end - start) / length
+    for i, x in enumerate(stations):
+        t = x / length
+        if straight:
+            h, g = start + t * (end - start), slope
+        else:
+            h, g = start + t * t * (3 - 2 * t) * (end - start), 6 * t * (1 - t) * slope
+        if i == 0 or i == len(stations) - 1:
+            h = heights[i]
+        base.append(ProfileSample(x, 0, 0, 0, h, 0, g))
+        if 0 < i < len(heights) - 1:
+            g = (heights[i + 1] - heights[i - 1]) / (stations[i + 1] - stations[i - 1])
+        proposed.append(ProfileSample(x, 0, 0, 0, heights[i], 0, g))
+    # A cubic Hermite's derivative lies in the convex hull of three controls.
+    # Its vertical curvature in station coordinates is linear per interval.
+    base = _blend(base, proposed, grade, curvature)
+    # One sharp transition must not flatten the rest of a long alignment.
+    # Local cubic bumps have zero height and tangent at both support ends.
+    # A least-squares step reduces squared error to the diffused DEM. Project
+    # each update into the same exact derivative/curvature envelope.
+    radius = (len(base) - 1) // 2
+    while radius >= 2:
+        for mid in range(radius, len(base) - 1, radius):
+            lo, hi = mid - radius, min(mid + radius, len(base) - 1)
+            delta = []
+            for i in range(lo, hi + 1):
+                sign = 1 if i <= mid else -1
+                edge = lo if i <= mid else hi
+                scale = abs(stations[mid] - stations[edge])
+                u = abs(stations[i] - stations[edge]) / scale
+                delta.append((u * u * (3 - 2 * u), sign * 6 * u * (1 - u) / scale))
+            old = base[lo : hi + 1]
+            step = sum(
+                (heights[i + lo] - a.design_m) * w for i, (a, (w, _)) in enumerate(zip(old, delta))
+            ) / sum(w * w for w, _ in delta)
+            target = [
+                replace(a, design_m=a.design_m + step * w, grade=a.grade + step * dw)
+                for a, (w, dw) in zip(old, delta)
+            ]
+            base[lo : hi + 1] = _blend(old, target, grade, curvature)
+        radius //= 2
+    return [(s.design_m, s.grade) for s in base]
+
+
+def _blend(base, proposed, grade, curvature):
+    mix = 1.0
+    for i in range(1, len(base)):
+        old = _bezier(base[i - 1], base[i])
+        new = _bezier(proposed[i - 1], proposed[i])
+        for a, b, limit in zip(old, new, (grade, curvature)):
+            for u, v in zip(a, b):
+                if abs(v) > limit and v != u:
+                    mix = max(0.0, min(mix, ((limit if v > 0 else -limit) - u) / (v - u)))
+    candidate = [
+        replace(
+            a,
+            design_m=a.design_m + mix * (b.design_m - a.design_m),
+            grade=a.grade + mix * (b.grade - a.grade),
+        )
+        for a, b in zip(base, proposed)
+    ]
+    # A feasible cubic can have a middle Bernstein control outside the
+    # admissible interval. In this case the convex-hull shortcut alone is
+    # insufficient. Recheck the true extrema and retain the feasible iterate
+    # if a local bump or cancellation at short station spacing overshoots.
+    audit = RoadProfile("", tuple(candidate), grade, ())
+    if audit.max_abs_grade > grade + 1e-10 or audit.max_abs_curvature > curvature + 1e-10:
+        return base
+    return candidate
+
+
+def _fit(segments, terrain, max_grade, spacing_m, max_curvature, anchor_ends, tolerance_m):
+    if (
+        not all(isfinite(x) and x > 0 for x in (max_grade, spacing_m, max_curvature, tolerance_m))
+        or max_grade > 0.5
+    ):
+        raise ValueError("invalid geometry limits")
+    adj, paths = _paths(segments, tolerance_m)
+    junctions = _junctions(adj, paths, max_grade, max_curvature, anchor_ends, terrain)
+    results, profiles = {}, []
+    for first, last, path in paths:
+        samples, raw, spans, records = [], [], [], []
+        offset = 0.0
+        for row, forward in path:
+            a, b = (row.start, row.end) if forward else (row.end, row.start)
+            count = max(2, ceil(row.length_m / spacing_m))
+            pts = []
+            start = max(0, len(samples) - 1)
+            for i in range(count + 1):
+                t = i / count
+                x, z, h = (a[k] * (1 - t) + b[k] * t for k in range(3))
+                y = float(terrain(x, z))
+                if not isfinite(y):
+                    raise ValueError("non-finite terrain")
+                d = row.length_m * t
+                pts.append((d, x, z, y))
+                if i or not samples:
+                    samples.append(offset + d)
+                    raw.append(y + h)
+            spans.append((*row.key, forward, start, len(samples) - 1))
+            records.append(pts)
+            offset += row.length_m
+        curve = _curve(
+            samples,
+            raw,
+            junctions[first],
+            junctions[last],
+            len(adj[first]) == len(adj[last]) == 1,
+            max_grade,
+            max_curvature,
+        )
+        combined = []
+        for (row, forward), span, pts in zip(path, spans, records):
+            part = []
+            for i, (d, x, z, y) in enumerate(pts):
+                j = span[3] + i
+                h, g = curve[j]
+                if i or not combined:
+                    combined.append(ProfileSample(samples[j], x, z, y, h, h - y, g))
+                part.append(ProfileSample(d, x, z, y, h, h - y, g))
+            if not forward:
+                part = [
+                    replace(p, distance_m=row.length_m - p.distance_m, grade=-p.grade)
+                    for p in reversed(part)
+                ]
+            results[row.key] = RoadProfile(
+                row.way, tuple(part), max_grade, (row.owner,), ((*row.key, True, 0, len(part) - 1),)
+            )
+        profiles.append(
+            RoadProfile(
+                path[0][0].way,
+                tuple(combined),
+                max_grade,
+                tuple(dict.fromkeys(s.owner for s, _ in path)),
+                tuple(spans),
+            )
+        )
+    return results, profiles
+
+
+def fit_network(
+    segments,
+    terrain,
+    max_grade=0.08,
+    spacing_m=10.0,
+    max_curvature=0.004,
+    anchor_ends=False,
+    tolerance_m=_ENDPOINT_EPS_M,
+):
+    """Fit all ways together. Results keyed by (owner,row) in original direction."""
+    return _fit(segments, terrain, max_grade, spacing_m, max_curvature, anchor_ends, tolerance_m)[0]
+
+
+def fit_profile(
+    segments,
+    way,
+    terrain,
+    max_grade=0.08,
+    spacing_m=10.0,
+    max_curvature=0.004,
+    anchor_ends=True,
+    tolerance_m=_ENDPOINT_EPS_M,
+):
+    """One simple way. Hard-anchor its open ends by default, fail on conflicts."""
+    _, profiles = _fit(
+        [s for s in segments if s.way == way],
+        terrain,
+        max_grade,
+        spacing_m,
+        max_curvature,
+        anchor_ends,
+        tolerance_m,
+    )
+    if not profiles:
         raise ValueError(f"unknown way {way}")
-    raw: list[tuple[float, float, float, float]] = []
-    distance_offset = 0.0
-    for index, segment in enumerate(ordered):
-        points = _sample_segment(segment, terrain, spacing_m)
-        if index:
-            points = points[1:]
-        raw.extend((distance_offset + d, x, z, y) for d, x, z, y in points)
-        distance_offset += segment.length_m
-    design = _constrain_grade([r[3] for r in raw], [r[0] for r in raw], max_grade)
-    samples = tuple(ProfileSample(d, x, z, terrain_y, design_y, design_y - terrain_y)
-                    for (d, x, z, terrain_y), design_y in zip(raw, design))
-    owners = tuple(dict.fromkeys(s.owner for s in ordered))
-    return RoadProfile(way, samples, max_grade, owners)
+    if len(profiles) != 1:
+        raise ValueError("branched or disconnected way, use fit_network")
+    return profiles[0]
 
 
 def continuity_report(segments: Iterable[RoadSegment], tolerance_m: float = _ENDPOINT_EPS_M) -> dict:
@@ -284,7 +595,7 @@ def continuity_report(segments: Iterable[RoadSegment], tolerance_m: float = _END
     pairs = endpoint_pairs(rows, tolerance_m)
     same_way = endpoint_pairs(rows, tolerance_m, same_way_only=True)
     cross_owner = [p for p in pairs if p[0].segment.owner != p[1].segment.owner]
-    broken = [p for p in same_way if abs(p[3]) > .05]
+    broken = [p for p in same_way if abs(p[3]) > 0.05]
     return {
         "schema": SCHEMA,
         "segmentCount": len(rows),
@@ -294,10 +605,13 @@ def continuity_report(segments: Iterable[RoadSegment], tolerance_m: float = _END
         "crossOwnerJoinCount": len(cross_owner),
         "crossOwnerVerticalResidualM": round(max((abs(p[3]) for p in cross_owner), default=0.0), 4),
         "sameWayVerticalBreaks": [
-            {"way": p[0].segment.way,
-             "a": [p[0].segment.owner, p[0].segment.row, "start" if p[0].at_start else "end"],
-             "b": [p[1].segment.owner, p[1].segment.row, "start" if p[1].at_start else "end"],
-             "horizontalM": round(p[2], 4), "verticalM": round(p[3], 4)}
+            {
+                "way": p[0].segment.way,
+                "a": [p[0].segment.owner, p[0].segment.row, "start" if p[0].at_start else "end"],
+                "b": [p[1].segment.owner, p[1].segment.row, "start" if p[1].at_start else "end"],
+                "horizontalM": round(p[2], 4),
+                "verticalM": round(p[3], 4),
+            }
             for p in broken
         ],
         "edgeSegments": sum(s.crosses_owner_edge for s in rows),
@@ -308,61 +622,78 @@ def continuity_report(segments: Iterable[RoadSegment], tolerance_m: float = _END
 def _fnv1a(values: Sequence[int]) -> int:
     """Match the native worker's 32-bit row identity hash."""
     value = 2166136261
-    value = ((value ^ len(values)) * 16777619) & 0xffffffff
+    value = ((value ^ len(values)) * 16777619) & 0xFFFFFFFF
     for number in values:
-        value = ((value ^ int(number)) * 16777619) & 0xffffffff
+        value = ((value ^ int(number)) * 16777619) & 0xFFFFFFFF
     return value
 
 
-def _nearest_sample(profile: RoadProfile, point: Point3) -> ProfileSample:
-    if not profile.samples:
-        raise ValueError(f"profile has no samples for {profile.way}")
-    return min(profile.samples, key=lambda sample: hypot(sample.x - point[0], sample.z - point[1]))
+def build_profile_sidecars(
+    segments: Sequence[RoadSegment],
+    profiles: Mapping,
+    raw_rows: Mapping[tuple[str, int], Sequence[int]],
+    max_snap_m: float = 2.0,
+) -> dict[str, dict]:
+    """Preview two-vertex offsets for the full-elevation 8815 branch.
 
-
-def build_profile_sidecars(segments: Sequence[RoadSegment], profiles: Mapping[str, RoadProfile],
-                           raw_rows: Mapping[tuple[str, int], Sequence[int]],
-                           max_snap_m: float = 2.0) -> dict[str, dict]:
-    """Encode a reviewed profile proposal using the native road-fix height field.
-
-    ``n`` is the existing native sidecar operation that writes per-vertex road
-    height offsets into ``tile.r``. Values are decimetres relative to the DEM,
-    because the worker's ``terrainRoadSurface(x,z,offset)`` adds the value to
-    ``terrain.heightAt``. The output is deliberately marked ``proposal`` and is
-    not mounted by Genesis automatically.
+    Worker function Z2 reads wire field y into local variable n. A legacy
+    research alias n is retained for old callers only. The intermediate
+    design heights and tangents are not representable in this wire format.
     """
     if not isfinite(max_snap_m) or max_snap_m <= 0:
         raise ValueError("max_snap_m must be positive")
-    by_owner: dict[str, list[int]] = {}
-    rows_by_owner = {s.owner: s for s in segments}
-    for segment in segments:
-        profile = profiles.get(segment.way)
-        if profile is None:
-            raise ValueError(f"missing profile for {segment.way}")
-        raw = raw_rows.get((segment.owner, segment.row))
-        if raw is None or len(raw) < 9 or (len(raw) - 3) % 3:
-            raise ValueError(f"missing raw row for {segment.owner}:{segment.row}")
-        offsets: list[int] = []
-        for index in range(3, len(raw), 3):
-            point = (segment.start[0] if index == 3 else segment.end[0],
-                     segment.start[1] if index == 3 else segment.end[1], 0.0)
-            sample = _nearest_sample(profile, point)
-            distance = hypot(sample.x - point[0], sample.z - point[1])
-            if distance > max_snap_m:
-                raise ValueError(f"profile snap {distance:.3f}m exceeds limit for {segment.owner}:{segment.row}")
-            # Store the offset from DEM, not an absolute world height.
-            offsets.append(int(round((sample.design_m - sample.terrain_m) * 10.0)))
-        by_owner.setdefault(segment.owner, []).extend(
-            [segment.row, _fnv1a(list(raw)), len(offsets), *offsets])
     result = {}
-    for owner, n in sorted(by_owner.items()):
-        result[owner] = {
-            "v": 1,
-            "tile": owner,
-            "proposal": True,
-            "schema": SCHEMA,
-            "n": n,
-        }
+    seen = set()
+    for s in sorted(segments, key=lambda r: r.key):
+        if s.key in seen:
+            raise ValueError(f"duplicate road row {s.key}")
+        seen.add(s.key)
+        p = profiles.get(s.key, profiles.get(s.way))
+        if p is None or p.way != s.way:
+            raise ValueError(f"missing profile for {s.key}")
+        spans = [(at, begin, end) for owner, row, at, begin, end in p.spans if (owner, row) == s.key]
+        if len(spans) != 1:
+            raise ValueError(f"missing or ambiguous profile span {s.key}")
+        forward, begin, end = spans[0]
+        samples = p.samples[begin : end + 1]
+        if not forward:
+            samples = samples[::-1]
+        raw = raw_rows.get(s.key)
+        # Never reuse the endpoint for an interior vertex of a polyline.
+        if raw is None or len(raw) != 9:
+            raise ValueError(f"expected two native vertices for {s.key}")
+        check = load_segments({"ix": s.tile[0], "iz": s.tile[1], "r": [raw]}, {"ri": [s.way]})[0]
+        if replace(check, row=s.row, structure=s.structure, layer=s.layer) != s:
+            raise ValueError(f"source row changed {s.key}")
+        for q, pt in zip((samples[0], samples[-1]), (s.start, s.end)):
+            if hypot(q.x - pt[0], q.z - pt[1]) > max_snap_m:
+                raise ValueError(f"profile endpoint mismatch {s.key}")
+        offsets = [round(q.cut_fill_m * 10) for q in (samples[0], samples[-1])]
+        wire = result.setdefault(
+            s.owner,
+            {
+                "v": 1,
+                "tile": s.owner,
+                "proposal": True,
+                "schema": SCHEMA,
+                "y": [],
+                "loss": {
+                    "interiorSamples": 0,
+                    "maxOffsetErrorM": 0.0,
+                    "unresolvedStructures": 0,
+                    "containsTangents": False,
+                },
+            },
+        )
+        wire["y"].extend([s.row, _fnv1a(raw), 2, *offsets])
+        wire["n"] = wire["y"]  # legacy research reports only, ignored by Worker
+        loss = wire["loss"]
+        loss["interiorSamples"] += len(samples) - 2
+        loss["unresolvedStructures"] += int(s.structure != "ground")
+        for q in samples:
+            t = abs(q.distance_m - samples[0].distance_m) / s.length_m
+            error = abs(q.cut_fill_m - (offsets[0] * (1 - t) + offsets[1] * t) / 10)
+            loss["maxOffsetErrorM"] = max(loss["maxOffsetErrorM"], error)
     return result
 
 
@@ -371,17 +702,20 @@ def profile_report(segments: Sequence[RoadSegment], profiles: Mapping[str, RoadP
     rows = []
     for way in sorted(profiles):
         profile = profiles[way]
-        rows.append({
-            "way": way,
-            "owners": list(profile.source_owners),
-            "samples": len(profile.samples),
-            "maxAbsGrade": round(profile.max_abs_grade, 6),
-            "maxCutM": round(profile.max_cut_m, 3),
-            "maxFillM": round(profile.max_fill_m, 3),
-        })
+        rows.append(
+            {
+                "way": profile.way,
+                "owners": list(profile.source_owners),
+                "samples": len(profile.samples),
+                "maxAbsGrade": round(profile.max_abs_grade, 6),
+                "maxAbsCurvaturePerM": round(profile.max_abs_curvature, 8),
+                "maxCutM": round(profile.max_cut_m, 3),
+                "maxFillM": round(profile.max_fill_m, 3),
+            }
+        )
     return {
         "schema": SCHEMA,
-        "wayCount": len(rows),
+        "wayCount": len({p.way for p in profiles.values()}),
         "segmentCount": len(segments),
         "profiles": rows,
         "mutated": False,

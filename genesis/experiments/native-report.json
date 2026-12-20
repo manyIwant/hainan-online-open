@@ -1,0 +1,85 @@
+{
+  "scope": "native 8815 three pilot tiles only",
+  "method": "raw road endpoint offsets plus bilinear terrain, no worker mesh sampling",
+  "regions": {
+    "fucheng": {
+      "owner": "-4_3",
+      "rows": 59,
+      "ways": 16,
+      "raw_endpoint_offsets_m": {
+        "0.0": 118
+      },
+      "selected": {
+        "way": "osm:w1236221935",
+        "row": 4,
+        "length_m": 186.36719131864413,
+        "width_m": 3.4
+      },
+      "selected_dem_minus_assumed_surface": {
+        "min_m": -0.238727434806286,
+        "max_m": 0.22516159463226515
+      },
+      "terrain_model": "native raster, offsets are encoded elevations; bridge clearance and exact worker mesh unknown"
+    },
+    "haidian": {
+      "owner": "-6_-4",
+      "rows": 293,
+      "ways": 96,
+      "raw_endpoint_offsets_m": {
+        "0.0": 586
+      },
+      "selected": {
+        "way": "osm:w215213979",
+        "row": 201,
+        "length_m": 197.3900960028134,
+        "width_m": 3.4
+      },
+      "selected_dem_minus_assumed_surface": {
+        "min_m": -4.4175312117644694e-05,
+        "max_m": 0.0027468148925855473
+      },
+      "terrain_model": "native raster, offsets are encoded elevations; bridge clearance and exact worker mesh unknown"
+    },
+    "century": {
+      "owner": "-8_-3",
+      "rows": 297,
+      "ways": 78,
+      "raw_endpoint_offsets_m": {
+        "0.0": 594
+      },
+      "selected": {
+        "way": "osm:w1166044658",
+        "row": 67,
+        "length_m": 195.70206948318165,
+        "width_m": 3.4
+      },
+      "selected_dem_minus_assumed_surface": {
+        "min_m": -0.01095867474029788,
+        "max_m": 0.03221816107287889
+      },
+      "terrain_model": "native raster, offsets are encoded elevations; bridge clearance and exact worker mesh unknown"
+    }
+  },
+  "native_endpoint_continuity": {
+    "schema": "hainan.road-geometry.v1",
+    "segmentCount": 7479,
+    "wayCount": 1522,
+    "endpointJoinCount": 7670,
+    "sameWayJoinCount": 5993,
+    "crossOwnerJoinCount": 267,
+    "crossOwnerVerticalResidualM": 0.0,
+    "sameWayVerticalBreaks": [],
+    "edgeSegments": 15,
+    "mutated": false,
+    "scope": "pilot tiles and indexed neighbors, raw offsets only, zeros are not measured seam clearance"
+  },
+  "missing_evidence": [
+    "before/after native screenshots",
+    "native worker A/B",
+    "walking and driving video",
+    "real road mesh intersections",
+    "grass intrusion",
+    "real physical collision",
+    "terrain-road authority integration"
+  ]
+}
