@@ -1,0 +1,12 @@
+# Node dependencies & temporary build caches
+tools/node_modules/
+tools/package-lock.json
+shared/eco_tex/_tmp/
+**/__pycache__/
+*.pyc
+*.blend1
+*.blend2
+.DS_Store
+
+# Raw uncompressed intermediate GLBs (keep optimized LOD0/1/2 + env in git)
+**/glb/*_raw.glb

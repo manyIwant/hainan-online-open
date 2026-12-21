@@ -1,0 +1,2017 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "assets": [
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/bridge/source/century-bridge-materials.blend",
+      "kind": "blend",
+      "size_kb": 6122.6,
+      "objects": 40,
+      "verts_raw": 155620,
+      "verts_welded": 75439,
+      "weld_savings_pct": 51.5,
+      "faces": 101324,
+      "tris": 101324,
+      "dims_m": [
+        111.84,
+        2312.59,
+        110.66
+      ],
+      "bbox_min": [
+        -19.63,
+        -1344.62,
+        -3.0
+      ],
+      "bbox_max": [
+        92.21,
+        967.97,
+        107.66
+      ],
+      "uv_meshes": 9,
+      "uv_total": 40,
+      "non_manifold_before_weld": 155620,
+      "non_manifold_after_weld": 49424,
+      "zero_area_faces": 0,
+      "materials_count": 22,
+      "images_count": 8,
+      "images_sample": [
+        {
+          "name": "asphalt_track_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_orm_r92",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r78",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r80",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r88",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_bridge",
+      "name": "century-bridge-materials.blend"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/bridge/game/century-bridge-far.glb",
+      "kind": "glb",
+      "size_kb": 1195.2,
+      "objects": 22,
+      "verts_raw": 32458,
+      "verts_welded": 13630,
+      "weld_savings_pct": 58.0,
+      "faces": 17874,
+      "tris": 17874,
+      "dims_m": [
+        111.68,
+        2312.63,
+        109.9
+      ],
+      "bbox_min": [
+        -19.63,
+        -1344.65,
+        -3.0
+      ],
+      "bbox_max": [
+        92.05,
+        967.97,
+        106.9
+      ],
+      "uv_meshes": 8,
+      "uv_total": 22,
+      "non_manifold_before_weld": 32458,
+      "non_manifold_after_weld": 7255,
+      "zero_area_faces": 0,
+      "materials_count": 14,
+      "images_count": 8,
+      "images_sample": [
+        {
+          "name": "asphalt_track_albedo_grain",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_nor_gl",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_orm_r92",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_albedo_grain",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_nor_gl",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r78",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r80",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r88",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_bridge",
+      "name": "century-bridge-far.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/bridge/game/century-bridge.glb",
+      "kind": "glb",
+      "size_kb": 8533.0,
+      "objects": 40,
+      "verts_raw": 155620,
+      "verts_welded": 75439,
+      "weld_savings_pct": 51.5,
+      "faces": 101324,
+      "tris": 101324,
+      "dims_m": [
+        111.84,
+        2312.59,
+        110.66
+      ],
+      "bbox_min": [
+        -19.63,
+        -1344.62,
+        -3.0
+      ],
+      "bbox_max": [
+        92.21,
+        967.97,
+        107.66
+      ],
+      "uv_meshes": 9,
+      "uv_total": 40,
+      "non_manifold_before_weld": 155620,
+      "non_manifold_after_weld": 49424,
+      "zero_area_faces": 0,
+      "materials_count": 22,
+      "images_count": 8,
+      "images_sample": [
+        {
+          "name": "asphalt_track_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_orm_r92",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r78",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r80",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_orm_r88",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_bridge",
+      "name": "century-bridge.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/clock/source/clock-materials.blend",
+      "kind": "blend",
+      "size_kb": 3429.4,
+      "objects": 37,
+      "verts_raw": 32420,
+      "verts_welded": 14181,
+      "weld_savings_pct": 56.3,
+      "faces": 17906,
+      "tris": 17906,
+      "dims_m": [
+        20.84,
+        17.84,
+        27.29
+      ],
+      "bbox_min": [
+        -11.29,
+        -8.22,
+        0.01
+      ],
+      "bbox_max": [
+        9.55,
+        9.62,
+        27.3
+      ],
+      "uv_meshes": 37,
+      "uv_total": 37,
+      "non_manifold_before_weld": 32420,
+      "non_manifold_after_weld": 6484,
+      "zero_area_faces": 0,
+      "materials_count": 30,
+      "images_count": 9,
+      "images_sample": [
+        {
+          "name": "facing-brick",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "gold-dial",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c100",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c55",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c80",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_orm",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "red_brick_tile_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_clock",
+      "name": "clock-materials.blend"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/clock/game/clock-lod2.glb",
+      "kind": "glb",
+      "size_kb": 893.1,
+      "objects": 35,
+      "verts_raw": 10264,
+      "verts_welded": 4741,
+      "weld_savings_pct": 53.8,
+      "faces": 5636,
+      "tris": 5636,
+      "dims_m": [
+        20.84,
+        17.84,
+        27.29
+      ],
+      "bbox_min": [
+        -11.29,
+        -8.22,
+        0.01
+      ],
+      "bbox_max": [
+        9.55,
+        9.62,
+        27.3
+      ],
+      "uv_meshes": 35,
+      "uv_total": 35,
+      "non_manifold_before_weld": 10264,
+      "non_manifold_after_weld": 2360,
+      "zero_area_faces": 0,
+      "materials_count": 28,
+      "images_count": 9,
+      "images_sample": [
+        {
+          "name": "facing-brick",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "gold-dial",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c100",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c55",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c80",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_nor_gl",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_orm",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "red_brick_tile_nor_gl",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_clock",
+      "name": "clock-lod2.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/clock/game/clock.glb",
+      "kind": "glb",
+      "size_kb": 4013.6,
+      "objects": 37,
+      "verts_raw": 32420,
+      "verts_welded": 14181,
+      "weld_savings_pct": 56.3,
+      "faces": 17906,
+      "tris": 17906,
+      "dims_m": [
+        20.84,
+        17.84,
+        27.29
+      ],
+      "bbox_min": [
+        -11.29,
+        -8.22,
+        0.01
+      ],
+      "bbox_max": [
+        9.55,
+        9.62,
+        27.3
+      ],
+      "uv_meshes": 37,
+      "uv_total": 37,
+      "non_manifold_before_weld": 32420,
+      "non_manifold_after_weld": 6484,
+      "zero_area_faces": 0,
+      "materials_count": 30,
+      "images_count": 9,
+      "images_sample": [
+        {
+          "name": "facing-brick",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "gold-dial",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c100",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c55",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_albedo_grain_c80",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "granite_tile_03_orm",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "red_brick_tile_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_clock",
+      "name": "clock.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/sky/source/sky-mountain-materials.blend",
+      "kind": "blend",
+      "size_kb": 3875.6,
+      "objects": 19,
+      "verts_raw": 174120,
+      "verts_welded": 64149,
+      "weld_savings_pct": 63.2,
+      "faces": 88424,
+      "tris": 88424,
+      "dims_m": [
+        194.51,
+        185.81,
+        9.3
+      ],
+      "bbox_min": [
+        -112.5,
+        -105.84,
+        -0.26
+      ],
+      "bbox_max": [
+        82.01,
+        79.97,
+        9.04
+      ],
+      "uv_meshes": 3,
+      "uv_total": 19,
+      "non_manifold_before_weld": 174120,
+      "non_manifold_after_weld": 24794,
+      "zero_area_faces": 0,
+      "materials_count": 31,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "concrete_wall_009_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "concrete_wall_009_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "concrete_wall_009_orm",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_orm",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_sky",
+      "name": "sky-mountain-materials.blend"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/sky/game/sky-mountain-lod0.glb",
+      "kind": "glb",
+      "size_kb": 6147.5,
+      "objects": 19,
+      "verts_raw": 174120,
+      "verts_welded": 64149,
+      "weld_savings_pct": 63.2,
+      "faces": 88424,
+      "tris": 88424,
+      "dims_m": [
+        194.51,
+        185.81,
+        9.3
+      ],
+      "bbox_min": [
+        -112.5,
+        -105.84,
+        -0.26
+      ],
+      "bbox_max": [
+        82.01,
+        79.97,
+        9.04
+      ],
+      "uv_meshes": 3,
+      "uv_total": 19,
+      "non_manifold_before_weld": 174120,
+      "non_manifold_after_weld": 24794,
+      "zero_area_faces": 0,
+      "materials_count": 31,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "concrete_wall_009_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "concrete_wall_009_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "concrete_wall_009_orm",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_albedo_grain",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_nor_gl",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_orm",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_sky",
+      "name": "sky-mountain-lod0.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/project-icons-claude/materials/applied/sky/game/sky-mountain-lod2.glb",
+      "kind": "glb",
+      "size_kb": 1092.1,
+      "objects": 15,
+      "verts_raw": 36306,
+      "verts_welded": 13152,
+      "weld_savings_pct": 63.8,
+      "faces": 18614,
+      "tris": 18614,
+      "dims_m": [
+        194.48,
+        185.81,
+        9.28
+      ],
+      "bbox_min": [
+        -112.5,
+        -105.84,
+        -0.24
+      ],
+      "bbox_max": [
+        81.98,
+        79.97,
+        9.04
+      ],
+      "uv_meshes": 2,
+      "uv_total": 15,
+      "non_manifold_before_weld": 36306,
+      "non_manifold_after_weld": 5042,
+      "zero_area_faces": 0,
+      "materials_count": 27,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "concrete_wall_009_albedo_grain",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "concrete_wall_009_nor_gl",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "concrete_wall_009_orm",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_albedo_grain",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_nor_gl",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "smooth_concrete_floor_orm",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        }
+      ],
+      "group": "icons_applied_sky",
+      "name": "sky-mountain-lod2.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/bridge/century-bridge-far.glb",
+      "kind": "glb",
+      "size_kb": 1038.5,
+      "objects": 22,
+      "verts_raw": 31754,
+      "verts_welded": 12926,
+      "weld_savings_pct": 59.3,
+      "faces": 17170,
+      "tris": 17170,
+      "dims_m": [
+        111.68,
+        2312.63,
+        109.9
+      ],
+      "bbox_min": [
+        -19.63,
+        -1344.65,
+        -3.0
+      ],
+      "bbox_max": [
+        92.05,
+        967.97,
+        106.9
+      ],
+      "uv_meshes": 8,
+      "uv_total": 22,
+      "non_manifold_before_weld": 31754,
+      "non_manifold_after_weld": 6551,
+      "zero_area_faces": 0,
+      "materials_count": 14,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "asphalt_track_albedo",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_nor_gl_microdetail",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_roughnessMetallic",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_albedo",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_nor_gl_microdetail",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_roughnessMetallic",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        }
+      ],
+      "group": "8815_bundle_bridge",
+      "name": "century-bridge-far.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/bridge/century-bridge.glb",
+      "kind": "glb",
+      "size_kb": 5753.5,
+      "objects": 40,
+      "verts_raw": 155620,
+      "verts_welded": 75439,
+      "weld_savings_pct": 51.5,
+      "faces": 101324,
+      "tris": 101324,
+      "dims_m": [
+        111.84,
+        2312.59,
+        110.66
+      ],
+      "bbox_min": [
+        -19.63,
+        -1344.62,
+        -3.0
+      ],
+      "bbox_max": [
+        92.21,
+        967.97,
+        107.66
+      ],
+      "uv_meshes": 9,
+      "uv_total": 40,
+      "non_manifold_before_weld": 155620,
+      "non_manifold_after_weld": 49424,
+      "zero_area_faces": 0,
+      "materials_count": 22,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "asphalt_track_albedo",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_nor_gl_microdetail",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_roughnessMetallic",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_albedo",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_nor_gl_microdetail",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_roughnessMetallic",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        }
+      ],
+      "group": "8815_bundle_bridge",
+      "name": "century-bridge.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/bridge/context-near.glb",
+      "kind": "glb",
+      "size_kb": 62.9,
+      "objects": 1,
+      "verts_raw": 2595,
+      "verts_welded": 658,
+      "weld_savings_pct": 74.6,
+      "faces": 865,
+      "tris": 865,
+      "dims_m": [
+        663.64,
+        1244.72,
+        4.4
+      ],
+      "bbox_min": [
+        -734.61,
+        -644.49,
+        -1.08
+      ],
+      "bbox_max": [
+        -70.97,
+        600.22,
+        3.32
+      ],
+      "uv_meshes": 0,
+      "uv_total": 1,
+      "non_manifold_before_weld": 2595,
+      "non_manifold_after_weld": 481,
+      "zero_area_faces": 0,
+      "materials_count": 3,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "8815_bundle_bridge",
+      "name": "context-near.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/clock/clock-lod2.glb",
+      "kind": "glb",
+      "size_kb": 990.4,
+      "objects": 35,
+      "verts_raw": 10264,
+      "verts_welded": 4741,
+      "weld_savings_pct": 53.8,
+      "faces": 5636,
+      "tris": 5636,
+      "dims_m": [
+        20.84,
+        17.84,
+        27.29
+      ],
+      "bbox_min": [
+        -11.29,
+        -8.22,
+        0.01
+      ],
+      "bbox_max": [
+        9.55,
+        9.62,
+        27.3
+      ],
+      "uv_meshes": 35,
+      "uv_total": 35,
+      "non_manifold_before_weld": 10264,
+      "non_manifold_after_weld": 2360,
+      "zero_area_faces": 0,
+      "materials_count": 28,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "facing-brick",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "gold-dial",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-brick-MicroRoughness",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-brick-Normal",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-stone-MicroRoughness",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-stone-Normal",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        }
+      ],
+      "group": "8815_bundle_clock",
+      "name": "clock-lod2.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/clock/clock.glb",
+      "kind": "glb",
+      "size_kb": 1747.9,
+      "objects": 37,
+      "verts_raw": 32420,
+      "verts_welded": 14181,
+      "weld_savings_pct": 56.3,
+      "faces": 17906,
+      "tris": 17906,
+      "dims_m": [
+        20.84,
+        17.84,
+        27.29
+      ],
+      "bbox_min": [
+        -11.29,
+        -8.22,
+        0.01
+      ],
+      "bbox_max": [
+        9.55,
+        9.62,
+        27.3
+      ],
+      "uv_meshes": 37,
+      "uv_total": 37,
+      "non_manifold_before_weld": 32420,
+      "non_manifold_after_weld": 6484,
+      "zero_area_faces": 0,
+      "materials_count": 30,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "facing-brick",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "gold-dial",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-brick-MicroRoughness",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-brick-Normal",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-stone-MicroRoughness",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "R4-CC0-stone-Normal",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        }
+      ],
+      "group": "8815_bundle_clock",
+      "name": "clock.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/clock/context-near.glb",
+      "kind": "glb",
+      "size_kb": 563.4,
+      "objects": 1,
+      "verts_raw": 19188,
+      "verts_welded": 13284,
+      "weld_savings_pct": 30.8,
+      "faces": 6396,
+      "tris": 6396,
+      "dims_m": [
+        55.15,
+        8.11,
+        6.35
+      ],
+      "bbox_min": [
+        -32.39,
+        -63.76,
+        -2.99
+      ],
+      "bbox_max": [
+        22.76,
+        -55.65,
+        3.36
+      ],
+      "uv_meshes": 0,
+      "uv_total": 1,
+      "non_manifold_before_weld": 19188,
+      "non_manifold_after_weld": 13284,
+      "zero_area_faces": 0,
+      "materials_count": 1,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "8815_bundle_clock",
+      "name": "context-near.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/sky/context-far.glb",
+      "kind": "glb",
+      "size_kb": 51.0,
+      "objects": 1,
+      "verts_raw": 1622,
+      "verts_welded": 1622,
+      "weld_savings_pct": 0.0,
+      "faces": 2015,
+      "tris": 2015,
+      "dims_m": [
+        613.59,
+        389.4,
+        2.54
+      ],
+      "bbox_min": [
+        -201.59,
+        -233.4,
+        -0.15
+      ],
+      "bbox_max": [
+        412.0,
+        156.0,
+        2.39
+      ],
+      "uv_meshes": 0,
+      "uv_total": 1,
+      "non_manifold_before_weld": 1289,
+      "non_manifold_after_weld": 1289,
+      "zero_area_faces": 0,
+      "materials_count": 1,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "8815_bundle_sky",
+      "name": "context-far.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/sky/context-near.glb",
+      "kind": "glb",
+      "size_kb": 114.2,
+      "objects": 1,
+      "verts_raw": 2529,
+      "verts_welded": 2529,
+      "weld_savings_pct": 0.0,
+      "faces": 3723,
+      "tris": 3723,
+      "dims_m": [
+        613.59,
+        389.4,
+        2.54
+      ],
+      "bbox_min": [
+        -201.59,
+        -233.4,
+        -0.15
+      ],
+      "bbox_max": [
+        412.0,
+        156.0,
+        2.39
+      ],
+      "uv_meshes": 1,
+      "uv_total": 1,
+      "non_manifold_before_weld": 1353,
+      "non_manifold_after_weld": 1353,
+      "zero_area_faces": 0,
+      "materials_count": 1,
+      "images_count": 1,
+      "images_sample": [
+        {
+          "name": "Image_0",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        }
+      ],
+      "group": "8815_bundle_sky",
+      "name": "context-near.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/sky/sky-mountain-lod0.glb",
+      "kind": "glb",
+      "size_kb": 4842.2,
+      "objects": 19,
+      "verts_raw": 158956,
+      "verts_welded": 59453,
+      "weld_savings_pct": 62.6,
+      "faces": 81008,
+      "tris": 81008,
+      "dims_m": [
+        194.51,
+        185.81,
+        9.3
+      ],
+      "bbox_min": [
+        -112.5,
+        -105.84,
+        -0.26
+      ],
+      "bbox_max": [
+        82.01,
+        79.97,
+        9.04
+      ],
+      "uv_meshes": 3,
+      "uv_total": 19,
+      "non_manifold_before_weld": 158956,
+      "non_manifold_after_weld": 24002,
+      "zero_area_faces": 0,
+      "materials_count": 30,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "base_floor",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "base_shell",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "normal_floor",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "normal_shell",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "orm_floor",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "orm_shell",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        }
+      ],
+      "group": "8815_bundle_sky",
+      "name": "sky-mountain-lod0.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/bundle/sky/sky-mountain-lod2.glb",
+      "kind": "glb",
+      "size_kb": 876.2,
+      "objects": 15,
+      "verts_raw": 32136,
+      "verts_welded": 11949,
+      "weld_savings_pct": 62.8,
+      "faces": 16646,
+      "tris": 16646,
+      "dims_m": [
+        194.48,
+        185.81,
+        9.28
+      ],
+      "bbox_min": [
+        -112.5,
+        -105.84,
+        -0.24
+      ],
+      "bbox_max": [
+        81.98,
+        79.97,
+        9.04
+      ],
+      "uv_meshes": 0,
+      "uv_total": 15,
+      "non_manifold_before_weld": 32136,
+      "non_manifold_after_weld": 4868,
+      "zero_area_faces": 0,
+      "materials_count": 25,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "8815_bundle_sky",
+      "name": "sky-mountain-lod2.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m01_ebike/m01_ebike_lod1.glb",
+      "kind": "glb",
+      "size_kb": 329.8,
+      "objects": 14,
+      "verts_raw": 9133,
+      "verts_welded": 7239,
+      "weld_savings_pct": 20.7,
+      "faces": 12168,
+      "tris": 12168,
+      "dims_m": [
+        0.65,
+        1.77,
+        1.17
+      ],
+      "bbox_min": [
+        -0.35,
+        -0.91,
+        -0.0
+      ],
+      "bbox_max": [
+        0.31,
+        0.86,
+        1.17
+      ],
+      "uv_meshes": 1,
+      "uv_total": 14,
+      "non_manifold_before_weld": 5500,
+      "non_manifold_after_weld": 1706,
+      "zero_area_faces": 0,
+      "materials_count": 23,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m01_ebike",
+      "name": "m01_ebike_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m02_scooter/m02_scooter_lod1.glb",
+      "kind": "glb",
+      "size_kb": 385.6,
+      "objects": 11,
+      "verts_raw": 10783,
+      "verts_welded": 8607,
+      "weld_savings_pct": 20.2,
+      "faces": 15132,
+      "tris": 15132,
+      "dims_m": [
+        0.73,
+        1.96,
+        1.18
+      ],
+      "bbox_min": [
+        -0.37,
+        -0.99,
+        -0.0
+      ],
+      "bbox_max": [
+        0.36,
+        0.96,
+        1.18
+      ],
+      "uv_meshes": 2,
+      "uv_total": 11,
+      "non_manifold_before_weld": 5812,
+      "non_manifold_after_weld": 1482,
+      "zero_area_faces": 0,
+      "materials_count": 27,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m02_scooter",
+      "name": "m02_scooter_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m03_rickshaw/m03_rickshaw_lod1.glb",
+      "kind": "glb",
+      "size_kb": 412.2,
+      "objects": 14,
+      "verts_raw": 11154,
+      "verts_welded": 9468,
+      "weld_savings_pct": 15.1,
+      "faces": 16345,
+      "tris": 16345,
+      "dims_m": [
+        1.59,
+        2.22,
+        1.74
+      ],
+      "bbox_min": [
+        -0.78,
+        -1.19,
+        0.0
+      ],
+      "bbox_max": [
+        0.82,
+        1.03,
+        1.74
+      ],
+      "uv_meshes": 2,
+      "uv_total": 14,
+      "non_manifold_before_weld": 5485,
+      "non_manifold_after_weld": 1973,
+      "zero_area_faces": 0,
+      "materials_count": 28,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m03_rickshaw",
+      "name": "m03_rickshaw_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m04_cargo/m04_cargo_lod1.glb",
+      "kind": "glb",
+      "size_kb": 431.3,
+      "objects": 12,
+      "verts_raw": 11936,
+      "verts_welded": 9131,
+      "weld_savings_pct": 23.5,
+      "faces": 15645,
+      "tris": 15645,
+      "dims_m": [
+        1.33,
+        3.29,
+        1.89
+      ],
+      "bbox_min": [
+        -0.67,
+        -1.9,
+        0.0
+      ],
+      "bbox_max": [
+        0.67,
+        1.39,
+        1.89
+      ],
+      "uv_meshes": 2,
+      "uv_total": 12,
+      "non_manifold_before_weld": 6989,
+      "non_manifold_after_weld": 1753,
+      "zero_area_faces": 0,
+      "materials_count": 28,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m04_cargo",
+      "name": "m04_cargo_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m05_micro/m05_micro_lod1.glb",
+      "kind": "glb",
+      "size_kb": 763.6,
+      "objects": 80,
+      "verts_raw": 22337,
+      "verts_welded": 16709,
+      "weld_savings_pct": 25.2,
+      "faces": 29956,
+      "tris": 29956,
+      "dims_m": [
+        1.73,
+        3.13,
+        1.6
+      ],
+      "bbox_min": [
+        -0.87,
+        -1.56,
+        0.0
+      ],
+      "bbox_max": [
+        0.87,
+        1.57,
+        1.6
+      ],
+      "uv_meshes": 3,
+      "uv_total": 80,
+      "non_manifold_before_weld": 12020,
+      "non_manifold_after_weld": 2832,
+      "zero_area_faces": 0,
+      "materials_count": 36,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m05_micro",
+      "name": "m05_micro_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m06_sedan/m06_sedan_lod1.glb",
+      "kind": "glb",
+      "size_kb": 817.1,
+      "objects": 100,
+      "verts_raw": 24011,
+      "verts_welded": 17500,
+      "weld_savings_pct": 27.1,
+      "faces": 31301,
+      "tris": 31301,
+      "dims_m": [
+        2.13,
+        4.72,
+        1.47
+      ],
+      "bbox_min": [
+        -1.07,
+        -2.36,
+        0.0
+      ],
+      "bbox_max": [
+        1.06,
+        2.36,
+        1.47
+      ],
+      "uv_meshes": 3,
+      "uv_total": 100,
+      "non_manifold_before_weld": 13417,
+      "non_manifold_after_weld": 2851,
+      "zero_area_faces": 1,
+      "materials_count": 36,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m06_sedan",
+      "name": "m06_sedan_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m07_taxi/m07_taxi_lod1.glb",
+      "kind": "glb",
+      "size_kb": 927.1,
+      "objects": 109,
+      "verts_raw": 26981,
+      "verts_welded": 19692,
+      "weld_savings_pct": 27.0,
+      "faces": 34071,
+      "tris": 34071,
+      "dims_m": [
+        2.13,
+        4.72,
+        1.64
+      ],
+      "bbox_min": [
+        -1.07,
+        -2.36,
+        0.0
+      ],
+      "bbox_max": [
+        1.06,
+        2.36,
+        1.64
+      ],
+      "uv_meshes": 9,
+      "uv_total": 109,
+      "non_manifold_before_weld": 16243,
+      "non_manifold_after_weld": 4551,
+      "zero_area_faces": 0,
+      "materials_count": 39,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m07_taxi",
+      "name": "m07_taxi_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m08_suv/m08_suv_lod1.glb",
+      "kind": "glb",
+      "size_kb": 884.2,
+      "objects": 110,
+      "verts_raw": 25862,
+      "verts_welded": 18991,
+      "weld_savings_pct": 26.6,
+      "faces": 34211,
+      "tris": 34211,
+      "dims_m": [
+        2.24,
+        4.78,
+        1.75
+      ],
+      "bbox_min": [
+        -1.12,
+        -2.39,
+        0.0
+      ],
+      "bbox_max": [
+        1.12,
+        2.4,
+        1.75
+      ],
+      "uv_meshes": 3,
+      "uv_total": 110,
+      "non_manifold_before_weld": 14533,
+      "non_manifold_after_weld": 2987,
+      "zero_area_faces": 0,
+      "materials_count": 36,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m08_suv",
+      "name": "m08_suv_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m09_mpv/m09_mpv_lod1.glb",
+      "kind": "glb",
+      "size_kb": 837.7,
+      "objects": 127,
+      "verts_raw": 24230,
+      "verts_welded": 19365,
+      "weld_savings_pct": 20.1,
+      "faces": 34775,
+      "tris": 34775,
+      "dims_m": [
+        2.14,
+        4.85,
+        1.81
+      ],
+      "bbox_min": [
+        -1.07,
+        -2.43,
+        0.0
+      ],
+      "bbox_max": [
+        1.07,
+        2.42,
+        1.81
+      ],
+      "uv_meshes": 3,
+      "uv_total": 127,
+      "non_manifold_before_weld": 11687,
+      "non_manifold_after_weld": 3269,
+      "zero_area_faces": 0,
+      "materials_count": 35,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m09_mpv",
+      "name": "m09_mpv_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m10_sports/m10_sports_lod1.glb",
+      "kind": "glb",
+      "size_kb": 767.4,
+      "objects": 118,
+      "verts_raw": 21484,
+      "verts_welded": 17163,
+      "weld_savings_pct": 20.1,
+      "faces": 30864,
+      "tris": 30864,
+      "dims_m": [
+        2.02,
+        4.51,
+        1.22
+      ],
+      "bbox_min": [
+        -1.01,
+        -2.22,
+        0.0
+      ],
+      "bbox_max": [
+        1.01,
+        2.29,
+        1.22
+      ],
+      "uv_meshes": 3,
+      "uv_total": 118,
+      "non_manifold_before_weld": 10460,
+      "non_manifold_after_weld": 2857,
+      "zero_area_faces": 0,
+      "materials_count": 36,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m10_sports",
+      "name": "m10_sports_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m11_bus/m11_bus_lod1.glb",
+      "kind": "glb",
+      "size_kb": 1309.8,
+      "objects": 247,
+      "verts_raw": 38103,
+      "verts_welded": 29185,
+      "weld_savings_pct": 23.4,
+      "faces": 53975,
+      "tris": 53975,
+      "dims_m": [
+        3.16,
+        10.94,
+        3.2
+      ],
+      "bbox_min": [
+        -1.58,
+        -5.34,
+        0.0
+      ],
+      "bbox_max": [
+        1.58,
+        5.6,
+        3.21
+      ],
+      "uv_meshes": 8,
+      "uv_total": 247,
+      "non_manifold_before_weld": 18015,
+      "non_manifold_after_weld": 2656,
+      "zero_area_faces": 3,
+      "materials_count": 37,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m11_bus",
+      "name": "m11_bus_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/8815/motor/m12_van/m12_van_lod1.glb",
+      "kind": "glb",
+      "size_kb": 867.1,
+      "objects": 107,
+      "verts_raw": 25098,
+      "verts_welded": 18499,
+      "weld_savings_pct": 26.3,
+      "faces": 31463,
+      "tris": 31463,
+      "dims_m": [
+        2.19,
+        4.99,
+        2.1
+      ],
+      "bbox_min": [
+        -1.09,
+        -2.51,
+        0.0
+      ],
+      "bbox_max": [
+        1.09,
+        2.48,
+        2.1
+      ],
+      "uv_meshes": 8,
+      "uv_total": 107,
+      "non_manifold_before_weld": 15863,
+      "non_manifold_after_weld": 4853,
+      "zero_area_faces": 5,
+      "materials_count": 37,
+      "images_count": 0,
+      "images_sample": [],
+      "group": "motor_m12_van",
+      "name": "m12_van_lod1.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-open/docs/haikou_bay_hero.blend",
+      "kind": "blend",
+      "size_kb": 5814.9,
+      "objects": 297,
+      "verts_raw": 308494,
+      "verts_welded": 228285,
+      "weld_savings_pct": 26.0,
+      "faces": 260631,
+      "tris": 401606,
+      "dims_m": [
+        12000.0,
+        12000.0,
+        118.72
+      ],
+      "bbox_min": [
+        -7500.0,
+        -6000.0,
+        -3.0
+      ],
+      "bbox_max": [
+        4500.0,
+        6000.0,
+        115.72
+      ],
+      "uv_meshes": 258,
+      "uv_total": 297,
+      "non_manifold_before_weld": 158758,
+      "non_manifold_after_weld": 52586,
+      "zero_area_faces": 7,
+      "materials_count": 99,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "asphalt_track_albedo",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_nor_gl_microdetail",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_roughnessMetallic",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_albedo",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_nor_gl_microdetail",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_roughnessMetallic",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        }
+      ],
+      "group": "docs_draft_bay_hero",
+      "name": "haikou_bay_hero.blend"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-open/docs/haikou-bay-hero.glb",
+      "kind": "glb",
+      "size_kb": 3578.6,
+      "objects": 296,
+      "verts_raw": 602948,
+      "verts_welded": 155548,
+      "weld_savings_pct": 74.2,
+      "faces": 315342,
+      "tris": 315342,
+      "dims_m": [
+        5800.0,
+        3500.0,
+        118.72
+      ],
+      "bbox_min": [
+        -4600.0,
+        -2300.0,
+        -3.0
+      ],
+      "bbox_max": [
+        1200.0,
+        1200.0,
+        115.72
+      ],
+      "uv_meshes": 257,
+      "uv_total": 296,
+      "non_manifold_before_weld": 599192,
+      "non_manifold_after_weld": 34555,
+      "zero_area_faces": 40161,
+      "materials_count": 41,
+      "images_count": 6,
+      "images_sample": [
+        {
+          "name": "asphalt_track_albedo",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_nor_gl_microdetail",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "asphalt_track_roughnessMetallic",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_albedo",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_nor_gl_microdetail",
+          "w": 512,
+          "h": 512,
+          "packed": true
+        },
+        {
+          "name": "rough_concrete_roughnessMetallic",
+          "w": 256,
+          "h": 256,
+          "packed": true
+        }
+      ],
+      "group": "docs_draft_bay_hero",
+      "name": "haikou-bay-hero.glb"
+    },
+    {
+      "path": "/Users/a11/manyiwant/hainan-online-regenesis-landmarks/landmarks-regenesis/shared/human/asheng-rebirth.glb",
+      "kind": "glb",
+      "size_kb": 7487.7,
+      "objects": 24,
+      "verts_raw": 78088,
+      "verts_welded": 55443,
+      "weld_savings_pct": 29.0,
+      "faces": 89404,
+      "tris": 89404,
+      "dims_m": [
+        1.9,
+        2.0,
+        2.79
+      ],
+      "bbox_min": [
+        -0.95,
+        -1.0,
+        -1.0
+      ],
+      "bbox_max": [
+        0.95,
+        1.0,
+        1.79
+      ],
+      "uv_meshes": 22,
+      "uv_total": 24,
+      "non_manifold_before_weld": 46512,
+      "non_manifold_after_weld": 18202,
+      "zero_area_faces": 21,
+      "materials_count": 41,
+      "images_count": 28,
+      "images_sample": [
+        {
+          "name": "Asheng_Body_basecolor",
+          "w": 2048,
+          "h": 2048,
+          "packed": true
+        },
+        {
+          "name": "Asheng_Body_normal",
+          "w": 2048,
+          "h": 2048,
+          "packed": true
+        },
+        {
+          "name": "brow_strands",
+          "w": 128,
+          "h": 128,
+          "packed": true
+        },
+        {
+          "name": "Eye_l_basecolor",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "Eye_l_normal",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "Eye_r_basecolor",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "Eye_r_normal",
+          "w": 1024,
+          "h": 1024,
+          "packed": true
+        },
+        {
+          "name": "hair_strands",
+          "w": 256,
+          "h": 512,
+          "packed": true
+        }
+      ],
+      "group": "shared_human",
+      "name": "asheng-rebirth.glb"
+    }
+  ],
+  "polyhaven_sets": [
+    {
+      "name": "asphalt_track",
+      "maps": 5,
+      "files": [
+        "asphalt_track_ao_1k.jpg",
+        "asphalt_track_arm_1k.jpg",
+        "asphalt_track_diff_1k.jpg",
+        "asphalt_track_nor_gl_1k.jpg",
+        "asphalt_track_rough_1k.jpg"
+      ]
+    },
+    {
+      "name": "concrete_wall_009",
+      "maps": 5,
+      "files": [
+        "concrete_wall_009_ao_1k.jpg",
+        "concrete_wall_009_arm_1k.jpg",
+        "concrete_wall_009_diff_1k.jpg",
+        "concrete_wall_009_nor_gl_1k.jpg",
+        "concrete_wall_009_rough_1k.jpg"
+      ]
+    },
+    {
+      "name": "granite_tile_03",
+      "maps": 5,
+      "files": [
+        "granite_tile_03_ao_1k.jpg",
+        "granite_tile_03_arm_1k.jpg",
+        "granite_tile_03_diff_1k.jpg",
+        "granite_tile_03_nor_gl_1k.jpg",
+        "granite_tile_03_rough_1k.jpg"
+      ]
+    },
+    {
+      "name": "red_brick",
+      "maps": 5,
+      "files": [
+        "red_brick_ao_1k.jpg",
+        "red_brick_arm_1k.jpg",
+        "red_brick_diff_1k.jpg",
+        "red_brick_nor_gl_1k.jpg",
+        "red_brick_rough_1k.jpg"
+      ]
+    },
+    {
+      "name": "rough_concrete",
+      "maps": 5,
+      "files": [
+        "rough_concrete_ao_1k.jpg",
+        "rough_concrete_arm_1k.jpg",
+        "rough_concrete_diff_1k.jpg",
+        "rough_concrete_nor_gl_1k.jpg",
+        "rough_concrete_rough_1k.jpg"
+      ]
+    },
+    {
+      "name": "smooth_concrete_floor",
+      "maps": 5,
+      "files": [
+        "smooth_concrete_floor_ao_1k.jpg",
+        "smooth_concrete_floor_arm_1k.jpg",
+        "smooth_concrete_floor_diff_1k.jpg",
+        "smooth_concrete_floor_nor_gl_1k.jpg",
+        "smooth_concrete_floor_rough_1k.jpg"
+      ]
+    }
+  ]
+}

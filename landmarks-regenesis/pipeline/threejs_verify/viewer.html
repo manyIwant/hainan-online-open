@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PROJECT REGENESIS · Landmark Three.js Verification Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0c1620; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; color: #f1f5f9; }
+    #c { display: block; width: 100%; height: 100%; }
+    #hud {
+      position: fixed; top: 14px; left: 14px; z-index: 10;
+      background: rgba(10, 18, 28, 0.72); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px;
+      padding: 12px 14px; font-size: 12px; line-height: 1.6; min-width: 220px;
+    }
+    #hud h1 { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 4px; color: #e2e8f0; }
+    #hud .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #93c5fd; }
+    #controls {
+      position: fixed; bottom: 14px; left: 14px; right: 14px; z-index: 10;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      pointer-events: none;
+    }
+    .btn {
+      pointer-events: auto;
+      background: rgba(10, 18, 28, 0.76); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 7px;
+      color: #e2e8f0; font-size: 11px; padding: 6px 10px; cursor: pointer;
+    }
+    .btn:hover, .btn.active { background: rgba(14, 116, 144, 0.85); border-color: #67e8f9; color: #fff; }
+    .sep { width: 1px; height: 18px; background: rgba(255,255,255,0.2); margin: 0 4px; }
+    #status { color: #cbd5e1; font-size: 11px; margin-top: 4px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/tools/node_modules/three/build/three.module.js",
+        "three/addons/": "/tools/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="hud">
+    <h1 id="title">PROJECT REGENESIS · THREE.JS QA</h1>
+    <div>Model: <span class="mono" id="m-name">loading...</span></div>
+    <div>Triangles: <span class="mono" id="m-tris">-</span> | Calls: <span class="mono" id="m-calls">-</span></div>
+    <div>Geoms: <span class="mono" id="m-geoms">-</span> | Textures: <span class="mono" id="m-tex">-</span></div>
+    <div>FPS: <span class="mono" id="m-fps">-</span> | Camera: <span class="mono" id="m-cam">-</span></div>
+    <div id="status">Initializing WebGL...</div>
+  </div>
+  <div id="controls"></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { MeshoptDecoder } from '/tools/node_modules/meshoptimizer/meshopt_decoder.module.js';
+    import { Sky } from 'three/addons/objects/Sky.js';
+
+    const params = new URLSearchParams(location.search);
+    const modelUrl = params.get('model') || '';
+    const camerasUrl = params.get('cameras') || '';
+    const lod0Url = params.get('lod0') || modelUrl;
+    const lod1Url = params.get('lod1') || '';
+    const lod2Url = params.get('lod2') || '';
+    const waterY = parseFloat(params.get('waterY') ?? '0');
+    const showWater = params.get('water') !== '0';
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0xc4d8e8, 0.00018);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.5, 22000);
+    camera.position.set(-460, 46, 420);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxDistance = 8000;
+    controls.target.set(0, 38, 0);
+    controls.update();
+
+    // Physical Sky + PMREM IBL
+    const sky = new Sky();
+    sky.scale.setScalar(18000);
+    scene.add(sky);
+    const skyUniforms = sky.material.uniforms;
+    skyUniforms['turbidity'].value = 4.2;
+    skyUniforms['rayleigh'].value = 1.35;
+    skyUniforms['mieCoefficient'].value = 0.004;
+    skyUniforms['mieDirectionalG'].value = 0.82;
+
+    const sunVec = new THREE.Vector3();
+    const sunLight = new THREE.DirectionalLight(0xfff1dc, 3.1);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 50;
+    sunLight.shadow.camera.far = 4500;
+    const d = 1400;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.00035;
+    sunLight.shadow.normalBias = 0.08;
+    scene.add(sunLight);
+
+    const hemiLight = new THREE.HemisphereLight(0x9ac8f0, 0x3b4d3e, 0.72);
+    scene.add(hemiLight);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    let envRT = null;
+
+    function applyLighting(preset = 'morning') {
+      const p = {
+        morning: { elev: 32, az: 118, sunColor: 0xfff0d8, sunInt: 3.15, exp: 0.96, fog: 0xc2d8ea, fogD: 0.00018, turb: 4.0, ray: 1.35 },
+        midday:  { elev: 54, az: 155, sunColor: 0xfffaf0, sunInt: 3.35, exp: 0.92, fog: 0xc9dfef, fogD: 0.00016, turb: 3.2, ray: 1.15 },
+        golden:  { elev: 11.5, az: 256, sunColor: 0xffb36c, sunInt: 3.4, exp: 1.04, fog: 0xe6bfa0, fogD: 0.00022, turb: 8.5, ray: 2.2 },
+      }[preset] || { elev: 32, az: 118, sunColor: 0xfff0d8, sunInt: 3.15, exp: 0.96, fog: 0xc2d8ea, fogD: 0.00018, turb: 4.0, ray: 1.35 };
+      const phi = THREE.MathUtils.degToRad(90 - p.elev);
+      // Blender Z-up (+X east, +Y north) -> Three.js Y-up (+X east, -Z north)
+      const azRad = THREE.MathUtils.degToRad(p.az);
+      const sx = Math.sin(azRad) * Math.sin(phi);
+      const sy = Math.cos(phi);
+      const sz = -Math.cos(azRad) * Math.sin(phi);
+      sunVec.set(sx, sy, sz).normalize();
+      skyUniforms['sunPosition'].value.copy(sunVec);
+      skyUniforms['turbidity'].value = p.turb;
+      skyUniforms['rayleigh'].value = p.ray;
+      sunLight.position.copy(sunVec).multiplyScalar(1800);
+      sunLight.color.setHex(p.sunColor);
+      sunLight.intensity = p.sunInt;
+      renderer.toneMappingExposure = p.exp;
+      scene.fog.color.setHex(p.fog);
+      scene.fog.density = p.fogD;
+      if (waterMat?.uniforms?.uSunDir) {
+        waterMat.uniforms.uSunDir.value.copy(sunVec);
+        waterMat.uniforms.uSunColor.value.setHex(p.sunColor);
+        waterMat.uniforms.uSkyHorizon.value.setHex(p.fog);
+      }
+      if (envRT) envRT.dispose();
+      const envScene = new THREE.Scene();
+      const envSky = new Sky();
+      envSky.scale.setScalar(100);
+      for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG']) {
+        envSky.material.uniforms[k].value = skyUniforms[k].value;
+      }
+      envSky.material.uniforms['sunPosition'].value.copy(sunVec);
+      envScene.add(envSky);
+      envRT = pmrem.fromScene(envScene, 0.02);
+      scene.environment = envRT.texture;
+    }
+
+    // Coastal animated Fresnel water (used when hero standalone has no baked water or to upgrade env water)
+    const waterMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uSunDir: { value: new THREE.Vector3(0.5, 0.5, 0.5) },
+        uSunColor: { value: new THREE.Color(0xfff0d8) },
+        uSkyZenith: { value: new THREE.Color(0x1f5f9c) },
+        uSkyHorizon: { value: new THREE.Color(0xc2d8ea) },
+        uNearColor: { value: new THREE.Color(0x0b5263) },
+        uFarColor: { value: new THREE.Color(0x083452) },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uSunDir;
+        uniform vec3 uSunColor;
+        uniform vec3 uSkyZenith;
+        uniform vec3 uSkyHorizon;
+        uniform vec3 uNearColor;
+        uniform vec3 uFarColor;
+        varying vec3 vWorldPos;
+
+        float wave(vec2 p, vec2 d, float f, float s) {
+          return sin(dot(p, d) * f + uTime * s);
+        }
+        vec3 getNormal(vec2 p) {
+          float e = 0.25;
+          float h0 = 0.08 * wave(p, normalize(vec2(0.8, 0.6)), 0.14, 1.1)
+                   + 0.05 * wave(p, normalize(vec2(-0.5, 0.85)), 0.27, 1.6)
+                   + 0.025 * wave(p, normalize(vec2(0.9, -0.35)), 0.55, 2.1)
+                   + 0.015 * wave(p, normalize(vec2(-0.2, -0.95)), 1.05, 2.6);
+          float hx = 0.08 * wave(p + vec2(e,0.0), normalize(vec2(0.8, 0.6)), 0.14, 1.1)
+                   + 0.05 * wave(p + vec2(e,0.0), normalize(vec2(-0.5, 0.85)), 0.27, 1.6)
+                   + 0.025 * wave(p + vec2(e,0.0), normalize(vec2(0.9, -0.35)), 0.55, 2.1)
+                   + 0.015 * wave(p + vec2(e,0.0), normalize(vec2(-0.2, -0.95)), 1.05, 2.6);
+          float hz = 0.08 * wave(p + vec2(0.0,e), normalize(vec2(0.8, 0.6)), 0.14, 1.1)
+                   + 0.05 * wave(p + vec2(0.0,e), normalize(vec2(-0.5, 0.85)), 0.27, 1.6)
+                   + 0.025 * wave(p + vec2(0.0,e), normalize(vec2(0.9, -0.35)), 0.55, 2.1)
+                   + 0.015 * wave(p + vec2(0.0,e), normalize(vec2(-0.2, -0.95)), 1.05, 2.6);
+          return normalize(vec3((h0 - hx) / e * 1.4, 1.0, (h0 - hz) / e * 1.4));
+        }
+        void main() {
+          vec3 V = normalize(cameraPosition - vWorldPos);
+          float dist = length(cameraPosition - vWorldPos);
+          vec3 N = mix(getNormal(vWorldPos.xz), vec3(0.0, 1.0, 0.0), smoothstep(400.0, 3500.0, dist));
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.2);
+          fresnel = clamp(0.04 + 0.86 * fresnel, 0.0, 0.92);
+          vec3 R = reflect(-V, N);
+          vec3 skyRefl = mix(uSkyHorizon, uSkyZenith, clamp(pow(max(R.y, 0.0), 0.6), 0.0, 1.0));
+          float depthMix = smoothstep(80.0, 1600.0, dist);
+          vec3 baseCol = mix(uNearColor, uFarColor, depthMix);
+          vec3 col = mix(baseCol, skyRefl, fresnel * 0.72);
+          vec3 H = normalize(normalize(uSunDir) + V);
+          float spec = pow(max(dot(N, H), 0.0), 220.0) * 1.8 + pow(max(dot(N, H), 0.0), 28.0) * 0.14;
+          col += uSunColor * spec;
+          float fogF = 1.0 - exp(-pow(dist * 0.00018, 2.0));
+          col = mix(col, uSkyHorizon, clamp(fogF, 0.0, 1.0));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+
+    const ocean = new THREE.Mesh(new THREE.PlaneGeometry(16000, 16000), waterMat);
+    ocean.rotation.x = -Math.PI / 2;
+    ocean.position.y = waterY - 0.04;
+    if (showWater) scene.add(ocean);
+
+    applyLighting('morning');
+
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('/tools/node_modules/three/examples/jsm/libs/draco/gltf/');
+    const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
+    loader.setMeshoptDecoder(MeshoptDecoder);
+
+    let currentRoot = null;
+    let shots = [];
+    const controlsEl = document.getElementById('controls');
+
+    function blenderToThree(v) {
+      // Blender Z-up (x, y, z) -> glTF / Three.js Y-up (x, z, -y)
+      return [v[0], v[2], -v[1]];
+    }
+
+    function setShot(shot) {
+      const e = blenderToThree(shot.eye);
+      const t = blenderToThree(shot.target);
+      camera.position.set(e[0], e[1], e[2]);
+      controls.target.set(t[0], t[1], t[2]);
+      // Convert Blender 36mm horizontal lens to vertical FOV for 16:9
+      const lens = shot.lens || 28;
+      const hfov = 2 * Math.atan(18 / lens);
+      const aspect = window.innerWidth / window.innerHeight;
+      const vfov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hfov / 2) / aspect));
+      camera.fov = THREE.MathUtils.clamp(vfov, 18, 85);
+      camera.updateProjectionMatrix();
+      controls.update();
+      applyLighting(shot.lighting || 'morning');
+      document.getElementById('m-cam').textContent = shot.id;
+      document.querySelectorAll('.shot-btn').forEach((b) => b.classList.toggle('active', b.dataset.id === shot.id));
+    }
+
+    async function loadGLB(url) {
+      document.getElementById('status').textContent = `Loading ${url}...`;
+      const gltf = await loader.loadAsync(url);
+      if (currentRoot) scene.remove(currentRoot);
+      currentRoot = gltf.scene;
+      currentRoot.traverse((obj) => {
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          const mn = (obj.material?.name || obj.name || '').toLowerCase();
+          // Upgrade large Blender-exported sea plane to live animated coastal Fresnel shader
+          if (mn === 'bay_water' || mn === 'sea' || obj.name.toLowerCase().includes('sea_surface')) {
+            obj.material = waterMat;
+            obj.castShadow = false;
+            obj.receiveShadow = false;
+            ocean.visible = false;
+          }
+          if (obj.material?.map) {
+            obj.material.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          }
+        }
+      });
+      scene.add(currentRoot);
+      document.getElementById('m-name').textContent = url.split('/').pop();
+      document.getElementById('status').textContent = 'Ready';
+      renderer.render(scene, camera);
+      updateStats();
+      return {
+        url,
+        triangles: renderer.info.render.triangles,
+        calls: renderer.info.render.calls,
+        geometries: renderer.info.memory.geometries,
+        textures: renderer.info.memory.textures,
+      };
+    }
+
+    function updateStats() {
+      document.getElementById('m-tris').textContent = renderer.info.render.triangles.toLocaleString();
+      document.getElementById('m-calls').textContent = renderer.info.render.calls.toLocaleString();
+      document.getElementById('m-geoms').textContent = renderer.info.memory.geometries.toLocaleString();
+      document.getElementById('m-tex').textContent = renderer.info.memory.textures.toLocaleString();
+    }
+
+    function buildUI() {
+      controlsEl.innerHTML = '';
+      for (const s of shots) {
+        const b = document.createElement('button');
+        b.className = 'btn shot-btn';
+        b.dataset.id = s.id;
+        b.textContent = s.label || s.id;
+        b.onclick = () => setShot(s);
+        controlsEl.appendChild(b);
+      }
+      if (lod1Url || lod2Url) {
+        const sep = document.createElement('div'); sep.className = 'sep'; controlsEl.appendChild(sep);
+        for (const [lbl, u] of [['LOD0', lod0Url], ['LOD1', lod1Url], ['LOD2', lod2Url]]) {
+          if (!u) continue;
+          const b = document.createElement('button');
+          b.className = 'btn';
+          b.textContent = lbl;
+          b.onclick = () => loadGLB(u);
+          controlsEl.appendChild(b);
+        }
+      }
+    }
+
+    // Expose automation hook for Playwright verification
+    window.__REGENESIS__ = {
+      ready: false,
+      error: null,
+      shots: [],
+      setShotById: (id) => {
+        const s = shots.find((x) => x.id === id);
+        if (!s) throw new Error(`Unknown shot ${id}`);
+        setShot(s);
+        renderer.render(scene, camera);
+        updateStats();
+        return window.__REGENESIS__.getStats();
+      },
+      loadGLB: async (u) => {
+        const st = await loadGLB(u);
+        return st;
+      },
+      getStats: () => ({
+        triangles: renderer.info.render.triangles,
+        calls: renderer.info.render.calls,
+        geometries: renderer.info.memory.geometries,
+        textures: renderer.info.memory.textures,
+        camera: camera.position.toArray(),
+        target: controls.target.toArray(),
+      }),
+    };
+
+    (async () => {
+      try {
+        if (camerasUrl) {
+          const spec = await (await fetch(camerasUrl)).json();
+          shots = spec.shots || [];
+          window.__REGENESIS__.shots = shots.map((s) => s.id);
+        }
+        buildUI();
+        if (modelUrl) await loadGLB(modelUrl);
+        if (shots.length) setShot(shots[0]);
+        window.__REGENESIS__.ready = true;
+      } catch (e) {
+        window.__REGENESIS__.error = String(e?.stack || e);
+        document.getElementById('status').textContent = `ERROR: ${e.message}`;
+        console.error(e);
+      }
+    })();
+
+    let frames = 0, lastT = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      waterMat.uniforms.uTime.value = now * 0.001;
+      controls.update();
+      renderer.render(scene, camera);
+      frames++;
+      if (now - lastT > 600) {
+        document.getElementById('m-fps').textContent = Math.round(frames * 1000 / (now - lastT));
+        frames = 0; lastT = now;
+        updateStats();
+      }
+    }
+    requestAnimationFrame(tick);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
