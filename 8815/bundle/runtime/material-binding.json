@@ -1,0 +1,76 @@
+{
+  "schema": "hainan.icons.native-asphalt-material.v1",
+  "provider": "Poly Haven",
+  "asset": "asphalt_track",
+  "sourceURL": "https://polyhaven.com/a/asphalt_track",
+  "sourceLicense": "CC0-1.0",
+  "scaleEvidence": "https://api.polyhaven.com/info/asphalt_track: [2000,2000] mm",
+  "tonePolicy": "match authored mean and approximately 90% of stock sRGB contrast; level low frequency exposure from scanned sample before fitting",
+  "sourceTextureSHA256": "21b1e96ae176a8618908111c15d65f1072e1fb045845d92ba8997c6b3b0dddd1",
+  "sourceTileMetres": 2.0,
+  "nativeLayer": 2,
+  "nativeRepeatMetres": 10,
+  "repeatCount": 5,
+  "mapTypesApplied": [
+    "diffuse/albedo (sRGB)"
+  ],
+  "keepRoughnessWetnessAndNormals": true,
+  "outputs": {
+    "standard": {
+      "file": "asphalt-standard.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3afd1b3b7f1992c1fc8430a811a52b5b4e3852cd9411731e77939258351f6daf",
+      "bytes": 69830,
+      "statsAfterCompression": {
+        "meanSrgb": 0.209,
+        "rmsSrgb": 0.021,
+        "srgbPercentiles": [
+          0.177,
+          0.208,
+          0.245
+        ]
+      },
+      "stock": {
+        "meanSrgb": 0.209,
+        "rmsSrgb": 0.024,
+        "srgbPercentiles": [
+          0.179,
+          0.206,
+          0.238
+        ]
+      },
+      "stockFileSHA256": "e851ca09da13227332836ffd244d0114ef7764b60f6a36c814a9229f1162905e"
+    },
+    "lite": {
+      "file": "asphalt-lite.webp",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "7be52e9463a8eb66f46b96d75bd0926ed74d779a20cb54a255bafbc2c96eca54",
+      "bytes": 9510,
+      "statsAfterCompression": {
+        "meanSrgb": 0.21,
+        "rmsSrgb": 0.011,
+        "srgbPercentiles": [
+          0.19,
+          0.21,
+          0.227
+        ]
+      },
+      "stock": {
+        "meanSrgb": 0.209,
+        "rmsSrgb": 0.013,
+        "srgbPercentiles": [
+          0.187,
+          0.211,
+          0.23
+        ]
+      },
+      "stockFileSHA256": "e4477cf429525d820b0df51d4d755cd5a0225149aba1c0ad60c9d034f0fd0292"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "fucheng":{"tree_spacing_m":19,"max_trees":46,"max_props":8,"max_walk_m":2.2,"wall":"D8C9B4","trim":"BBA58C","shade":"planter","low_modules":[0,1,2,7,32]},
+  "haidian":{"tree_spacing_m":15,"max_trees":66,"max_props":10,"max_walk_m":2.8,"wall":"E3E2D9","trim":"B9D0CA","shade":"bench","low_modules":[1,2,3,4,7]},
+  "century":{"tree_spacing_m":24,"max_trees":32,"max_props":5,"max_walk_m":3.0,"wall":"E4DDD0","trim":"ABC5C7","shade":"bench","low_modules":[1,2,4,7]}
+}

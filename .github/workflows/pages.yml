@@ -1,0 +1,73 @@
+name: 8815 native Pages
+on:
+  push:
+    branches: [collaboration/8815-convergence]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test Genesis, Horizon, Cognition, R6 and audit Git history
+        run: bash scripts/regression.sh
+      - name: Fetch hash-pinned web runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(jq -er '.tag | select(test("^web-8815-[0-9a-f]{12}$"))' pages/runtime.lock.json)
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'web-???.pack' -D "$RUNNER_TEMP/parts"
+      - name: Verify payload and assemble the native site
+        run: |
+          python3 -B scripts/web_payload.py unpack "$RUNNER_TEMP/parts" "$RUNNER_TEMP/runtime"
+          python3 -B scripts/build_pages.py "$RUNNER_TEMP/runtime" _site
+          python3 -B scripts/verify_pages.py --folder _site
+          PAGES_SITE=_site node --test scripts/test_minimap.mjs
+          node --check _site/haikou-ui/components/minimap.js
+          node --check _site/__icons/runtime/entry.mjs
+          node --check _site/assets/startGame-BHCmz2UI.js
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          retention-days: 7
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy 8815
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Probe the HTTPS entry, ES modules, city owners and actor models
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if python3 -B scripts/verify_pages.py; then exit 0; fi
+            sleep 10
+          done
+          exit 1

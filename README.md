@@ -1,63 +1,59 @@
-# 网上海口 · HAIKOU ONLINE
+# 海南 Online · 海口 8815
 
-把现实中的海南变成一个可以自由探索、生活，并由海南人共同创造的游戏世界。
+[直接进入海口漫游](https://manyiwant.github.io/hainan-online-open/)　·　[构建信息](https://manyiwant.github.io/hainan-online-open/build-info.json)　·　[来源与署名](https://manyiwant.github.io/hainan-online-open/credits.txt)
 
-本仓库是私有的正式团队开发空间。保留独立 Git 历史，不包含旧学习包。第三方数据和资产遵循各自的授权，不统一再授权。
+桌面浏览器加载完成后点「开始漫游」。WASD 移动，C 切换视角。到空旷处按 U，走近 MOTOR M05 至显示上车提示后按 F。仪表出现后用 W 加速、A/D 转向、空格制动、F 下车。右上「城市摄影」可查看版本、提交和构建时间，步行状态下可定位三个地标。
 
-## 当前开发基线
+开发入口在 [8815](8815/)。使用已授权的 8814 签名底包、CONVERGENCE III 8815 增量和 PROJECT ICONS R6。渲染、原生地形和瓦片、车辆物理、时钟与天气来自同一外部运行环境。启动过程不运行 Aurora。旧版资料见 [历史说明](docs/aurora-history.md)。
 
-- `aurora/`：独立运行的 Aurora 引擎、1.05 km² 海口场景、车队、人物和基本驾驶步行玩法。
-- `aurora/rebirth/`：下一代人物运动核心和 Blender 生产脚本（未集成运行时；概念模型与原始动捕待审核）。
-- `assets/polyhaven-icons/`：六套 CC0 PBR 材质（30 张贴图，含校验清单）。
-- `project-icons-claude/materials/applied/`：世纪大桥、天空之山、钟楼的近期原创模型、可编辑源工程及材质回执；尚未接入独立 Aurora。
+## Mac 开发版首次构建
 
-## 本地开发
+1. 用 Git 克隆本分支。确认 Mac 可运行 `/usr/bin/python3`（本机测试为 3.9）和 Safari 或 Chrome。
+2. 向项目负责人取得单独授权的 Mac 8815 预览依赖目录。仓库不分发底包。目录内须保留以下文件及所有授权说明，不能只放一个游戏网页。目录在 Git 工作树之外。
+3. 在仓库根目录执行下方命令。若下载目录下只有一个 Hainan-8815-Preview.* 文件夹，可以直接双击 8815/打开海南.command。首次启动会验签、安装增量和挂载地标，耗时取决于磁盘。不要关闭终端。
 
-需要 Node.js 22 或更新版本及 Python 3。
-
-```sh
-cd aurora
-npm ci --ignore-scripts
-npm --prefix app/independence ci --ignore-scripts
-npm run serve -- 4785
+```text
+Hainan-8815-Preview.<本机后缀>/
+  8814-verified-for-preview/game/
+  signed-8814/{manifest.gz,manifest.sig,public.pem}
+  tools-v2/Mac-8815-Preview/dev_delta.py
+  CONVERGENCE-III-8815-dev-router.private.zip
 ```
 
-打开 http://127.0.0.1:4785/app/independence/index.html 。
-
 ```sh
-npm test
-python3 app/independence/verify.py
-node --test rebirth/motion/tests/core.test.mjs
+git clone -b collaboration/8815-convergence https://github.com/manyIwant/hainan-online-open.git
+cd hainan-online-open
+# 非默认路径时先设置，例如 export HAIKOU_8815_HOME="/Volumes/Projects/Hainan-8815-Preview.team"
+./8815/打开海南.command
 ```
 
-## 大范围海口城市预览
+只启动服务可运行 `./8815/start.command`，用 Chrome 打开 [本机城市](http://127.0.0.1:8818/index.html?localPlay=nanning&review=1&gov=0&adaptive=off)。8818 为该开发版的独立端口。localPlay 的值是外部引擎路由键。Ctrl+C 停止。无法访问时先检查端口是否被旧预览占用、文件是否完整、终端有无访问下载目录权限。不要绕过签名检查。
 
-依赖安装完成后，在 `aurora/` 运行：
+默认读取 ~/Library/Application Support/Hainan-Private-Preview/8815-preview-v1/overlay-new。用空缓存验证时，在启动前执行 `export HAIKOU_8815_STATE="$(mktemp -d)/overlay-new"`，不必删除原缓存。工具和增量版本固定，版本不符时向负责人索取匹配依赖。
 
-```sh
-npm run city
-```
+## 试玩
 
-- 驾驶与自由步行：http://127.0.0.1:4790/app/independence/index.html?world=city
-- 第一人称探索（支持快速前往四个方向的城区）：http://127.0.0.1:4790/app/index.html?world=city&backend=webgl
+- 点“开始漫游”，WASD 行走，C 切换第一和第三人称。
+- 在开阔地按 U 直接放置 PROJECT MOTOR M05，无出场演出。走近至出现提示，F 上车，等待仪表出现再按 W 加速，A/D 转向，空格刹停，F 下车。菜单、上下车途中和模型加载时无法放车。
+- 右上摄影面板选择世纪大桥、天空之山或海口钟楼。下车并关闭游戏菜单后再跳转。脚本镜头可以切换时段天气。地标机位不代表桥面可通车。
+- 网页与本机版均为单人漫游。网页不连接账号、联机、商业或录制上传服务。游戏时钟、帧率和画质受硬件影响。
 
-首次运行由已随仓库提供的源数据离线生成瓦片，无需旧仓库、旧客户端或网络数据下载。保留原始中心精细场景。详见 [城市源数据](aurora/city-sources/README.md) 与 [验收记录](docs/city-preview.md)。
+## 在线交付边界
 
-## 迁移边界
+预览由 GitHub Actions 从锁定的浏览器运行资源、R6、MOTOR 和 Horizon 组装。浏览器直接访问 Pages，不需要安装本地服务。签名底包和开发工具留在获授权的构建机。详见[构建、审计和回滚](docs/pages-deployment.md)。
 
-当前仍不是 8812 完整客户端的逐项复现。新增城市开发预览约 32.768 × 32.768 km，外围建筑、路网和 DSM 为独立来源的近似场景；旧客户端及原始学习包未迁入。外围桥隧、精细建筑、交通、玩法和地面校准仍待接入。原始私有研究仓库不删除、不改写。
+## 空间约束
 
-[贡献与资产准入](docs/CONTRIBUTING.zh.md) · [基线文件清单](docs/aurora-file-manifest.tsv) · [人物迁移记录](docs/rebirth-import.md) · [地标迁移记录](docs/icons-import.md)
+`genesis/spatial.py` 提供统一的建筑包络、道路走廊、水域、桥梁、树干与树冠约束，以及确定性冲突扫描和只处理 Genesis 新增对象的修复。离线审计命令和修复边界见 [`docs/spatial-constraints.md`](docs/spatial-constraints.md)。该层不会移动或删除 8815 原生对象，也不会替换原生物理碰撞。
 
-城市预览新增三个原创地标机位（世纪大桥、天空之山、钟楼）；当前地标为视觉层，桥面可驶性和周边配准仍待完善。
+## 来源与权限
 
+制作人于 2026-12-20 确认现有 8815 可公开部署为网页试玩版。签名底包中的旧版私有研究说明早于本次确认。原引擎和随附内容的版权、署名和其他权利归各自权利人，保留外部包原有声明。公开范围是本版网页运行所需的编译资源。开发底包、签名资料、研究输入、源工程和用户数据均不随网页分发。未向第三方另行授予再许可。MOTOR 直接读取本仓库已有的四个 LOD1 模型并核对绑定，人物 V5 与光照适配器从已校验的外部环境加载。未迁入研究历史。
 
-### 8815 R3 原创协作预览
+地标、周边环境及材质由项目团队提供。地图 © OpenStreetMap contributors，遵循 [ODbL](https://www.openstreetmap.org/copyright)。详见 [材质来源](8815/MATERIAL-LICENSES.md)、[字形许可](8815/LETTERING-NOTO-LICENSE.txt)、[地标环境来源](8815/周边环境来源与回滚.md) 和 [贡献规则](docs/CONTRIBUTING.zh.md)。
 
-城市模式使用本项目 8815 R3 原创地标模型与 26 个原始机位；驾驶模式默认使用 Claude PROJECT MOTOR 的海岸轿车，可选 12 个原创车型。直接上下车，无出场过场。原始 R3 碰撞数据随源资产保存，但尚未适配当前独立碰撞系统。灯光与天气均由本项目 Aurora 运行时提供，不包含旧研究客户端。
+## PROJECT HAIKOU GENESIS
 
-### 8815 通用环境逻辑
+海口程序化城市生产层位于 [`genesis/`](genesis/)。它复用真实 8815 delivery-index、坐标和瓦片结构，读取固定 Haikou Reality Atlas，按府城、海甸岛和世纪大桥三个实验块生成确定性外观、步道、树点和生活层。原始研究报告、数据来源登记、海口形态规则、生产命令和性能记录见 [`genesis/README.md`](genesis/README.md)。本阶段输出只覆盖三个实验瓦片，尚未宣称整城生产完成。
 
-城市预览已经接入获准复用的原始天气过渡模块与时钟/天体几何计算（见模块来源说明）。驾驶预览默认自动昼夜与天气，可在天气下拉框手动切换；步行模式可选天气或启用昼夜循环。绘制层目前仍是 Aurora，保留并应用 8815 的团队自有 LUMEN 光照修正，不是完整的原渲染器移植。
-
-8815 LUMEN 的太阳/月亮、物理散射、照度、曝光与大气染色原始实现已经接入预览并完成实际浏览器回归。
+PROJECT REALITY 的空地诊断、街景来源、拓扑、远景和实机巡检工具在 [`genesis/docs/`](genesis/docs/) 与 [`reality/`](reality/) 中。PROJECT COGNITION 的只读交换契约见 [`reality/cognition.md`](reality/cognition.md)。这些工具不会让正式游戏依赖 Aurora，也不上传外部城市数据。
