@@ -1,9 +1,10 @@
 # 海南 Online · 海口公开试玩版
 
-## 在线直接玩（当前版本 `0.8.63-convergence.1`）
+## 在线直接玩（当前版本 `0.8.63-convergence.4.1`）
 
 **[▶ 直接进入「新市民第一天 · 海口」](https://manyiwant.github.io/hainan-online-open/)**（GitHub Pages 公开链接，无需 GitHub 登录、无需本地服务器，建议电脑 Chrome / Edge 键盘鼠标游玩）　·　[线上版本信息](https://manyiwant.github.io/hainan-online-open/build-info.json)　·　[来源与署名](https://manyiwant.github.io/hainan-online-open/credits.txt)　·　[数据来源说明](https://manyiwant.github.io/hainan-online-open/DATA-SOURCES.txt)
 
+- [CONVERGENCE IV](docs/convergence-iv.md) 已接入陈 V5、五款原创载具、手机音乐和附近地点搜索。首次进城请允许城市资源下载完毕。
 - 基于 Claude 整合的「新市民第一天 + 世纪大桥」候选版，保留 Claude 的首页、手机、HUD 与整体视觉设计，支持望桥里醒来、领市民卡、下楼看海、骑电动车过世纪大桥、回家休息到第二天的完整第一天流程。
 - 叠加 `haikou-look` 材质质感与绘制优化，以及 **Cartography I 真实海口城市语义**：2,836 个真实地点（37 类）、中文商店搜索（如「麦当劳」「中国石化」）、大地图真实 POI 图钉、道路接近点导航、附近加油站与「按 F」地点代理交互。
 - 城市地点数据来自 **OpenStreetMap contributors（ODbL 1.0）** 与 **Overture Maps Places（CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0）**，部分建筑关联编号引用快照涉及 **GlobalBuildingAtlas（CC BY-NC 4.0，非商业研究参考）**，详见线上 `credits.txt` / `DATA-SOURCES.txt` 及每条记录的 `sources` 字段。

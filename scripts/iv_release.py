@@ -9,9 +9,9 @@ import sys
 
 from citizen_site import check, ROOT
 from web_bundles import bundle_site
-from iv_facade import apply as surfaces
+from iv_facade import apply as surfaces, guard_delivery
 
-VERSION = '0.8.63-convergence.4'
+VERSION = '0.8.63-convergence.4.1'
 MODULES = ('human', 'motor', 'sonata', 'carto', 'parts')
 OLD_AUDIO = ('audio/music/', 'audio/easter-eggs/', 'audio/furniture/', 'audio/emote/')
 
@@ -53,6 +53,7 @@ def build(site):
         updates[key] = assets[key]
 
     surfaces(site, replace)
+    guard_delivery(site)
     for key in list(assets):
         if key.startswith(OLD_AUDIO):
             replace(key, None)
@@ -62,13 +63,14 @@ def build(site):
     index.write_text(src[:match.start(1)] + json.dumps(assets, separators=(',', ':')) + src[match.end(1):])
 
     shutil.copytree(ROOT / 'pages/iv', site / 'iv')
-    launch = ''
+    launch = []
     for name in MODULES:
         patch = 'iv_' + name
         if (ROOT / 'scripts' / (patch + '.py')).exists():
             importlib.import_module(patch).apply(site)
         assert (site / 'iv' / name / 'index.mjs').is_file(), name
-        launch += f"  await import('./iv/{name}/index.mjs').catch(e => console.warn('[{name}]', e));\n"
+        launch.append(f"import('./iv/{name}/index.mjs').catch(e => console.warn('[{name}]', e))")
+    launch = "  await Promise.all([\n    " + ",\n    ".join(launch) + "\n  ]);\n"
     edit(site / 'launch.mjs', '  for (const tag', launch + '  for (const tag')
     edit(site / 'index.html', 'src="./launch.mjs"', f'src="./launch.mjs?v={VERSION}"')
     edit(site / 'bootstrap.js', "'cartoAttach', 'ui'", "'cartoAttach', 'ui', 'human', 'motor', 'sonata', 'fronts'")

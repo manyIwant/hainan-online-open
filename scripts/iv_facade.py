@@ -46,3 +46,28 @@ def apply(site, replace):
         assert src.count(a) == 1, a
         src = src.replace(a, b)
     wall.write_text(src)
+
+
+def guard_delivery(site):
+    """Never interpret legacy procedural pixels as IV material indices."""
+    def once(file, old, new):
+        path = site / 'assets' / file
+        src = path.read_text()
+        assert src.count(old) == 1, (file, old)
+        path.write_text(src.replace(old, new))
+
+    worker = 'facadeTextures.worker-B1WqAMrk.js'
+    host = 'Petting-CBnkSCHP.js'
+    once(worker, 'pt(t,i,t===512?1500:t===384?6e3:8e3)', 'pt(t,i,t===384?18000:30000)')
+    once(host, '[],o,d=>d==="facade-layer"', '[],o??42000,d=>d==="facade-layer"')
+    once(host, 'async function Fi(e,a,', '''function ivFacade(source){
+      globalThis.__ivFacadeSource=source;
+      if((source==="generated"||source==="main-fallback")&&globalThis.__own)
+        globalThis.__own.cfg.fronts=false;
+    }
+    async function Fi(e,a,''')
+    once(host, 'return performance.measure(`loading:facades-${i.source',
+         'return ivFacade(i.source),performance.measure(`loading:facades-${i.source')
+    for mode in ('main-fallback', 'main-prebuilt'):
+        anchor = 'return performance.measure("loading:facades-' + mode + '"'
+        once(host, anchor, f'return ivFacade("{mode}"),performance.measure("loading:facades-{mode}"')
