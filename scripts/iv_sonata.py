@@ -29,3 +29,30 @@ function rA(e){e.minimapMode''')
     backend = 'assets/GMDebugOverlay-ni4c78E4.js'
     edit(backend, 'playlist(t,e){this.music.setPlaylist(t,e)}', 'playlist(){}')
     edit(backend, ',this.street?.update(t,e,s,r,a)}ambience(t)', '}ambience(t)')
+    edit(backend, 'setSource(){this.media.src=Yu("audio/easter-eggs/erquan-yingyue.zhang-peijian.mp3",this.base)}',
+         'setSource(){}')
+    edit(backend, 'musicDuck(t){tu(this.ctx).duck("music",t)}',
+         'musicDuck(t){globalThis.__ivMusicDuck=t;tu(this.ctx).duck("music",t)}')
+    edit('assets/GameUI-46ua2qt_.js', '路口的音箱仍在播放《二泉映月》', '在手机的音乐里收听海口原声')
+
+    # Retain the native synth fallback for the emote, including distance and stop.
+    emote = 'assets/backpackTemplates-B2Q6EGRR.js'
+    edit(emote, ',k0=[{url:"audio/emote/laowu.mp3"}]', '')
+    edit(emote, ',P0("./")?.load(k0)', '')
+    edit(emote, 'const s=t==="laowu"?P0("./"):null,l=s?.peek(k0);s&&l===void 0&&s.load(k0);'
+         'const c=[];if(l){const h=i.createBufferSource();h.buffer=l,h.connect(n),h.start(),'
+         'c.push(()=>h.stop())}else c.push(this.synthesise(i,t,n));',
+         'const c=[this.synthesise(i,t,n)];')
+
+    # Drive the radio through the native spatial oscillator used by other furniture.
+    # Keep the channel number, start/stop, listener attenuation, pan and radio bus.
+    radio = 'assets/peerTrialPose-D3PRDtun.js'
+    edit(radio, 'const $e=["river","kitchen","weave"].map(s=>[{url:`audio/furniture/radio-${s}.ogg`}]);',
+         'const $e=[[11,16,14,14,9,6,9,13],[7,11,18,16,13,11,9,4],[6,6,11,16,14,9,2,2]];')
+    edit(radio, 'if(o){const q=L.audioAssets("./"),ze=$e[V],he=q?.peek(ze);'
+         'if(!he){q?.load(ze),O=g.now+160;return}const ue=M.createBufferSource();'
+         'ue.buffer=he,ue.loop=!0,K=ue,ae=g.t%he.duration}else if(X==="water")',
+         'if(X==="water")')
+    edit(radio, 'K=yt[V][Math.floor(M)%8],ae=z?350:t?',
+         'K=(o?$e:yt)[V][Math.floor(M)%8],ae=z?350:o?146.83*2**(K/12):t?')
+    edit(radio, 'D=z?.28:t?Math.exp(-2.4*(M%1))', 'D=z?.28:t||o?Math.exp(-2.4*(M%1))')
