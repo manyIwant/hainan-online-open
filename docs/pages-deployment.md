@@ -1,3 +1,16 @@
+# 网页版发布和回滚
+
+## 新市民第一天（0.8.63-citizen.1，分片 `web-citizen-a78adf1963f4`）
+
+整站在开发机上由私有仓库的 `firstday/pages/build_site.py` 打好，`scripts/citizen_site.py pack` 切成分片放进 release `web-citizen-<前 12 位>`，`pages/citizen.lock.json` 记着每一片的 SHA-256。推到 `collaboration/8815-convergence` 以后，CI 核对、展开、发布，再从线上取样对一遍。
+
+- 城市是开放版（`genesis2` 的 `haikou-open`），不含 GlobalBuildingAtlas；署名和许可在 `credits.txt`，逐项列出。
+- 原版客户端的文件只用 8815.4 已经公开的那一批，脚本改动是固定的几处，见 `build-info.json` 和私有仓库的 `patch.json`。
+- 回滚：Actions 里找最近一次成功的 **8815 native Pages** 运行，选 **Re-run all jobs**。它用自己当时的提交和锁文件，十几分钟后线上回到 8815.4。要长期退回，在发布分支上 `git revert` 这次提交。浏览器里的旧文件由 `sw.js` 自己更新，不用清缓存。
+- 上一版线上 8815.4 提交为 `7e3ca434a9475495bc6eb75a1f30f2982b950795`（原成功部署 Actions run `50653275373`，本地回滚 tag `release-8815.4-online-7e3ca434`）。
+
+以下是 8815 的说明，回滚时还用得到。
+
 # 8815 网页版发布和回滚
 
 [固定入口](https://manyiwant.github.io/hainan-online-open/) 直接加载 8815 单人客户端。桌面端使用键盘和鼠标。进入「城市摄影」查看实际构建标识。设备上的首次资源加载速度会影响进城时间。浏览器存档和本机 8818 的存档分属不同来源。

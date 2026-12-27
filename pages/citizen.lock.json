@@ -1,0 +1,54 @@
+{
+  "schema": "hainan.citizen.site/1",
+  "version": "0.8.63-citizen.1",
+  "sha256": "a78adf1963f44456f224f332720b1d5b09aaf6f63cd38d25a75256d1aa39acd5",
+  "files": 26450,
+  "tag": "web-citizen-a78adf1963f4",
+  "parts": [
+    {
+      "file": "site-000.pack",
+      "sha256": "1174032cb543ccb4062b952fb42582604662209993202747ecea6cde2d422b28",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-001.pack",
+      "sha256": "c5feeff9014d6f7fb479daedccc1dacbdbe3a53007293bd574d3261db2338f5b",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-002.pack",
+      "sha256": "4f496b248257b4955cd59716542b3262552da229d10a74bcf073da0b67816439",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-003.pack",
+      "sha256": "d72e771a2d7a3664a6211d7513c5f65c86d65dbc9fb0fd8c73f12aa2633818ae",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-004.pack",
+      "sha256": "1d81d5dd1fd8666f9efdde46f42a3ee9195e9463d81d31beee529857975b6500",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-005.pack",
+      "sha256": "7de644e0947e5cbbbe24637f13505d8e8019b9dc49a4bfdbf24898f672972a46",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-006.pack",
+      "sha256": "cf0d1a23c64532e94960658a0101caa7112f32edf0d8fe149898c9f698530e52",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-007.pack",
+      "sha256": "a896cfc275972d90bb0bc2d6578a5db2b647f7a66c015cae291fdb254fd71e72",
+      "bytes": 50331648
+    },
+    {
+      "file": "site-008.pack",
+      "sha256": "a6ed2972ea191cd364fed23c9a663de38c037856b0012e36f9aacf66aec56b54",
+      "bytes": 39968233
+    }
+  ]
+}

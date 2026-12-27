@@ -23,20 +23,16 @@ jobs:
           persist-credentials: false
       - name: Test Genesis, Horizon, Cognition, R6 and audit Git history
         run: bash scripts/regression.sh
-      - name: Fetch hash-pinned web runtime
+      - name: Fetch the hash-pinned site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(jq -er '.tag | select(test("^web-8815-[0-9a-f]{12}$"))' pages/runtime.lock.json)
-          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'web-???.pack' -D "$RUNNER_TEMP/parts"
-      - name: Verify payload and assemble the native site
+          tag=$(jq -er '.tag | select(test("^web-citizen-[0-9a-f]{12}$"))' pages/citizen.lock.json)
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'site-???.pack' -D "$RUNNER_TEMP/parts"
+      - name: Verify every part and lay out the site
         run: |
-          python3 -B scripts/web_payload.py unpack "$RUNNER_TEMP/parts" "$RUNNER_TEMP/runtime"
-          python3 -B scripts/build_pages.py "$RUNNER_TEMP/runtime" _site
-          python3 -B scripts/verify_pages.py --folder _site
-          PAGES_SITE=_site node --test scripts/test_minimap.mjs
-          node --check _site/haikou-ui/components/minimap.js
-          node --check _site/__icons/runtime/entry.mjs
+          python3 -B scripts/citizen_site.py unpack "$RUNNER_TEMP/parts" _site
+          python3 -B scripts/verify_citizen.py --folder _site
           node --check _site/assets/startGame-BHCmz2UI.js
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -52,7 +48,7 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy 8815
+      - name: Deploy the citizen build
         id: publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
   verify:
@@ -64,10 +60,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Probe the HTTPS entry, ES modules, city owners and actor models
+      - name: Probe the HTTPS entry, start order, city, bridge and register
         run: |
           for attempt in 1 2 3 4 5; do
-            if python3 -B scripts/verify_pages.py; then exit 0; fi
+            if python3 -B scripts/verify_citizen.py; then exit 0; fi
             sleep 10
           done
           exit 1
