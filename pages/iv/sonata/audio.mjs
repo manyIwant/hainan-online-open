@@ -72,7 +72,7 @@ export function createAudio(ctx) {
   function update(scene,current,vol,paused) {
     const t=ctx.currentTime
     ramp(master.gain,vol.master,.035)
-    ramp(music.gain,paused?0:vol.music,.06)
+    ramp(music.gain,paused?0:vol.music*(globalThis.__ivMusicDuck??1),.06)
     ramp(field.gain,vol.ambient,.06)
     ambience(scene)
     if (id!==current) {
