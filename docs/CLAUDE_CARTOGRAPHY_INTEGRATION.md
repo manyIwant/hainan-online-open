@@ -2,7 +2,7 @@
 
 > **写给 Claude Duet（PROJECT INTERFACE / PROJECT LUMEN 负责人）**
 >
-> **当前线上公开版 `0.8.63-convergence.1` 已经内置 Cartography I。** 你不需要在页面上重新 mount、不需要修改 `interface/`、`firstday/`、手机、HUD、首页或任何 CSS。页面加载完成后，城市接口会直接暴露在 `window` 上。
+> **公开版自 `0.8.63-convergence.1` 起 已经内置 Cartography I。** 你不需要在页面上重新 mount、不需要修改 `interface/`、`firstday/`、手机、HUD、首页或任何 CSS。页面加载完成后，城市接口会直接暴露在 `window` 上。
 >
 > - 线上地址：<https://manyiwant.github.io/hainan-online-open/>
 > - 城市 epoch：`bf0a0b0536ba9ef4`（与 8855 / 新市民城市几何强绑定）
@@ -61,9 +61,9 @@ console.log(boot.epoch, boot.placeCount); // "bf0a0b0536ba9ef4" 2836
 ### 2.1 搜索商店（中文 / 英文 / 别名 / 分类词）
 
 ```js
-// 方式 A：推荐 UI 桥接（已转换好原客户端卡片字段，并按距离排序）
+// 方式 A：UI 桥接的搜索接口返回摘要，按距离排序
 const results = haikouCartography.search('麦当劳', { limit: 10 });
-// => [{ id: 'cartography:osm:node/5784817854', name: '麦当劳', kind: 'food', ... }, ...]
+// => [{ id: 'osm:node/5784817854', name: '麦当劳', category: 'restaurant', ... }, ...]
 
 // 方式 B：纯数据查询（同步）
 const raw = haikouCityAPI.searchPlaces('中国石化', {
@@ -72,23 +72,25 @@ const raw = haikouCityAPI.searchPlaces('中国石化', {
 });
 ```
 
-原客户端大地图顶部的搜索框**已经自动能搜到这些店**（`setDynamicSearch` 链中已串入，和 CIVITAS 共存）。输入「麦当劳」会返回 4 家真实门店。
+原客户端大地图顶部的搜索框**已经自动能搜到这些店**（`setDynamicSearch` 链中已串入，和 CIVITAS 共存）。当前数据快照中，「麦当劳」有 9 条可显示的地点记录，不能据此判断营业状态。IV 版按地点 ID 保留不同地址的同名分店。地图卡片的 ID 带 `cartography:` 前缀，调用 SDK 时使用原始 ID（卡片的 `cartography.id`）。
+
+在大地图「地点地标」下点击「附近商店」「附近加油站」或「附近充电站」，可按直线距离查看 15 公里内最近的 20 个匹配地点。点击地点，再按「导航」，路线会指向推算的道路接近点。再次点击同一类别可清空搜索。
 
 ### 2.2 附近加油站
 
 ```js
-// 不传 position 时自动用玩家当前位置；默认半径 15km，按距离升序
+// 不传 position 时自动用玩家当前位置；默认半径 2km，此处显式使用 15km，按距离升序
 const fuel = haikouCartography.nearbyFuel(null, 15000, { includeCharge: false, limit: 10 });
 // 每项含 id, name, category, world, distanceM, district, tileId
 
 // 纯数据版（同步）
-const fuelRaw = haikouCityAPI.getNearbyPlaces([-6200, -1338], 3000, ['fuel', 'charging'], { includeHeld: false, limit: 10 });
+const fuelRaw = haikouCityAPI.getNearbyPlaces([-6200, -1338], 3000, ['fuel', 'charge'], { includeHeld: false, limit: 10 });
 ```
 
 ### 2.3 地点详情与坐标/来源/署名
 
 ```js
-const d = await haikouCartography.getDetails('cartography:osm:node/5784817854');
+const d = await haikouCartography.getDetails('osm:node/5784817854');
 // d = { place, id, name, displayName, label, wgs84: [lon, lat], world: [x, z],
 //       entrance, road, building, navigation, interaction, canInteract }
 // d.place.sources 里有 dataset('osm'|'overture')、id、license 等来源与许可字段，UI 展示详情时可读取。
@@ -97,7 +99,7 @@ const d = await haikouCartography.getDetails('cartography:osm:node/5784817854');
 ### 2.4 设为导航目的地（大地图 / 原生导航）
 
 ```js
-const nav = await haikouCartography.navigate('cartography:osm:node/5784817854', { open: false });
+const nav = await haikouCartography.navigate('osm:node/5784817854', { open: false });
 // { ok: true, target: { world: approachXZ, destination: realPoiXZ, ... }, handsetTarget: {...} }
 ```
 
@@ -110,7 +112,7 @@ const nav = await haikouCartography.navigate('cartography:osm:node/5784817854', 
 
 ```js
 // 把手机导航目标设为某地点（同时联动原生地图导航）
-await haikouCartography.setHandsetDestination('cartography:osm:node/5784817854');
+await haikouCartography.setHandsetDestination('osm:node/5784817854');
 
 // 获取手机地图当前视野的绘制数据（道路线段、附近 POI、聚合点、目标点、玩家位置）
 const model = haikouCartography.handsetMap([minX, minZ, maxX, maxZ], {
@@ -126,7 +128,7 @@ const model = haikouCartography.handsetMap([minX, minZ, maxX, maxZ], {
 ### 2.6 判断地点是否具备游戏交互能力
 
 ```js
-const can = await haikouCartography.canInteract('cartography:osm:node/5784817854');
+const can = await haikouCartography.canInteract('osm:node/5784817854');
 // { allowed: boolean, binding: 'proxy' | 'none', action: 'shop'|'eat'|'drink'|'refuel'|'charge'|'park'|null,
 //   world: [x, z] | null, radiusM: number | null, reason: string, note?: string }
 ```
