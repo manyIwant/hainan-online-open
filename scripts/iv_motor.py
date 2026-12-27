@@ -63,3 +63,10 @@ def apply(site: Path):
             't.setSteer(o.steer),t.setLights(o.lights,o.blinkOn),t.ivPresent?.(o)')
     replace(view, 'a.setHeadlights(h.headlights),a.setStand?.(h.stand)',
             'a.setHeadlights(h.headlights),a.setStand?.(h.stand),a.ivPresent?.(h)')
+    # The optional flattened driving mesh batches all descendants irrespective
+    # of their render layers. Our prebuilt LOD1 already includes the cabin.
+    replace(site / 'assets/GMDebugOverlay-ni4c78E4.js',
+            'const t=i.car.group.visible?i.car:void 0',
+            'const t=i.car.group.visible&&!i.car.model.ivPresent?i.car:void 0')
+    replace(view, 'name:this.spec.name,hasRoof:this.spec.hasRoof',
+            'name:this.model?.ivName??this.spec.name,hasRoof:this.spec.hasRoof')

@@ -7,7 +7,7 @@ const motor = globalThis.__ivMotor = {
   car: null, bike: null, errors: [],
   label(slot) {
     const v = fleet[slot]
-    if (v) return {name:v.name, make:v.make, blurb:v.blurb}
+    if (v) return {name:v.name, make:v.make, en:v.make, blurb:v.blurb}
   },
   order(a,b) {
     return (fleet[a] ? slots.indexOf(a) : 99) - (fleet[b] ? slots.indexOf(b) : 99)
@@ -99,7 +99,7 @@ async function mount(model,spec,key) {
     if (stand) stand.visible=p.stand<.5
     const on=bike?p.headlights:p.lights.head
     lamp('Head',on?3:.05)
-    lamp('Tail',on?.8:.06)
+    lamp('Tail',on ? .8 : .06)
     lamp('Brake',(bike?p.braking:p.lights.brake)?3:.08)
     if (!bike) {
       lamp('Reverse',p.lights.reverse?2:.04)
@@ -119,10 +119,12 @@ async function mount(model,spec,key) {
         layers.set(o,o.layers.mask)
         o.layers.disableAll()
       })
+      model.ivName=spec.name
       model.ivPresent=present
     } else {
       for (const [o,mask] of layers) o.layers.mask=mask
       layers.clear()
+      delete model.ivName
       delete model.ivPresent
     }
     scene.visible=active
