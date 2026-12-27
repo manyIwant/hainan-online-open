@@ -9,9 +9,10 @@ import sys
 
 from citizen_site import check, ROOT
 from web_bundles import bundle_site
+from iv_arcade import apply as arcade
 from iv_facade import apply as surfaces, guard_delivery
 
-VERSION = '0.8.63-convergence.4.1'
+VERSION = '0.8.63-convergence.4.2'
 MODULES = ('human', 'motor', 'sonata', 'carto', 'parts')
 OLD_AUDIO = ('audio/music/', 'audio/easter-eggs/', 'audio/furniture/', 'audio/emote/')
 
@@ -54,6 +55,7 @@ def build(site):
 
     surfaces(site, replace)
     guard_delivery(site)
+    arcade(site)
     for key in list(assets):
         if key.startswith(OLD_AUDIO):
             replace(key, None)

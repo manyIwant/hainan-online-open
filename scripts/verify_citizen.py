@@ -66,11 +66,12 @@ credits = get('credits.txt').decode('utf-8', 'replace')
 assert 'OpenStreetMap' in credits and 'Overture' in credits, 'credits attribution missing'
 DATA = get('DATA-SOURCES.txt')
 assert DATA and b'OpenStreetMap' in DATA, 'DATA-SOURCES.txt missing'
-assert info['version'] == '0.8.63-convergence.4.1'
+assert info['version'] == '0.8.63-convergence.4.2'
 manifest = get('iv/assets.json')
 assert hashlib.sha256(manifest).hexdigest() == info['index']
 iv = json.loads(manifest)
-for key in ('iv/human/index.mjs', 'iv/motor/index.mjs', 'iv/sonata/index.mjs',
+for key in ('assets/tile.worker-CLVxuCzz.js', 'assets/rebuild.worker-cHpRAae2.js',
+            'iv/human/index.mjs', 'iv/motor/index.mjs', 'iv/sonata/index.mjs',
             'iv/carto/index.mjs', 'iv/parts/index.mjs', '__own/skin.bin.gz',
             'native/v5.glb', 'native/m06.glb', 'launch.mjs', 'sw.js'):
     body = get(key)
@@ -80,9 +81,18 @@ if n.folder:
     for key, pair in iv.items():
         body = get(key)
         assert [hashlib.sha256(body).hexdigest(), len(body)] == pair, key
+    arcade_tiles = {}
     for key, (h, length) in index.items():
         path = n.folder / 'assets/public' / h / key
         assert path.stat().st_size == length and hashlib.sha256(path.read_bytes()).hexdigest() == h, key
+        if key.startswith('city/tiles/') and key.endswith('.bin.gz'):
+            rows = json.loads(gzip.decompress(path.read_bytes()))['b']
+            outside = [row[0] for row in rows if not 0 <= row[0] < 20]
+            if outside:
+                assert set(outside) == {33}, (key, set(outside))
+                arcade_tiles[Path(key).name.split('.')[0]] = len(outside)
+    assert arcade_tiles == {'-5_-2':9, '-6_-1':4, '-6_-2':133, '-7_-2':18}, arcade_tiles
+    print('Arcade records', arcade_tiles)
     files = [p for p in n.folder.rglob('*') if p.is_file()]
     assert len(files) == info['files'] and sum(p.stat().st_size for p in files) == info['bytes']
 print('通过', info)
