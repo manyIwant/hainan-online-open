@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manyiwant.local/cartography/v1/cityplace.schema.json",
+  "title": "Haikou CityPlace v1 (8855 epoch bf0a0b0536ba9ef4)",
+  "$defs": {
+    "xz": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "lonLat": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "dataset",
+        "id",
+        "version",
+        "updated",
+        "lonLat"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "updated": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lonLat": {
+          "$ref": "#/$defs/lonLat"
+        },
+        "license": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ]
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "originalName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "providers": {
+          "type": "array"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "entrance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "source",
+        "world"
+      ],
+      "properties": {
+        "kind": {
+          "const": "mapped-building-entrance"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^node/[0-9]+$"
+        },
+        "world": {
+          "$ref": "#/$defs/xz"
+        }
+      }
+    },
+    "road": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "nodes",
+        "approach",
+        "distanceM",
+        "basis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^way/[0-9]+$"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "approach": {
+          "$ref": "#/$defs/xz"
+        },
+        "distanceM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "basis": {
+          "const": "projected-motor-road"
+        }
+      }
+    },
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceId",
+        "distanceM",
+        "basis",
+        "facade"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^b:"
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "distanceM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "basis": {
+          "enum": [
+            "contains",
+            "nearby"
+          ]
+        },
+        "facade": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "world",
+                "basis"
+              ],
+              "properties": {
+                "world": {
+                  "$ref": "#/$defs/xz"
+                },
+                "basis": {
+                  "const": "inferred-road-facing-edge"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "ring",
+        "source",
+        "accessCandidates"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "roof",
+            "building",
+            "mapped-area"
+          ]
+        },
+        "ring": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "$ref": "#/$defs/xz"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "accessCandidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "world",
+              "roadId",
+              "basis"
+            ],
+            "properties": {
+              "world": {
+                "$ref": "#/$defs/xz"
+              },
+              "roadId": {
+                "type": "string"
+              },
+              "basis": {
+                "const": "inferred-service-boundary-crossing"
+              }
+            }
+          }
+        }
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "modelXZ",
+        "offsetM",
+        "approachXZ",
+        "basis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "modelXZ": {
+          "$ref": "#/$defs/xz"
+        },
+        "offsetM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "approachXZ": {
+          "$ref": "#/$defs/xz"
+        },
+        "basis": {
+          "const": "legacy-inferred-not-entrance"
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "binding",
+        "world",
+        "radiusM",
+        "basis"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "shop",
+            "eat",
+            "drink",
+            "refuel",
+            "charge",
+            "park",
+            null
+          ]
+        },
+        "binding": {
+          "enum": [
+            "proxy",
+            "none"
+          ]
+        },
+        "world": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/xz"
+            }
+          ]
+        },
+        "radiusM": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "basis": {
+          "enum": [
+            "game-rule",
+            "unbound"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "binding": {
+                "const": "proxy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "world": {
+                "$ref": "#/$defs/xz"
+              },
+              "radiusM": {
+                "type": "number"
+              },
+              "basis": {
+                "const": "game-rule"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "binding": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "world": {
+                "const": null
+              },
+              "radiusM": {
+                "const": null
+              },
+              "basis": {
+                "const": "unbound"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cityPlace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "nameZh",
+        "nameEn",
+        "aliases",
+        "category",
+        "subcategory",
+        "district",
+        "districtStatus",
+        "geometry",
+        "lonLat",
+        "world",
+        "tileId",
+        "road",
+        "building",
+        "entrance",
+        "site",
+        "legacy",
+        "confidence",
+        "operatingStatus",
+        "updatedAt",
+        "verification",
+        "flags",
+        "sources",
+        "interaction"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(osm|ov):"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nameZh": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nameEn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "enum": [
+            "attraction",
+            "auto_service",
+            "bank",
+            "bus",
+            "cafe",
+            "charge",
+            "community",
+            "convenience",
+            "culture",
+            "dealer",
+            "food",
+            "fuel",
+            "government",
+            "hair",
+            "health",
+            "hospital",
+            "hotel",
+            "landmark",
+            "library",
+            "mall",
+            "market",
+            "neighbourhood",
+            "office",
+            "parcel",
+            "park",
+            "parking",
+            "pharmacy",
+            "repair",
+            "restaurant",
+            "retail",
+            "school",
+            "service",
+            "sport",
+            "supermarket",
+            "tea",
+            "toilet",
+            "transit"
+          ]
+        },
+        "subcategory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "district": {
+          "enum": [
+            "美兰区",
+            "龙华区",
+            "琼山区",
+            "秀英区"
+          ]
+        },
+        "districtStatus": {
+          "type": "string"
+        },
+        "geometry": {
+          "enum": [
+            "source-point",
+            "representative-point"
+          ]
+        },
+        "lonLat": {
+          "$ref": "#/$defs/lonLat"
+        },
+        "world": {
+          "$ref": "#/$defs/xz"
+        },
+        "tileId": {
+          "type": "string",
+          "pattern": "^-?[0-9]+_-?[0-9]+$"
+        },
+        "road": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/road"
+            }
+          ]
+        },
+        "building": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/building"
+            }
+          ]
+        },
+        "entrance": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/entrance"
+            }
+          ]
+        },
+        "site": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/site"
+            }
+          ]
+        },
+        "legacy": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/legacy"
+            }
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "operatingStatus": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "mapped",
+            "held"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "interaction": {
+          "$ref": "#/$defs/interaction"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verification": {
+                "const": "held"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "interaction": {
+                "properties": {
+                  "binding": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "category",
+        "district",
+        "world",
+        "tileId",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string"
+        },
+        "district": {
+          "type": "string"
+        },
+        "world": {
+          "$ref": "#/$defs/xz"
+        },
+        "tileId": {
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "mapped",
+            "held"
+          ]
+        }
+      }
+    },
+    "tile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "epoch",
+        "tileId",
+        "places"
+      ],
+      "properties": {
+        "epoch": {
+          "const": "bf0a0b0536ba9ef4"
+        },
+        "tileId": {
+          "type": "string"
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cityPlace"
+          }
+        }
+      }
+    }
+  },
+  "$ref": "#/$defs/cityPlace"
+}

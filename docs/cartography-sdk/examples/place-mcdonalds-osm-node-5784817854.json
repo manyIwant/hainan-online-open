@@ -1,0 +1,72 @@
+{
+  "aliases": [
+    "麦当劳",
+    "McDonald's"
+  ],
+  "building": null,
+  "category": "restaurant",
+  "confidence": null,
+  "district": "龙华区",
+  "districtStatus": "osm-working-boundary",
+  "entrance": null,
+  "flags": [],
+  "geometry": "source-point",
+  "id": "osm:node/5784817854",
+  "interaction": {
+    "action": "eat",
+    "basis": "game-rule",
+    "binding": "proxy",
+    "radiusM": 4,
+    "world": [
+      -6200.6876,
+      -1337.7808
+    ]
+  },
+  "legacy": null,
+  "lonLat": [
+    110.3327119,
+    20.041411
+  ],
+  "name": "麦当劳",
+  "nameEn": "McDonald's",
+  "nameZh": "麦当劳",
+  "operatingStatus": "unknown",
+  "road": {
+    "approach": [
+      -6194.7867,
+      -1335.33
+    ],
+    "basis": "projected-motor-road",
+    "distanceM": 6.39,
+    "id": "way/1540263695",
+    "name": "龙华一横街",
+    "nodes": [
+      -8483,
+      14024249245
+    ]
+  },
+  "site": null,
+  "sources": [
+    {
+      "category": "amenity=fast_food",
+      "dataset": "osm",
+      "id": "node/5784817854",
+      "license": "ODbL-1.0",
+      "lonLat": [
+        110.3327119,
+        20.041411
+      ],
+      "originalName": "麦当劳",
+      "updated": "2023-11-20T16:26:14Z",
+      "version": 2
+    }
+  ],
+  "subcategory": "amenity=fast_food",
+  "tileId": "-7_-2",
+  "updatedAt": "2023-11-20T16:26:14Z",
+  "verification": "mapped",
+  "world": [
+    -6200.6876,
+    -1337.7808
+  ]
+}

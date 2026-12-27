@@ -1,54 +1,54 @@
 {
   "schema": "hainan.citizen.site/1",
-  "version": "0.8.63-citizen.1",
-  "sha256": "a78adf1963f44456f224f332720b1d5b09aaf6f63cd38d25a75256d1aa39acd5",
-  "files": 26450,
-  "tag": "web-citizen-a78adf1963f4",
+  "version": "0.8.63-convergence.1",
+  "sha256": "5fec716cc85c761fccb0f1023cb60921c91319f7b90f5155302f7e9e13969e61",
+  "files": 27253,
+  "tag": "web-citizen-5fec716cc85c",
   "parts": [
     {
       "file": "site-000.pack",
-      "sha256": "1174032cb543ccb4062b952fb42582604662209993202747ecea6cde2d422b28",
+      "sha256": "8d9ceab4738cfb203cb2d2241b755f6b7127c364910cfcaffa61ab42c31805d3",
       "bytes": 50331648
     },
     {
       "file": "site-001.pack",
-      "sha256": "c5feeff9014d6f7fb479daedccc1dacbdbe3a53007293bd574d3261db2338f5b",
+      "sha256": "f329518e2b7634888f4f68710709bf28ff14e9f764c40445008090ddf2b86523",
       "bytes": 50331648
     },
     {
       "file": "site-002.pack",
-      "sha256": "4f496b248257b4955cd59716542b3262552da229d10a74bcf073da0b67816439",
+      "sha256": "c9cfb40af6022976903dc02363df40508ad98130ef61b269daaa7034653a85fe",
       "bytes": 50331648
     },
     {
       "file": "site-003.pack",
-      "sha256": "d72e771a2d7a3664a6211d7513c5f65c86d65dbc9fb0fd8c73f12aa2633818ae",
+      "sha256": "6a2e1e73bd5bfc6ecc73cac6e27b7c844309bd4112eff054a242d0adc569a520",
       "bytes": 50331648
     },
     {
       "file": "site-004.pack",
-      "sha256": "1d81d5dd1fd8666f9efdde46f42a3ee9195e9463d81d31beee529857975b6500",
+      "sha256": "80165924a41e493e0ff886a885588383131e1249421e18564362196a4c090cdd",
       "bytes": 50331648
     },
     {
       "file": "site-005.pack",
-      "sha256": "7de644e0947e5cbbbe24637f13505d8e8019b9dc49a4bfdbf24898f672972a46",
+      "sha256": "4d5ab88c6a84c41778f93b5359277eb4f059aecd117543400a6dcee78db28f58",
       "bytes": 50331648
     },
     {
       "file": "site-006.pack",
-      "sha256": "cf0d1a23c64532e94960658a0101caa7112f32edf0d8fe149898c9f698530e52",
+      "sha256": "1e94724fce3f03d4d36a42dbbfa32455100bc3459bfa9edf9fe36df85848c1af",
       "bytes": 50331648
     },
     {
       "file": "site-007.pack",
-      "sha256": "a896cfc275972d90bb0bc2d6578a5db2b647f7a66c015cae291fdb254fd71e72",
+      "sha256": "c5ea29d5189c0bc9c68ec0baff202c6bf30da8a2496abf5109587f92723be8cf",
       "bytes": 50331648
     },
     {
       "file": "site-008.pack",
-      "sha256": "a6ed2972ea191cd364fed23c9a663de38c037856b0012e36f9aacf66aec56b54",
-      "bytes": 39968233
+      "sha256": "6404d6cf0977834cc549986fb88c0f9800df201dc2d0c64db93ff9aacc9da63e",
+      "bytes": 43340197
     }
   ]
 }

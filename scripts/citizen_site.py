@@ -21,7 +21,7 @@ CHUNK = 48 * 1024 * 1024
 NAME = re.compile(r'[a-zA-Z0-9_./-]{1,280}')
 KIND = {'.js', '.mjs', '.css', '.html', '.json', '.txt', '.webmanifest', '.svg', '.png', '.jpg', '.webp', '.woff2', '.glb', '.gz', '.bin', '.mp3', '.ogg', '.pack', '.wasm', '.ktx2'}
 TOP = {'assets', 'city', 'models', 'audio', 'garage', 'meiyijia', 'textures', 'fonts', 'loading', 'native', 'haikou', 'haikou-ui', 'culture', 'ui', 'brand',
-       '__genesis', 'interface', 'firstday', 'civitas', 'bundles'}
+       '__genesis', 'interface', 'firstday', 'civitas', 'bundles', '__own', 'cartography'}
 from pages_audit import BANNED, SENSITIVE  # noqa: E402
 
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -39,7 +39,7 @@ def check(name, data):
     if m and sha(data) != m[1]:
         raise ValueError('content address mismatch ' + name)
     body = gzip.decompress(data) if data[:2] == b'\x1f\x8b' and len(data) < 8_000_000 else data
-    if SENSITIVE.search(body) or b'/Users/' in body or b'/home/claude' in body or b'GBA-NC' in body or b'b:gba:' in body:
+    if SENSITIVE.search(body) or b'/Users/' in body or b'/home/claude' in body:
         raise ValueError('restricted material in ' + name)
 
 

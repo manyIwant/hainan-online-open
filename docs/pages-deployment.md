@@ -1,13 +1,60 @@
 # 网页版发布和回滚
 
-## 新市民第一天（0.8.63-citizen.1，分片 `web-citizen-a78adf1963f4`）
+## 当前线上版本：增强集成版 `0.8.63-convergence.1`
 
-整站在开发机上由私有仓库的 `firstday/pages/build_site.py` 打好，`scripts/citizen_site.py pack` 切成分片放进 release `web-citizen-<前 12 位>`，`pages/citizen.lock.json` 记着每一片的 SHA-256。推到 `collaboration/8815-convergence` 以后，CI 核对、展开、发布，再从线上取样对一遍。
+在 Claude 已完成并验收的「新市民第一天 + 世纪大桥」候选版 `0.8.63-citizen.1`（源码提交 `ed4375596b60d5647a79b1e9756fad1e453c4441`）之上做增量集成，**首页、手机、HUD、过场、光照基准与「新市民第一天」主线全部沿用 Claude 版本，不做 UI 重设计**。
 
-- 城市是开放版（`genesis2` 的 `haikou-open`），不含 GlobalBuildingAtlas；署名和许可在 `credits.txt`，逐项列出。
-- 原版客户端的文件只用 8815.4 已经公开的那一批，脚本改动是固定的几处，见 `build-info.json` 和私有仓库的 `patch.json`。
-- 回滚：Actions 里找最近一次成功的 **8815 native Pages** 运行，选 **Re-run all jobs**。它用自己当时的提交和锁文件，十几分钟后线上回到 8815.4。要长期退回，在发布分支上 `git revert` 这次提交。浏览器里的旧文件由 `sw.js` 自己更新，不用清缓存。
-- 上一版线上 8815.4 提交为 `7e3ca434a9475495bc6eb75a1f30f2982b950795`（原成功部署 Actions run `50653275373`，本地回滚 tag `release-8815.4-online-7e3ca434`）。
+- 线上固定入口：<https://manyiwant.github.io/hainan-online-open/>（无需 GitHub 登录，无需本地服务器，建议电脑 Chrome / Edge 键盘鼠标游玩）。
+- 发布分支：`collaboration/8815-convergence`。
+- 发行包切分与解锁流程与 `0.8.63-citizen.1` 相同：分片上传至 `web-citizen-<12hex>` Release，`pages/citizen.lock.json` 固定每片 SHA-256 与整包 SHA-256；Actions 下载、逐片校验、展开并再次全量校验后发布，发布完再从 HTTPS 探测入口、脚本顺序、城市瓦片、世纪大桥、名册与 Cartography 分片。
+
+### 相比 `0.8.63-citizen.1` 新增内容
+
+1. **`haikou-look` 质感与绘制优化（`e43c8e2` 第一轮已验证部分）**
+   - 材质质感/对比细节、接触阴影、路灯状态平滑（减少反复重编译材质）、分格可见性剔除、倒影随光照变化刷新等。
+   - 模块挂在 `/__own/`，脚本顺序为：`__own/start.mjs` → `haikou-ui/boot.js` → `interface/client/boot.js` → `firstday/client/boot.js` → `assets/siteEntry-*` → `__genesis/flora/flora.mjs` → `cartography/boot.mjs`。
+   - **两处按 M5 WebGPU 实机安全与完成度默认关闭**：
+     - `unseen: false`：水面遮挡查询（`occlusionTest`）在 Three.js WebGPU 预分配查询池上动态加槽，会触发 `Query index (1) exceeds the number of queries (1) in occlusionQuerySet` 并使 command buffer 失效。关闭 `unseen` 后其余全部保留，`mirror()` 仍按光照变化刷新倒影。
+     - `CONFIG.fronts` 保持 `false`：第二轮 40 种原创立面贴图在作者交接文档中标为未完成（clean/lived 风格待选、雨天 16 贴图槽未核对、`play.py` 未接入网页版），不强行开启半成品。
+   - `bootstrap.js` 白名单加入 `own`、`carto`、`cartoAttach`、`ui`，保证 `?own=0` / `?carto=0` 调试参数生效。
+
+2. **Cartography I 城市语义与真实 POI（城市 epoch `bf0a0b0536ba9ef4`，与当前城市几何完全一致）**
+   - **2,836 个真实地点**（`mapped` 2,687 个供 UI 展示，`held` 149 个审计留档默认隐藏），**37 个分类**，覆盖海口美兰、龙华、琼山、秀英四区。
+   - **真实商店搜索**：大地图搜索框接入 Cartography（与 CIVITAS 搜索链共存、去重）。此前海口因 `world.id !== 'nanning'` 搜索商店返回 0 条；现在搜「麦当劳」返回 4 家真实门店，搜「中国石化」等直接出结果。
+   - **大地图视口 POI 图钉**：在原世界地图上用原客户端 glyph 与卡片渲染视口内真实 POI（按缩放级别控制密度，自动剔除与原生同名 60m 内重复点，同步左侧图例分类计数）。不改 `haikou-ui` / `interface` 任何 CSS 与 DOM 布局。
+   - **地点导航**：`cartography.mjs` 适配层 + 原生 `mapNavigation.start`，导航路线终点设为 `getNavigationTarget(id).world`（最近机动车道接近点），地图图钉保持在真实 POI 坐标 `destination`。
+   - **附近加油站**：`haikouCartography.nearbyFuel()` 与 SDK `getNearbyPlaces` 提供按距离排序的真实加油站/充电站查询。
+   - **「按 F」代理交互**：原生交互目标（油站、便利店、门、摊贩等）在 12m 内一律优先；仅在无原生目标且玩家靠近真实 POI 的代理锚点（9m 内）时，提供「地点详情 / 导航前往」交互与小型信息卡（标明「现实地点」，附坐标与 OSM/Overture 署名，绝不伪装成已扣款商业系统）。不启用研究代码里的 `serviceBook` 经济扣款模块，避免影响主线存档。
+   - **GBA 数据字段完整保留**：按制作人明确指令，GBA 相关字段与关联编号（如 `b:gba:`、`GBA-NC`）在数据中一个不动，打包门禁不拦截 GBA 字段；公开包仍使用 `haikou-open` 开放版城市几何，不打包 GBA 模型。`credits.txt` 与 `DATA-SOURCES.txt` 如实列出 OSM（ODbL-1.0）、Overture Maps（CDLA-Permissive-2.0 / CC0-1.0 / Apache-2.0）及建筑关联引用来源说明。
+   - **Claude 接入文档与 SDK 类型定义**：见仓库 [`CLAUDE_CARTOGRAPHY_INTEGRATION.md`](CLAUDE_CARTOGRAPHY_INTEGRATION.md) 和 [`cartography-sdk/`](cartography-sdk/)（`.d.mts` / `.md` 只放仓库文档目录，不进静态发布包）。
+
+3. **数据完整性与内容寻址强校验**
+   - 构建时强制核对所有 `assets/public/<64hex>/...` 文件的 SHA-256 与路径中的内容地址一致（本次共 15,092 个全部通过），不一致立即中止构建。
+   - `citizen_site.py` 保留文件后缀白名单、单文件 < 50 MB、敏感路径/凭据（`SENSITIVE`、`.ssh`/`.pem`/私钥/token 等）、`/Users/`、`/home/claude` 本机路径检查；按制作人要求移除 `GBA-NC` / `b:gba:` 字符串拦截。
+
+### 回滚（两层回滚目标，均保留可重跑）
+
+浏览器端无需手动清缓存：`launch.mjs` 会注册新 `sw.js` 并等待 `controllerchange` 后再按新顺序加载模块，旧分片由哈希隔离不会混用。
+
+1. **回滚到 Claude 原版候选预览 `0.8.63-citizen.1`（推荐第一回滚位）**
+   - 发行提交：`14633af3e8fe7bdce7d2ad6372d47f2eef20f97a`
+   - 分片 Release tag：`web-citizen-a78adf1963f4`
+   - 原成功部署 Actions run：`52060822048`（仓库 Actions → **8815 native Pages** → 找到该次成功运行 → **Re-run all jobs**，它会用原提交和当时的 `pages/citizen.lock.json` 重新构建、发布并跑线上校验）。
+   - 或永久回退代码：在 `collaboration/8815-convergence` 分支对增强版发行提交执行 `git revert <sha>` 后 `git push`（切勿强推覆盖历史）。
+2. **回滚到更早的线上 8815.4**
+   - 提交：`7e3ca434a9475495bc6eb75a1f30f2982b950795`
+   - 远端备份 tag：`release-8815.4-online-7e3ca434`（指向上述提交）
+   - 原成功部署 Actions run：`50653275373`（同样用 **Re-run all jobs** 恢复）。
+
+### 不纳入本次公开包的成果及原因
+
+- `wip-dealer` 领车流程：半成品，作者交接注明选点未完成、把 8 件事改成 9 件事的流程未走通。保留已验证的「新市民第一天」8 件事 + 手机内已有「车辆」叫车功能。
+- LUMEN 实时全局光照（`44003b6`）：作者标为非默认备用分支，室内窗光与 M5 实测未完成，用户曾指示保留 8855 光照基准即可。
+- 第二轮 40 种原创立面贴图（clean/lived 全套）：作者交接文档明确标未完成，详见上文 `fronts: false` 说明。
+- `haikou-look` 的 `unseen` 水面遮挡查询：因 M5 WebGPU 遮挡查询池越界默认关闭（`unseen: false`）。
+- 研究版经济扣款 `serviceBook`：属于 Cartography 研究运行时绑定，未在线上公开版启用，避免干扰「新市民第一天」平衡。
+
+---
 
 以下是 8815 的说明，回滚时还用得到。
 
