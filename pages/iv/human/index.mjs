@@ -100,7 +100,10 @@ function pose(h, {explore: ex, camera, dt}) {
     h.group = group
     h.player = player
   }
-  const ride = !!ex.scooter?.riding, car = ex.driving && ex.car === ex.miniEV
+  const ride = !!ex.scooter?.riding
+  const slot = globalThis.__ivMotor?.[ride ? 'bike' : 'car']
+  const motor = slot && slot.model === (ride ? ex.scooter : ex.car)?.model ? slot : null
+  const car = ex.driving && !!ex.car && (ex.car === ex.miniEV || !!motor)
   const seated = ride || car
   if (!group.visible || ex.firstPersonView || player.swimming || player.down ||
       player.isCrouched || (ex.driving && !car) || (ex.aboard && !seated) ||
@@ -126,18 +129,17 @@ function pose(h, {explore: ex, camera, dt}) {
   motion.landing = actor.air && player.grounded && !seated ? 1 : motion.landing*Math.exp(-step*12)
   actor.air = player.grounded === false && !seated
 
-  const motor = globalThis.__ivMotor?.[ride ? 'bike' : 'car']
   const key = ride ? (motor?.id?.startsWith('m01') ? 'ebike' : 'scooter')
     : motor?.id?.startsWith('m03') ? 'rickshaw' : 'micro'
   const base = seats[key]
   const spec = motor?.anchors?.Seat && seated ? {...base, anchors: {...base.anchors, ...motor.anchors}} : base
-  const steer = ride ? ex.scooter.steerAngle : ex.miniEV?.model?.wheels?.[0]?.steer?.rotation.y
+  const steer = ride ? ex.scooter.steerAngle : ex.car?.model?.wheels?.[0]?.steer?.rotation.y
   h.seat += ((seated ? 1 : 0) - h.seat)*(1-Math.exp(-15*step))
   if (h.seat < .002) h.seat = 0
   if (seated) {
     const anchor = motor?.scene?.getObjectByName('A_Seat')
     if (anchor) anchor.getWorldPosition(target)
-    else (motor?.scene ?? (ride ? ex.scooter : ex.miniEV).group).localToWorld(target.fromArray(spec.anchors.Seat))
+    else (motor?.scene ?? (ride ? ex.scooter : ex.car).group).localToWorld(target.fromArray(spec.anchors.Seat))
     group.worldToLocal(target)
     target.y -= .867
   } else target.set(0,0,0)
@@ -152,6 +154,7 @@ function pose(h, {explore: ex, camera, dt}) {
   state.frames++
   state.pose = seated ? key : actor.air ? 'air' : actor.gait > 3.3 ? 'run'
     : actor.gait > .1 ? 'walk' : Math.abs(turn) > .08 ? 'turn' : 'idle'
+  state.vehicle = seated ? motor?.id ?? null : null
   state.speed = speed
   state.lod = +far
   show(h)
