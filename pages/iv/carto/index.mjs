@@ -30,6 +30,7 @@ function install(browser) {
     b.style.cssText = 'justify-content:center;flex:1 0 auto;padding-inline:.5em'
     b.title = '15 公里内，最多显示最近的 20 个地点'
     b.addEventListener('click', () => {
+      if (browser.selected) browser.hooks.select(null)
       browser.kind = 'all'
       browser.input.value = browser.query === query ? '' : query
       browser.input.dispatchEvent(new Event('input', {bubbles:true}))
@@ -41,6 +42,7 @@ function install(browser) {
   browser.refresh = function (...args) {
     const result = refresh.apply(this,args)
     bar.hidden = this.activeTab === 'home'
+    bar.style.display = bar.hidden ? 'none' : 'flex'
     for (const b of bar.children) b.setAttribute('aria-pressed', String(this.query === b.textContent))
     if (!bar.hidden && categories.has(this.query)) this.listTitle.textContent = '附近 · 15 公里内'
     return result
