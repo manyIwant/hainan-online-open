@@ -32,3 +32,17 @@ def apply(site, replace):
     assert src.count('{unseen: false}') == 1
     start.write_text(src.replace('{unseen: false}', """{unseen: false,
   look: new URLSearchParams(location.search).get('fronts') === '0' ? null : 'lived'}"""))
+    # Build expressions instead of assigning outside a TSL Fn stack.
+    wall = site / '__own/surfaces.mjs'
+    src = wall.read_text()
+    for a, b in (
+        ('let c = was, a, tone', 'let c = was, finish = r, a, tone'),
+        ('c.rgb.assign(mix(c.rgb, vec3(lum(c.rgb)).mul(1.06), age.mul(cfg.bleach).mul(solid)))',
+         'c = vec4(mix(c.rgb, vec3(lum(c.rgb)).mul(1.06), age.mul(cfg.bleach).mul(solid)), c.a)'),
+        ('r.assign(r.sub(a.y.mul(.42).mul(bare).mul(ours).mul(solid)).add(wet.mul(.15)))',
+         'finish = r.sub(a.y.mul(.42).mul(bare).mul(ours).mul(solid)).add(wet.mul(.15))'),
+        ('s.roughnessNode = r.add(a.x', 's.roughnessNode = finish.add(a.x'),
+    ):
+        assert src.count(a) == 1, a
+        src = src.replace(a, b)
+    wall.write_text(src)
