@@ -57,7 +57,7 @@ globalThis.__ivParts = function ({camera,view}) {
   if (!near && !racks) return
   try {
     if (!racks) {
-      racks = fit(globalThis.__own.T,[-8060.70,2.75,-3222.2],[3.66,6.66,9.66,12.66,15.66],[-3.4,3.4])
+      racks = fit(globalThis.__own.T,[-8060.70,2.75,-3222.2],[2.95,5.95,8.95,11.95,14.95],[-3.15,3.65])
       view.scene.add(racks)
     }
     racks.visible = near && !globalThis.__fd?.scenes?.inside()
