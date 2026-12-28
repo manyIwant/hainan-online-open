@@ -11,10 +11,11 @@ from citizen_site import check, ROOT
 SOURCE = ROOT / 'streets'
 PIN = 'efea56594b580f1cbf16a6afbd9f9ef9b383dd78ffb6fc8e8f3912bd59853c60'
 BASES = {
+    '0.8.63-convergence.6': '3bd3d68ffff5107bcb4b5752a7abbf41f29bc5881d83b40e443967b6f6383837',
     '0.8.63-convergence.4.2': PIN,
     '0.8.63-convergence.5': '444ee1359aa810d5b34e0febd64492f5d5cf384771346c512ea575f66881f169',
 }
-VERSION = '0.8.63-convergence.5-streets.1'
+VERSION = '0.8.63-living-streets.1'
 
 
 def sha(data):
@@ -33,7 +34,7 @@ def patch_worker(src, rebuild):
         raise ValueError('Missing wall builder')
     # Detail is added to the renderer's existing near batch. None enters the physics arrays.
     call = (f'if(o&&{supported}&&we&&!t.glazedEdges?.has(le)&&'
-            f'(k||le===t.frontFace))hnStreetDetail({box},e,{start},{end},C,B,b.id,k,A);')
+            f'(k||le===t.frontFace))hnStreetDetail({box},e,{start},{end},C,B,b.id,k,A,0,b.bayWidth,T,G-C,p);')
     src = once(src, 'we&&te.add(le);', 'we&&te.add(le);' + call)
     # The 33 -> 11 remapping in IV.2 remains authoritative, including arcade recesses.
     endpoint, lintel = ('P','_') if rebuild else ('N','E')
@@ -100,11 +101,17 @@ def compose(site):
     source = (site / key).read_bytes()
     if sha(source) != '8d15f2fce81b1679061700035a7f5d5c5d839a9b87c8ce5e532f07aed804a8a5':
         raise ValueError('Changed flora source')
-    files[key] = patch_flora(source.decode())
+    from living_tropic import transform
+    files[key] = transform(patch_flora(source.decode()))
     packs = json.loads(read('sw.js').splitlines()[1].split(' = ',1)[1])
     if packs.keys() & files.keys():
         raise ValueError('Changed modules require fresh transport bundles')
     files['index.html'] = once(read('index.html'), 'launch.mjs?v=' + info['version'], 'launch.mjs?v=' + VERSION)
+    from living_perf import renderer, human, motor, RENDERER, HUMAN, MOTOR
+    for path, patch in ((RENDERER,renderer),(HUMAN,human),(MOTOR,motor)):
+        files[path] = patch(read(path))
+    if files.keys() & packs.keys():
+        raise ValueError('Rebundle changed files')
     return files
 
 

@@ -34,4 +34,6 @@ jobs:
           python3 -B scripts/v_streets.py "$base" "$out"
           python3 -B scripts/test_v_streets.py "$base" "$out"
           for f in "$out"/__own/*.mjs "$out"/__genesis/flora/flora.mjs "$out"/firstday/client/{fleet,shop}.js "$out"/assets/{tile,rebuild}.worker-*.js; do node --check "$f"; done
+          node streets/test-tropic.mjs "$out"
+          node --check "$out"/assets/three.webgpu-CrbQmvQj.js
           node scripts/test_iv_carto.mjs "$out"
