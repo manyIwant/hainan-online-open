@@ -17,14 +17,20 @@ export function cladding(T, q, original, bare, age) {
   const trim = mix(pigment,vec3(1.16,.98,.70),historic)
   const panel = mix(trim,vec3(.78,.92,1.05),office)
   const bay = fract(units.x).toVar(), floorY = fract(units.y).toVar()
-  const aa = fwidth(units.y).max(.002).toVar()
+  const aa = fwidth(units).length().max(.002).toVar()
   const near = smoothstep(.025,.18,aa).oneMinus()
   const line = (x,w) => smoothstep(w,aa.add(w),x).oneMinus()
   const joint = line(abs(floorY.sub(.98)),.013).mul(near)
-  const sill = smoothstep(.70,.82,floorY).mul(smoothstep(.82,1,floorY).oneMinus())
-  const drip = smoothstep(.28,.47,abs(bay.sub(.5))).mul(sill).mul(old)
-  // Recessed floor seams and downward runoff stop at the glass and awning masks.
-  const tint = panel.mul(float(1).sub(joint.mul(.21)).sub(drip.mul(.19)))
+  // Wall v increases downwards. Pick two different runoff lengths at the
+  // jambs of each bay. Fade narrow streaks with the footprint of a pixel.
+  const edge = abs(bay.sub(.5))
+  const weather = fract(floor(units.x.mul(2)).mul(.617).add(lot)).toVar()
+  const trail = edge.sub(weather.mul(.08).add(.26)).abs()
+  const wet = line(trail,.022).mul(smoothstep(.63,.73,floorY))
+    .mul(smoothstep(.71,weather.mul(.2).add(.8),floorY).oneMinus()).mul(weather).mul(old).mul(near)
+  const ledge = smoothstep(.86,.98,floorY).mul(old).mul(near)
+  const runoff = vec3(.42,.35,.40).mul(wet).add(ledge.mul(.12))
+  const tint = panel.mul(vec3(1).sub(joint.mul(.21)).sub(runoff))
   return original.mul(mix(vec3(1),tint,bare.clamp(0,1)))
 }
 
