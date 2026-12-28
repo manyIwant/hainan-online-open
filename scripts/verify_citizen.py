@@ -66,7 +66,7 @@ credits = get('credits.txt').decode('utf-8', 'replace')
 assert 'OpenStreetMap' in credits and 'Overture' in credits, 'credits attribution missing'
 DATA = get('DATA-SOURCES.txt')
 assert DATA and b'OpenStreetMap' in DATA, 'DATA-SOURCES.txt missing'
-assert info['version'] == '0.8.63-convergence.5'
+assert info['version'] == '0.8.63-convergence.6'
 manifest = get('iv/assets.json')
 assert hashlib.sha256(manifest).hexdigest() == info['index']
 iv = json.loads(manifest)

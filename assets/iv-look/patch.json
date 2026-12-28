@@ -1,0 +1,184 @@
+{
+ "title": "8855 的优化和质感：在内存里改的接口",
+ "files": {
+  "createWebGPUScene-b6_W647S.js": {
+   "sha256": "9ef56209241c9b8f8c1a594f655138928634484eb01aa7af55fa2c3dba45d30c",
+   "edits": [
+    {
+     "old": "t.runSceneFrame(()=>{",
+     "new": "t.runSceneFrame(()=>{globalThis.__own?.before(s,a,f,M);",
+     "why": "画每一帧之前做一次我们自己的准备：分格子、看住路灯"
+    },
+    {
+     "old": "try{O&&Q.render(s,a,f,\"high\",y.mirrorHidden)",
+     "new": "try{O&&globalThis.__own?.mirror(Q,s,a,f)!==!1&&Q.render(s,a,f,\"high\",y.mirrorHidden)",
+     "why": "水面全被楼挡住时不再为倒影重画整座城；站着不动时光变了也重画一次"
+    },
+    {
+     "old": "hainan.light(S,O(),o),C>.002",
+     "new": "hainan.light(S,O(),o),globalThis.__own?.look(S,o,U,O()),C>.002",
+     "why": "读到这一帧的太阳、天空和路灯，供别的部分用"
+    }
+   ]
+  },
+  "VegetationRoomClip-DYQN9Cgl.js": {
+   "sha256": "0dd724f0f9079a8dbf7f25f527e37523a75b8316d09dee2afa8c67e4e3a2d290",
+   "edits": [
+    {
+     "old": "ze.prototype._updateDrawParameters.call(this,e,t,n,r);",
+     "new": "ze.prototype._updateDrawParameters.call(this,e,t,n,r),globalThis.__own?.split(this,e,r);",
+     "why": "一平方公里的瓦片只画看得见的格子，三角形和画面都不变"
+    }
+   ]
+  },
+  "NativeMaterials-CBc83UIc.js": {
+   "sha256": "1c6945804fca3bc840d3f01ea96988072f6909cf820a819bcaeacc0fc28a02fc",
+   "edits": [
+    {
+     "old": "e.positionNode=s.positionNode,k&&!ie&&gs(s,e),fs(s,t),s.name=e.name;",
+     "new": "globalThis.__own?.material(s,e,U?.id,y),e.positionNode=s.positionNode,k&&!ie&&gs(s,e),fs(s,t),s.name=e.name;",
+     "why": "材质做好以后加质感：路面颗粒、墙面、车漆和玻璃的反光、树叶透光；颜色和画法不变"
+    }
+   ]
+  },
+  "NodePostProcessing-ka_PjFWA.js": {
+   "sha256": "0199c19aed76cd9dd110ea5267fed21487d7e22842ec8963a270288ae1e29b87",
+   "edits": [
+    {
+     "old": "c.getTexture(\"normal\").type=Wt,c.getTexture(\"ssr\").type=Wt;const x=",
+     "new": "c.getTexture(\"normal\").type=Wt,c.getTexture(\"ssr\").type=Wt,globalThis.__own?.scenePass(c);const x=",
+     "why": "借用主画面的深度，算东西挨着的地方有多暗"
+    }
+   ]
+  },
+  "NativeMaterialRegistry-BNnbpXf7.js": {
+   "sha256": "c05092f843f5e943466957b29a038918706666482077b4aaf7c1ef4548901843",
+   "edits": [
+    {
+     "old": "Re.mulAssign(ae.r.mul(1.15));const Ae=",
+     "new": "globalThis.__own?.front({paint:Re,base:p.rgb,px:ae,uv:S,layer:Zt,view:g,side:C,up:I,out:h,relief:z,grid:P,a:Xe,b:Is,c:ns,pa:e(N.x),pb:e(N.y),seed:A})||Re.mulAssign(ae.r.mul(1.15));const Ae=",
+     "why": "外墙上色时换成我们自己的立面：雨棚、晾的衣服、花草各有颜色；关掉时照旧"
+    },
+    {
+     "old": "he.mulAssign(It.r.mul(1.15));const Zt=",
+     "new": "globalThis.__own?.front({paint:he,base:c.rgb,px:It,uv:x,layer:_t,view:l,side:v,up:T,out:u,relief:I,grid:R,a:pe,b:ie,c:Wt,pa:e(b.x),pb:e(b.y),seed:y})||he.mulAssign(It.r.mul(1.15));const Zt=",
+     "why": "同上，另一种外墙材质"
+    },
+    {
+     "old": "const be=pt(pe,z.sample(q(ms,Zt)),L.sample(q(S,Wt))).xyz",
+     "new": "const be=pt(pe,globalThis.__own?.lean(z.sample(q(ms,Zt)))??z.sample(q(ms,Zt)),L.sample(q(S,Wt))).xyz",
+     "why": "我们的凹凸图多存了高度和颜色标记，把法线还原出来再用"
+    },
+    {
+     "old": "const Ot=tt(Rt,I.sample(P(Ct,_t)),S.sample(P(x,gt))).xyz",
+     "new": "const Ot=tt(Rt,globalThis.__own?.lean(I.sample(P(Ct,_t)))??I.sample(P(Ct,_t)),S.sample(P(x,gt))).xyz",
+     "why": "同上，另一种外墙材质"
+    },
+    {
+     "old": "Y(pe,()=>{const be=gt(xt(1,ae.a).div(.37),0,1).toVar();",
+     "new": "Y(pe,()=>{globalThis.__own?.crisp(ae,S);const be=gt(xt(1,ae.a).div(.37),0,1).toVar();",
+     "why": "近看时墙、窗框、玻璃的边界保持清楚"
+    },
+    {
+     "old": "X(Rt,()=>{const Ot=it(ht(1,It.a).div(.37),0,1).toVar();",
+     "new": "X(Rt,()=>{globalThis.__own?.crisp(It,x);const Ot=it(ht(1,It.a).div(.37),0,1).toVar();",
+     "why": "同上，另一种外墙材质"
+    },
+    {
+     "old": "g=Gs(r).max(.1),h=m.mul(6).div(qr.y.mul(o.element(1).y).mul(g).max(1)).clamp(1,4)",
+     "new": "g=Gs(r).max(.1),h=m.mul(6).div(qr.y.mul(o.element(1).y).mul(g).max(1)).clamp(1,l.lessThan(639.5).select(4,1))",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "const N=f(m).toVar(),A=M.rgb.toVar();M.rgb.mulAssign(p(.06,.5,N));",
+     "new": "const N=f(m).toVar();globalThis.__own?.count?.({lens:m,time:g,on:N,colour:M});const A=M.rgb.toVar();M.rgb.mulAssign(p(.06,.5,N));",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    }
+   ]
+  },
+  "tile.worker-CLVxuCzz.js": {
+   "sha256": "46135aad10a8455547d1b7a1b19bb5b9e93af373ea0e45cac7d76f68b6301611",
+   "edits": [
+    {
+     "old": "va(T,H.ring)<=Y3)})){",
+     "new": "va(T,H.ring)<=Y3&&(R.twin=G,!0))})){",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "const he=new Set;for(const me of v)if(me!==R&&me.out&&(me.pieces.length||me.delivered.length)){const se=ky(te,me.u);se!==\"U\"&&he.add(se)}",
+     "new": "const he=new Set;let ivL=!1;for(const me of v)if(me!==R&&me.out&&(me.pieces.length||me.delivered.length||me.dropped)){const se=ky(te,me.u);se!==\"U\"&&he.add(se);if(me.dropped&&se===\"S\")for(const q of A.find(q=>q.bi===me.twin)?.arms??[])q.out&&(q.pieces.length||q.delivered.length)&&ky(te,q.u)===\"L\"&&!he.has(\"L\")&&(he.add(\"L\"),ivL=!0)}",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "const ge=Joe(ae.length,he),",
+     "new": "const ge=Joe(ae.length,he).map(q=>ivL&&q===\"L\"?\"LS\":q),",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "const C=I.map(({head:S,junction:v,approach:F,arm:R})=>({tile:S.tile",
+     "new": "const ivS=g.filter(j=>j.phaseSource===\"signals\").sort((x,y)=>x.id<y.id?-1:1),ivD=new Set;for(const a of ivS){if(ivD.has(a))continue;ivD.add(a);const q=[a];for(const b of q)for(const c of ivS)!ivD.has(c)&&Math.hypot(b.centre[0]-c.centre[0],b.centre[1]-c.centre[1])<75&&(ivD.add(c),q.push(c));for(const c of q.slice(1)){let n=0;for(const x of c.arms)for(const y of a.arms)Math.abs(x.zebra.ux*y.zebra.ux+x.zebra.uz*y.zebra.uz)>.9&&(n+=x.group===y.group?1:-1);c.phase=a.phase+(n<0?32:0)&63}}const C=I.map(({head:S,junction:v,approach:F,arm:R})=>({tile:S.tile",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "function aA(t,e,o,n,s,r,a,i){const l=by[i>>7]||by[0]",
+     "new": "function ivPanel(t,e,o,n,s,r,a,b,i){const q=[[-a,-b],[a,-b],[a,b],[-a,b]].map(([x,y])=>t.v(e-r*x,o+y,n+s*x,s,0,r,x,y,i,.02,.02,.02));t.tri(q[0],q[2],q[1]);t.tri(q[0],q[3],q[2])}function aA(t,e,o,n,s,r,a,i){const l=by[i>>7]||by[0]",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "})};w(i-.8)",
+     "new": "});const iv=I-m-.68;if(iv>.7){const X=o+c*iv,Y=s+h*iv;$e(t,X,Y,.44,.12,_-.36,_+.36,f,k5),$e(t,X,Y,.03,.03,_+.36,n+u-.1,0,k5),ivPanel(e,X+r*.14,_,Y+a*.14,r,a,.40,.32,rA(5,l,A))}};w(i-.8)",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    }
+   ]
+  },
+  "rebuild.worker-cHpRAae2.js": {
+   "sha256": "d5daa5e1c4db002d82197f31d3373850c731899e201c4b41d977612e22335228",
+   "edits": [
+    {
+     "old": "R2(T,H.ring)<=$3)})){",
+     "new": "R2(T,H.ring)<=$3&&(R.twin=G,!0))})){",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "const ce=new Set;for(const me of S)if(me!==R&&me.out&&(me.pieces.length||me.delivered.length)){const se=zy(te,me.u);se!==\"U\"&&ce.add(se)}",
+     "new": "const ce=new Set;let ivL=!1;for(const me of S)if(me!==R&&me.out&&(me.pieces.length||me.delivered.length||me.dropped)){const se=zy(te,me.u);se!==\"U\"&&ce.add(se);if(me.dropped&&se===\"S\")for(const q of A.find(q=>q.bi===me.twin)?.arms??[])q.out&&(q.pieces.length||q.delivered.length)&&zy(te,q.u)===\"L\"&&!ce.has(\"L\")&&(ce.add(\"L\"),ivL=!0)}",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "const ge=Dne(re.length,ce),",
+     "new": "const ge=Dne(re.length,ce).map(q=>ivL&&q===\"L\"?\"LS\":q),",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "const C=I.map(({head:v,junction:S,approach:F,arm:R})=>({tile:v.tile",
+     "new": "const ivS=g.filter(j=>j.phaseSource===\"signals\").sort((x,y)=>x.id<y.id?-1:1),ivD=new Set;for(const a of ivS){if(ivD.has(a))continue;ivD.add(a);const q=[a];for(const b of q)for(const c of ivS)!ivD.has(c)&&Math.hypot(b.centre[0]-c.centre[0],b.centre[1]-c.centre[1])<75&&(ivD.add(c),q.push(c));for(const c of q.slice(1)){let n=0;for(const x of c.arms)for(const y of a.arms)Math.abs(x.zebra.ux*y.zebra.ux+x.zebra.uz*y.zebra.uz)>.9&&(n+=x.group===y.group?1:-1);c.phase=a.phase+(n<0?32:0)&63}}const C=I.map(({head:v,junction:S,approach:F,arm:R})=>({tile:v.tile",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "function hA(t,e,o,n,s,r,a,i){const l=Sy[i>>7]||Sy[0]",
+     "new": "function ivPanel(t,e,o,n,s,r,a,b,i){const q=[[-a,-b],[a,-b],[a,b],[-a,b]].map(([x,y])=>t.v(e-r*x,o+y,n+s*x,s,0,r,x,y,i,.02,.02,.02));t.tri(q[0],q[2],q[1]);t.tri(q[0],q[3],q[2])}function hA(t,e,o,n,s,r,a,i){const l=Sy[i>>7]||Sy[0]",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    },
+    {
+     "old": "})};w(i-.8)",
+     "new": "});const iv=I-m-.68;if(iv>.7){const X=o+c*iv,Y=s+h*iv;$e(t,X,Y,.44,.12,E-.36,E+.36,f,R5),$e(t,X,Y,.03,.03,E+.36,n+u-.1,0,R5),ivPanel(e,X+r*.14,E,Y+a*.14,r,a,.40,.32,cA(5,l,A))}};w(i-.8)",
+     "roads": true,
+     "why": "roads and traffic lights, see roads/make_patch.py"
+    }
+   ]
+  }
+ }
+}

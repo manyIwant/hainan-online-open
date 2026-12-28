@@ -12,8 +12,9 @@ from web_bundles import bundle_site
 from iv_arcade import apply as arcade
 from iv_dealer import apply as dealer
 from iv_facade import apply as surfaces, guard_delivery
+import iv_look as look
 
-VERSION = '0.8.63-convergence.5'
+VERSION = '0.8.63-convergence.6'
 MODULES = ('human', 'motor', 'sonata', 'carto', 'parts')
 OLD_AUDIO = ('audio/music/', 'audio/easter-eggs/', 'audio/furniture/', 'audio/emote/')
 
@@ -54,8 +55,10 @@ def build(site):
         (site / key).write_bytes(data)
         updates[key] = assets[key]
 
+    kept = look.keep(site)
     surfaces(site, replace)
     guard_delivery(site)
+    look.pictures(assets, replace)
     arcade(site)
     for key in list(assets):
         if key.startswith(OLD_AUDIO):
@@ -67,6 +70,7 @@ def build(site):
 
     dealer(site)
     shutil.copytree(ROOT / 'pages/iv', site / 'iv')
+    look.programs(site, kept)
     launch = []
     for name in MODULES:
         patch = 'iv_' + name

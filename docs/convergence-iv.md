@@ -1,4 +1,14 @@
-# 0.8.63-convergence.5 · 海口单人试玩
+# 0.8.63-convergence.6 · 海口单人试玩
+
+这一版换了墙和屋顶的贴图，改了路口：
+
+- 剩下的二十种旧墙和屋顶换成自己画的图，正午的墙面更亮更暖，夜晚不变。
+- 车道箭头按实际能走的方向画，同一个大路口的灯一起变，灯上有读秒，标线有磨损。
+- 网址后面加 `?fronts=0` 看原来的墙，加 `?fronts=A` 看干净的一套，什么都不加就是现在这套。
+
+由 `scripts/iv_look.py` 在构建时加进底包，图和代码在 `assets/iv-look/`，生成办法在私有仓库的 `haikou-look/`。地图、道路和地点数据没有改动。画面在云端用真实游戏跑过，还没有在 Mac 上量过帧率。
+
+退回上一版：在 `collaboration/8815-convergence` 上 `git revert` 这一次提交再推送，流水线会重新发布 convergence.5。
 
 第一天多了一件事：下楼往南一百米，到大榕树旁的「阿海车行桥头店」，走到柜台前按 F，从电动车、踏板摩托、微型电动车里领一台，车会停到店门口。领的是哪一台只记在这台电脑上，不扣钱。源码在私有仓库 `firstday/client/fleet.js`、`shop.js`，由 `scripts/iv_dealer.py` 按 `pages/dealer/edits.json` 加进底包。车行的模型和贴图（`pages/dealer/dealer*`）由私有仓库的 `firstday/tools/build_dealer.py` 生成：画面自己画，车是本项目原创 m01、m02，水泥底是 [Poly Haven rough_concrete](https://polyhaven.com/a/rough_concrete)（CC0），字体是思源黑体和 DM Sans（SIL OFL 1.1，只含画好的字）。退回上一版：对这次提交 `git revert`，或重跑 `80b6c8bc` 那次成功的 Actions。
 
