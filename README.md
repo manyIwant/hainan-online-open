@@ -1,6 +1,6 @@
 # 海南 Online · 海口公开试玩版
 
-## 在线直接玩（当前版本 `0.8.63-convergence.6`）
+## 在线直接玩（当前版本 `0.8.63-convergence.7`）
 
 **[▶ 直接进入「新市民第一天 · 海口」](https://manyiwant.github.io/hainan-online-open/)**（GitHub Pages 公开链接，无需 GitHub 登录、无需本地服务器，建议电脑 Chrome / Edge 键盘鼠标游玩）　·　[线上版本信息](https://manyiwant.github.io/hainan-online-open/build-info.json)　·　[来源与署名](https://manyiwant.github.io/hainan-online-open/credits.txt)　·　[数据来源说明](https://manyiwant.github.io/hainan-online-open/DATA-SOURCES.txt)
 

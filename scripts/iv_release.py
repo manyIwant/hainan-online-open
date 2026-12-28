@@ -12,9 +12,10 @@ from web_bundles import bundle_site
 from iv_arcade import apply as arcade
 from iv_dealer import apply as dealer
 from iv_facade import apply as surfaces, guard_delivery
+from iv_haikou import apply as haikou
 import iv_look as look
 
-VERSION = '0.8.63-convergence.6'
+VERSION = '0.8.63-convergence.7'
 MODULES = ('human', 'motor', 'sonata', 'carto', 'parts')
 OLD_AUDIO = ('audio/music/', 'audio/easter-eggs/', 'audio/furniture/', 'audio/emote/')
 
@@ -88,6 +89,7 @@ def build(site):
         edit(site / '__genesis/flora/flora.mjs', "await city('species/index').catch(() => null)", 'null')
     edit(site / 'assets/startGame-BHCmz2UI.js', 'ui/housing/${n}.webp',
          'ui/housing/${n==="sofa"?"move":n}.webp')
+    haikou(site)
 
     # Update hashes for all changed worker responses. Only immutable addresses use force-cache.
     shutil.rmtree(site / 'bundles')
