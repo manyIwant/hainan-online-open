@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "manifestSHA256": "6157cddfbb2b7e0226bb798c1189196a6abfcaa0b941a0ec613bf7fa39c6291a",
+  "license": "CC0-1.0",
+  "source": "https://polyhaven.com/license",
+  "materials": {
+    "asphalt_track": {
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "page": "https://polyhaven.com/a/asphalt_track",
+      "name": "Asphalt Track"
+    },
+    "rough_concrete": {
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "page": "https://polyhaven.com/a/rough_concrete",
+      "name": "Rough Concrete"
+    },
+    "concrete_wall_009": {
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/concrete_wall_009",
+      "name": "Concrete Wall 009"
+    },
+    "smooth_concrete_floor": {
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "page": "https://polyhaven.com/a/smooth_concrete_floor",
+      "name": "Smooth Concrete Floor"
+    },
+    "granite_tile_03": {
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "page": "https://polyhaven.com/a/granite_tile_03",
+      "name": "Granite Tile 03"
+    },
+    "red_brick": {
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "page": "https://polyhaven.com/a/red_brick",
+      "name": "Red Brick"
+    }
+  }
+}

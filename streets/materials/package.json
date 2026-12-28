@@ -1,0 +1,8 @@
+{
+  "name": "hainan-material-export",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=24"},
+  "scripts": {"test": "node --test test.mjs"},
+  "dependencies": {"ktx-parse": "1.1.0", "sharp": "0.34.5"}
+}
