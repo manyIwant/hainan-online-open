@@ -1,4 +1,6 @@
-# 0.8.63-convergence.4.2 · 海口单人试玩
+# 0.8.63-convergence.5 · 海口单人试玩
+
+第一天多了一件事：下楼往南一百米，到大榕树旁的「阿海车行桥头店」，走到柜台前按 F，从电动车、踏板摩托、微型电动车里领一台，车会停到店门口。领的是哪一台只记在这台电脑上，不扣钱。源码在私有仓库 `firstday/client/fleet.js`、`shop.js`，由 `scripts/iv_dealer.py` 按 `pages/dealer/edits.json` 加进底包。车行的模型和贴图（`pages/dealer/dealer*`）由私有仓库的 `firstday/tools/build_dealer.py` 生成：画面自己画，车是本项目原创 m01、m02，水泥底是 [Poly Haven rough_concrete](https://polyhaven.com/a/rough_concrete)（CC0），字体是思源黑体和 DM Sans（SIL OFL 1.1，只含画好的字）。退回上一版：对这次提交 `git revert`，或重跑 `80b6c8bc` 那次成功的 Actions。
 
 进城后打开手机，点「车辆」叫车，走到车旁按 F。两轮和小车沿用原生驾驶控制。按 C 切视角。手机「音乐」可选曲、跟随场景或分别调整音乐和环境声。浏览器要求点按一次才能启动声音。大地图新增附近商店、加油站和充电站，搜索半径 15 公里，最多 20 条。定位为开放数据记录，不表示现场核实营业状态。未定位或待核点不展示。
 

@@ -10,9 +10,10 @@ import sys
 from citizen_site import check, ROOT
 from web_bundles import bundle_site
 from iv_arcade import apply as arcade
+from iv_dealer import apply as dealer
 from iv_facade import apply as surfaces, guard_delivery
 
-VERSION = '0.8.63-convergence.4.2'
+VERSION = '0.8.63-convergence.5'
 MODULES = ('human', 'motor', 'sonata', 'carto', 'parts')
 OLD_AUDIO = ('audio/music/', 'audio/easter-eggs/', 'audio/furniture/', 'audio/emote/')
 
@@ -64,6 +65,7 @@ def build(site):
     replace('audio/manifest.json', json.dumps(manifest, separators=(',', ':')).encode())
     index.write_text(src[:match.start(1)] + json.dumps(assets, separators=(',', ':')) + src[match.end(1):])
 
+    dealer(site)
     shutil.copytree(ROOT / 'pages/iv', site / 'iv')
     launch = []
     for name in MODULES:
