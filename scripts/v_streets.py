@@ -1,4 +1,4 @@
-"""Build a standalone IV.2-based review site. No publishing or in-place changes."""
+"""Build a standalone IV.2 or dealer-based review site. No publishing or in-place changes."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,11 @@ from citizen_site import check, ROOT
 
 SOURCE = ROOT / 'streets'
 PIN = 'efea56594b580f1cbf16a6afbd9f9ef9b383dd78ffb6fc8e8f3912bd59853c60'
-VERSION = '0.8.63-convergence.5-preview.1'
+BASES = {
+    '0.8.63-convergence.4.2': PIN,
+    '0.8.63-convergence.5': '444ee1359aa810d5b34e0febd64492f5d5cf384771346c512ea575f66881f169',
+}
+VERSION = '0.8.63-convergence.5-streets.1'
 
 
 def sha(data):
@@ -69,8 +73,8 @@ def compose(site):
     files = {}
     info = json.loads((site / 'build-info.json').read_text())
     manifest = (site / 'iv/assets.json').read_bytes()
-    if info['index'] != PIN or sha(manifest) != PIN or info['version'] != '0.8.63-convergence.4.2':
-        raise ValueError('Expected verified IV.2')
+    if info['index'] != BASES.get(info['version']) or sha(manifest) != info['index']:
+        raise ValueError('Expected verified IV.2 or dealer base')
     index = json.loads(manifest)
     def read(key):
         data = (site / key).read_bytes()
@@ -121,7 +125,7 @@ def build(site, out):
     info = json.loads((site/'build-info.json').read_text())
     info.pop('published', None)
     listing = [p for p in out.rglob('*') if p.is_file()]
-    info.update(index=sha(manifest), files=len(listing), version=VERSION, baseIndex=PIN,
+    info.update(index=sha(manifest), files=len(listing), version=VERSION, baseIndex=info['index'],
                 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
     total = sum(p.stat().st_size for p in listing if p!=out/'build-info.json')
     for _ in range(3):

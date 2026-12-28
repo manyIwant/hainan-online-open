@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from v_streets import once, patch_worker, compose, sha, VERSION, PIN, ROOT, build
+from v_streets import once, patch_worker, compose, sha, VERSION, BASES, ROOT, build
 
 
 class StreetContract(unittest.TestCase):
@@ -37,7 +37,7 @@ def verify(base, site):
     expected = compose(base)
     before=json.loads((base/'build-info.json').read_text())
     after=json.loads((site/'build-info.json').read_text())
-    assert before['index']==after['baseIndex']==PIN and after['version']==VERSION
+    assert before['index']==after['baseIndex']==BASES[before['version']] and after['version']==VERSION
     files = {p.relative_to(site).as_posix():p for p in site.rglob('*') if p.is_file()}
     originals = {p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file()}
     assert set(files)==originals|{'__own/v-street.mjs'}
