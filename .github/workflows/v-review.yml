@@ -16,7 +16,7 @@ jobs:
       - name: Test native contracts and local material inputs
         run: |
           bash scripts/regression.sh
-          node --test streets/check.mjs
+          node --test streets/check.mjs streets/test-flora.mjs
           python3 -B scripts/test_v_streets.py
       - name: Restore locked input in runner scratch space
         env:

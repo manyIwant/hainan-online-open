@@ -46,6 +46,25 @@ def patch_worker(src, rebuild):
     return src + '\n' + (SOURCE / 'frontage.js').read_text()
 
 
+def patch_flora(src):
+    start = 'function attach() {'
+    end = 'function setEnabled(on) {'
+    if src.count(start) != 1 or src.count(end) != 1 or src.index(end) <= src.index(start):
+        raise ValueError('Unsupported flora lifecycle')
+    src = src[:src.index(start)] + (SOURCE / 'flora.js').read_text() + '\n' + src[src.index(end):]
+    src = once(src, 'dirty = true, attached = null', 'dirty = true')
+    src = once(src, 'if (!attached) requestAnimationFrame(attach)', 'requestScene()')
+    # Removing the last cell must clear the previous draw even when the
+    # sentinel is no longer called. Retain allocated buffers for the next tile.
+    src = once(src, 'cells.delete(cell); dirty = true', '''cells.delete(cell); dirty = true
+  if (!cells.size) {
+    for (const p of pools.values()) { p.n = 0; if (p.mesh) p.mesh.count = 0 }
+    group.removeFromParent()
+    lastRun = {ms: 0, drawn: 0, trees: 0}
+  }''')
+    return src
+
+
 def compose(site):
     files = {}
     info = json.loads((site / 'build-info.json').read_text())
@@ -73,6 +92,11 @@ def compose(site):
     files[key] = "import {pavement} from './v-street.mjs'\n" + src
     for key in ('assets/tile.worker-CLVxuCzz.js','assets/rebuild.worker-cHpRAae2.js'):
         files[key] = patch_worker(read(key), 'rebuild' in key)
+    key = '__genesis/flora/flora.mjs'
+    source = (site / key).read_bytes()
+    if sha(source) != '8d15f2fce81b1679061700035a7f5d5c5d839a9b87c8ce5e532f07aed804a8a5':
+        raise ValueError('Changed flora source')
+    files[key] = patch_flora(source.decode())
     packs = json.loads(read('sw.js').splitlines()[1].split(' = ',1)[1])
     if packs.keys() & files.keys():
         raise ValueError('Changed modules require fresh transport bundles')
