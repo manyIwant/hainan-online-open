@@ -1,0 +1,64 @@
+{
+ "firstday/client/boot.js": [
+  [
+   "import {createBridge, fetchBridge} from './bridge.js';\n",
+   "import {createBridge, fetchBridge} from './bridge.js';\nimport {createFleet, localFleet} from './fleet.js';\nimport {atCounter, atShop, createDealer, createShopPage, faceStreet, park, target} from './shop.js';\n"
+  ],
+  [
+   "const strip = createStrip({day, near: metres, at: (s) => { const p = hi()?.state.pose; return !!(p && s?.id === 'look' && atShore(p, here.shore)); }}), hello = createHello();\n",
+   "const strip = createStrip({day, near: metres, at: (s) => { const p = hi()?.state.pose; return !!p && (s?.id === 'look' ? atShore(p, here.shore) : s?.id === 'pick' && atShop(p, here.shop)); }}), hello = createHello();\n"
+  ],
+  [
+   "  setTimeout(() => stage.say(night ? '第二天早上' : '睡醒了', '第一天过完了', [t.walk >= 50 ? `走了 ${far(t.walk)}` : '', t.ride >= 50 ? `开了 ${far(t.ride)}` : '', t.cross ? `过了 ${t.cross} 次世纪大桥` : '', t.met.length ? `认识了 ${t.met.length} 个人` : ''].filter(Boolean).join('，'), 9000), 2600);\n}});\n",
+   "  setTimeout(() => stage.say(night ? '第二天早上' : '睡醒了', '第一天过完了', [t.walk >= 50 ? `走了 ${far(t.walk)}` : '', t.ride >= 50 ? `开了 ${far(t.ride)}` : '', t.cross ? `过了 ${t.cross} 次世纪大桥` : '', t.met.length ? `认识了 ${t.met.length} 个人` : ''].filter(Boolean).join('，'), 9000), 2600);\n}});\n// 领车：车库是原客户端自己的（和手机“车辆”同一个对象），这里只记领了哪一台\nconst cars = () => ui()?.overlays?.vehicleMenu, fleet = createFleet({store: localFleet(storage), garage: () => cars()?.landRuntime ?? null, want: here.shop.want});\nconst dealer = createDealer({shop: here.shop}); let shopPage = null, coming = 0;\nconst openShop = () => !!(shopPage && hi()?.civic?.app('fd-shop'));\n"
+  ],
+  [
+   "    act: (what, id, s) => { if (what === 'who') return h.civic.open({kind: 'person', id}); if (s?.app) phone()?.go(s.app); else if (s?.to) go(s.to); }});\n",
+   "    act: (what, id, s) => { if (s?.id === 'pick' && what === 'go' && atShop(h.state.pose, here.shop)) return openShop(); if (what === 'who') return h.civic.open({kind: 'person', id}); if (s?.app) phone()?.go(s.app); else if (s?.to) go(s.to); }});\n  shopPage = createShopPage({shop: here.shop, fleet, hour: () => h.state.hours ?? null, picture: (o) => { try { return cars()?.pictureSrc?.(o) || ''; } catch { return ''; } }, showing: () => phone()?.screen === 'fd-shop', home: () => phone()?.go('home'), close: () => phone()?.close(true, 0), onClaim: () => signals.picked(), turn: () => { coming = faceStreet(latest?.explore, here.shop) ? performance.now() + 30000 : 0; }});\n  h.civic.APPS['fd-shop'] = {name: here.shop.name, icon: 'bike', app: shopPage, hidden: true, need: () => h.look.now === 'new'};\n"
+  ],
+  [
+   "  h.civic.APPS['fd-today'] = {name: '今天', icon: 'tasks', app, need: () => h.look.now === 'new'};\n",
+   "  h.civic.APPS['fd-today'] = {name: '今天', icon: 'tasks', app, need: () => h.look.now === 'new'};\n  const ask = h.targets; h.targets = function (list, at) { ask.call(this, list, at); if (at && !scenes.inside() && h.look.now === 'new' && atCounter(at, here.shop) && !(fleet.mine && latest?.explore.nearestMountable?.())) list.push(target(here.shop, fleet.mine, at, openShop)); };\n"
+  ],
+  [
+   "  home: here, ledger, day, scenes, film, stage, strip, hello, bridge,\n",
+   "  home: here, ledger, day, scenes, film, stage, strip, hello, bridge, fleet, dealer, openShop,\n"
+  ],
+  [
+   "    latest = ctx; bridge.tick(ctx.world, ctx.camera); if (!dressed) dress(); if (!ctx.explore.playing) return undefined; if (!greeted) greet(ctx); scenes.step(ctx);\n",
+   "    latest = ctx; bridge.tick(ctx.world, ctx.camera); dealer.tick(ctx.world, ctx.camera); if (coming && (park(ctx.explore, here.shop) || performance.now() > coming)) coming = 0; if (!dressed) dress(); if (!ctx.explore.playing) return undefined; if (!greeted) greet(ctx); scenes.step(ctx);\n"
+  ]
+ ],
+ "firstday/client/day.js": [
+  [
+   "/** 八件事。app：点一下打开手机里哪个应用；to：点一下开始导航去哪；here：到了地方换成这句 */\n",
+   "/** 九件事。app：点一下打开手机里哪个应用；to：点一下开始导航去哪；here：到了地方换成这句 */\n"
+  ],
+  [
+   "  {id: 'look', title: '去看看海', hint: '往南走，大桥桥头就是海边', here: '到了，停下来看一会儿', to: home.shore, go: '带我去'},\n  {id: 'ride', title: '骑上或者开上一辆车', hint: '在手机的“车辆”里叫一台到身边', app: 'hi-car', go: '选一台车'},\n",
+   "  {id: 'pick', title: `去${home.shop.name}领车`, hint: '往南走，大榕树旁红招牌那家', here: '到了，走到柜台前按 F', to: home.shop, go: '带我去'},\n  {id: 'ride', title: '骑上车', hint: '走到车旁边按 F。想换一台，在手机的“车辆”里叫', app: 'hi-car', go: '选一台车'},\n  {id: 'look', title: '去看看海', hint: '一直往南，大桥桥头就是海边', here: '到了，停下来看一会儿', to: home.shore, go: '带我去'},\n"
+  ],
+  [
+   "  const got = store.load(); let doc = got?.v === 1 && got.done && got.tally ? got : fresh(1);\n",
+   "  const got = store.load(); let doc = got?.v === 1 && got.done && got.tally ? got : fresh(1);\n  // 加“领车”以前的存档：已经骑过车的不用回头再领，还没骑的照新清单走\n  if (!doc.steps) { if (doc.done.ride) doc.done.pick ??= {...doc.done.ride}; doc.steps = steps.length; }\n"
+  ]
+ ],
+ "firstday/client/firstday.css": [
+  [
+   "@media (prefers-reduced-motion:reduce){.fd-title,.fd-hello,.fd-today *{transition-duration:.01s;animation-duration:.01s}.fd-title,.fd-hello{transform:none}.fd-hello,.fd-hello.fd-in{transform:translate(-50%,0)}}\n",
+   "@media (prefers-reduced-motion:reduce){.fd-title,.fd-hello,.fd-today *{transition-duration:.01s;animation-duration:.01s}.fd-title,.fd-hello{transform:none}.fd-hello,.fd-hello.fd-in{transform:translate(-50%,0)}}\n/* 车行那一页：一台车一行，图在左，字和按钮在右 */\n.cv .fd-bike{display:flex;align-items:center;padding:calc(12*var(--hi-hu)) 0}\n.cv .fd-bike+.fd-bike{border-top:1px solid var(--hi-line,rgba(20,40,40,.1))}\n.cv .fd-bike>:is(img,.hc-no){flex:none;width:calc(104*var(--hi-hu));height:calc(82*var(--hi-hu));margin-right:calc(12*var(--hi-hu));object-fit:contain;border-radius:calc(10*var(--hi-hu))}\n.cv .fd-bike>.hc-no{display:flex;align-items:center;justify-content:center}\n.cv .fd-bike>div{flex:1;min-width:0}\n.cv .fd-bike b{display:block;font:600 calc(15*var(--hi-hu))/1.35 var(--hi-font);color:var(--hi-text)}\n.cv .fd-bike dl{margin:calc(2*var(--hi-hu)) 0 calc(8*var(--hi-hu));font:400 calc(12*var(--hi-hu))/1.5 var(--hi-font);color:var(--hi-text-2)}\n.cv .fd-bike dl div{display:inline-block;margin-right:calc(12*var(--hi-hu))}.cv .fd-bike :is(dt,dd){display:inline;margin:0 calc(4*var(--hi-hu)) 0 0}\n"
+  ]
+ ],
+ "firstday/client/homes.js": [
+  [
+   "    shore: {id: 'fd:shore', name: '桥头海边', x: -7970, z: -2863, r: 110, y: 6},\n",
+   "    shore: {id: 'fd:shore', name: '桥头海边', x: -7970, z: -2863, r: 110, y: 6},\n    // 领车的地方：出单元门往南一百米，过马路，大榕树旁边那间门面房，去海边正好路过。desk 是柜台前那个点（门面自己的坐标），full 是夜里泛光灯全亮时的读数店名和人是虚构的（CIVITAS 里的阿海）\n    shop: {id: 'fd:shop', name: '阿海车行桥头店', does: '领车 修车 充电', x: -8054.5, z: -3121, y: 3.03, yaw: Math.PI, r: 7, desk: [-2.5, -.6], full: .86, hello: '阿海：新搬来的？挑一台，电都充满了，钥匙直接发到你手机里。', want: ['scooter', 'ganju', 'mini-ev']},\n"
+  ]
+ ],
+ "firstday/client/signals.js": [
+  [
+   "    slept() { did('sleep'); },\n",
+   "    slept() { did('sleep'); }, picked() { did('pick'); },\n"
+  ]
+ ]
+}
