@@ -1,0 +1,39 @@
+name: V street preview verification
+on:
+  push:
+    branches: [codex/convergence-v-streets]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Test native contracts and local material inputs
+        run: |
+          bash scripts/regression.sh
+          node --test streets/check.mjs streets/test-flora.mjs
+          python3 -B scripts/test_v_streets.py
+      - name: Restore locked input in runner scratch space
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(jq -er '.tag | select(test("^web-citizen-[0-9a-f]{12}$"))' pages/citizen.lock.json)
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'site-???.pack' -D "$RUNNER_TEMP/parts"
+      - name: Build the reference, compare every file and run navigation checks
+        run: |
+          base="$RUNNER_TEMP/iv"
+          out="$RUNNER_TEMP/v"
+          python3 -B scripts/citizen_site.py unpack "$RUNNER_TEMP/parts" "$base"
+          python3 -B scripts/iv_release.py "$base"
+          python3 -B scripts/verify_citizen.py --folder "$base"
+          python3 -B scripts/v_streets.py "$base" "$out"
+          python3 -B scripts/test_v_streets.py "$base" "$out"
+          for f in "$out"/__own/*.mjs "$out"/__genesis/flora/flora.mjs "$out"/firstday/client/{fleet,shop}.js "$out"/assets/{tile,rebuild}.worker-*.js; do node --check "$f"; done
+          node streets/test-tropic.mjs "$out"
+          node --check "$out"/assets/three.webgpu-CrbQmvQj.js
+          node scripts/test_iv_carto.mjs "$out"
