@@ -1,0 +1,101 @@
+{
+  "routes": {
+    "bridge/century-bridge-far.glb": {
+      "bytes": 1063416,
+      "sha256": "2d74bb88edfed885b7d25ea248a4cc28680841cb361d2a6829d0260a5583e378"
+    },
+    "bridge/century-bridge.glb": {
+      "bytes": 5891564,
+      "sha256": "c532a8fb8f29070e3a54ff14622ee307b0439e34224259f5437c148bc4d68fb8"
+    },
+    "bridge/collision.json": {
+      "bytes": 242543,
+      "sha256": "4ce04ee6d0914b3e1ca56dbe411c53d926cb071329458568932936915ad2197b"
+    },
+    "bridge/context-near.glb": {
+      "bytes": 64440,
+      "sha256": "3e117818b5e7d9d2aaca4370651982cf78e72eee39356f52db66f32c5b849900"
+    },
+    "clock/clock-lod2.glb": {
+      "bytes": 1014148,
+      "sha256": "12065f786b87ba3c10e88862f008e0d43451128fa8534aba487f16ebb2c310d7"
+    },
+    "clock/clock.glb": {
+      "bytes": 1789860,
+      "sha256": "0ee5f146793bf5e5f984754d09797374b7fbf500c51e5920b5baf67a021909a9"
+    },
+    "clock/collision.json": {
+      "bytes": 4942,
+      "sha256": "2d7c08d6b802a3e4f4a2aa44425c6dcd27ffdbd1010a87dfdbd655d0d672d135"
+    },
+    "clock/context-near.glb": {
+      "bytes": 576880,
+      "sha256": "65657d00b5a6958515573775d2671dc0ef79588f5682fa179375930b21582a99"
+    },
+    "manifest.json": {
+      "bytes": 85597,
+      "sha256": "29dd17e2fb2167a6f29da13cb7ef0d16afc7e3426e9c6d650612b9250800b421"
+    },
+    "runtime/asphalt-lite.webp": {
+      "bytes": 9510,
+      "sha256": "7be52e9463a8eb66f46b96d75bd0926ed74d779a20cb54a255bafbc2c96eca54"
+    },
+    "runtime/asphalt-standard.webp": {
+      "bytes": 69830,
+      "sha256": "3afd1b3b7f1992c1fc8430a811a52b5b4e3852cd9411731e77939258351f6daf"
+    },
+    "runtime/capture.mjs": {
+      "bytes": 3057,
+      "sha256": "6af8882df10d6b8e803f1466eab3c6dde57c2916889be914ac1fd8988b9b0fa5"
+    },
+    "runtime/city.mjs": {
+      "bytes": 6771,
+      "sha256": "e02d4395e63fb2c92caa58f3597b287571059cbebd004ecff283bb9a02260b89"
+    },
+    "runtime/core.mjs": {
+      "bytes": 5094,
+      "sha256": "e4cf15f49e5c8dcaf48235cbe91e2c130b35ab69acbe4529a30454012ebe42ff"
+    },
+    "runtime/entry.mjs": {
+      "bytes": 14893,
+      "sha256": "b9bd10b9a21328cc9357fa99ee285ad7f57c42b45564c0966d9c9d9b52c55c8c"
+    },
+    "runtime/exact-buildings.json": {
+      "bytes": 1438,
+      "sha256": "a00dcdc0b11f126e2e92230f56f552f513194bfb4b3c5e1fc914e76ad354a737"
+    },
+    "runtime/frame-context.mjs": {
+      "bytes": 5469,
+      "sha256": "5696a943835c5136de057aa138794713d6f9c68b7d862e2a3c6a6ddc005fe9e9"
+    },
+    "runtime/material-binding.json": {
+      "bytes": 2052,
+      "sha256": "8da66585e1e9e1d023b5bab776df34e7ce0d1088419f93736d043d839c19faf2"
+    },
+    "runtime/water-sidecar.json": {
+      "bytes": 61209,
+      "sha256": "c53d3199cf9a13fafb2ea8188a05c03001a9dc3bdbc38fbcb5e30529b641b0dc"
+    },
+    "sky/collision.native.json": {
+      "bytes": 546753,
+      "sha256": "b8cfe970a315461a8da8c12695fe3487e09b0f3a80651c054090a635ced1646a"
+    },
+    "sky/context-far.glb": {
+      "bytes": 52176,
+      "sha256": "4adfd838def63818bf5c9b9d60238b1c7bf3d1d2bd9525740012fed2c15f7caf"
+    },
+    "sky/context-near.glb": {
+      "bytes": 116968,
+      "sha256": "87d4a63bcf8b976ea67a125ed276d85de81e3b30f29c2b2dccc1233e99fe1e2a"
+    },
+    "sky/sky-mountain-lod0.glb": {
+      "bytes": 4958412,
+      "sha256": "ed7d14635660b37fce220b7894a6f673b1ed2f5e7445338458bc3e24f7a84beb"
+    },
+    "sky/sky-mountain-lod2.glb": {
+      "bytes": 897200,
+      "sha256": "2d17170c1c425d5b9e007e2c22705c9eb1d0af23f1cd1b5d3e9de571ccd69718"
+    }
+  },
+  "schema": "hainan.project-icons.allowlist.v1"
+}

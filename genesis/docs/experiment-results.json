@@ -1,0 +1,65 @@
+{
+  "-4_3": {
+    "owner": "-4_3",
+    "buildings": 535,
+    "segments": 59,
+    "protected": "ebf4258125758ccc9223b2fb3a6b157b059f8dd37e17aae5704883949b9259ed",
+    "changes": {
+      "city/tiles/-4_3.bin.gz": "b967b13a4f08f7b4856c3ee3c5f0411118b73270397cae6b0138deb40e95ea3a",
+      "city/styles/-4_3.bin.gz": "f1fb7607c52a674c805a78656f6752d38b54f8101f7942a233a6b35783d689ee",
+      "city/streets/-4_3.json": "b0b7f1fad242e4a37aab6758225f98735864f64db968a1253a1dd5d0e0cb0413",
+      "city/life/-4_3.bin.gz": "2ed5a4a38e0e68df79843c9a8a5fdc24155fe9d6026504173e50828e7e011445"
+    },
+    "facade_tint": 534,
+    "lowrise_module": 25,
+    "trees_added": 46,
+    "props_added": 8,
+    "walk_fitted": 7,
+    "reject_water": 0,
+    "reject_building": 7,
+    "reject_road": 58,
+    "reject_spacing": 1
+  },
+  "-6_-4": {
+    "owner": "-6_-4",
+    "buildings": 241,
+    "segments": 293,
+    "protected": "1a0cb1fab47b46b88d005252e89d971c0e7dd53d8a752f0c64206b5d88852c16",
+    "changes": {
+      "city/tiles/-6_-4.bin.gz": "0a8c1d5ab1c15cac1816140c15d059145d0f47d4e7e2aa54d2c910be0acfb2cb",
+      "city/styles/-6_-4.bin.gz": "8e145b6a1729c6c4f52b435547541ce4c57c0578fcbfda3564f09ba5b8a44763",
+      "city/streets/-6_-4.json": "d275edc12f8da02b7747f559c9faff16e54fa82632df4a956689497037934d6f",
+      "city/life/-6_-4.bin.gz": "5e0228d24240bb1b4b455f617b5654f19feb4aba8ab06c3272ed71b1b47a4df5"
+    },
+    "facade_tint": 115,
+    "lowrise_module": 13,
+    "trees_added": 66,
+    "props_added": 10,
+    "walk_fitted": 142,
+    "reject_water": 0,
+    "reject_building": 10,
+    "reject_road": 22,
+    "reject_spacing": 2
+  },
+  "-8_-3": {
+    "owner": "-8_-3",
+    "buildings": 89,
+    "segments": 297,
+    "protected": "e99a6dacff97ac372be2943651da532ec6dfec6c71a11991473a526611a4606f",
+    "changes": {
+      "city/tiles/-8_-3.bin.gz": "082ca94d158d79662c6e146f38afd729d97f77ecc9dceecac62c02a12114f8be",
+      "city/styles/-8_-3.bin.gz": "764723cc636d6fc48f05ac20d5fe086e544cf35e387fed5a5b90b3268a461950",
+      "city/streets/-8_-3.json": "6a243eb10d90bb4644b54b4eb71e7bbab337c24d8632b7c84f4f1de4e7f83f40",
+      "city/life/-8_-3.bin.gz": "455eea50f774dbe1c22d2e45266894306fe13f7b9d39ba3e92b38633f918c410"
+    },
+    "facade_tint": 59,
+    "lowrise_module": 0,
+    "trees_added": 32,
+    "props_added": 5,
+    "walk_fitted": 70,
+    "reject_water": 0,
+    "reject_building": 1,
+    "reject_road": 49,
+    "reject_spacing": 7
+  }
+}

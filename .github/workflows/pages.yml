@@ -1,0 +1,72 @@
+name: 8815 native Pages
+on:
+  push:
+    branches: [collaboration/8815-convergence]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test Genesis, Horizon, Cognition, R6 and audit Git history
+        run: bash scripts/regression.sh
+      - name: Fetch the hash-pinned site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(jq -er '.tag | select(test("^web-citizen-[0-9a-f]{12}$"))' pages/citizen.lock.json)
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p 'site-???.pack' -D "$RUNNER_TEMP/parts"
+      - name: Verify every part and lay out the site
+        run: |
+          python3 -B scripts/citizen_site.py unpack "$RUNNER_TEMP/parts" _site
+          python3 -B scripts/iv_release.py _site
+          for module in _site/iv/*/*.mjs; do node --check "$module"; done
+          node scripts/test_iv_carto.mjs _site
+          python3 -B scripts/verify_citizen.py --folder _site
+          node --check _site/assets/startGame-BHCmz2UI.js
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          retention-days: 7
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy the citizen build
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Probe the HTTPS entry, start order, city, bridge and register
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if python3 -B scripts/verify_citizen.py; then exit 0; fi
+            sleep 10
+          done
+          exit 1

@@ -1,0 +1,30 @@
+{
+  "schema": "hainan.project-icons.exact-buildings.v1",
+  "overlay": "df3303200f4c205958c9883e26f1c33273dfeba843c2171db4fe868f6e52f7c8",
+  "tileRevision": "648759104e4518b8",
+  "orderSourceCommit": "7921eacf52e36dd418464c5570b813302d1f5837",
+  "orderSourceSha256": "fbcf3bc2ba15f4dce801656592ae52fe25b0a6ce985967bbda171fd474a9e0fc",
+  "candidateMode": "native tile/rebuild massing input; no nearest-feature selection",
+  "tiles": {
+    "-6_-2": {
+      "id": "clock",
+      "source": "osm:w1171637360",
+      "row": 2,
+      "buildingCount": 1391,
+      "canonicalRowSHA256": "98eff890f659eaa6e5691a6ca6edc919746d58e416c659038556936d7b5526a0",
+      "canonicalListSHA256": "e2f35ac2b07f77327f47ea1a6c96fd060be24a8d1eb5d920297cdc3c80ea6597",
+      "signedBlobSHA256": "8a0eec6f2471c8b1eb8b27e83d299ac87563317d34c5166c0a3790d391e0105b",
+      "orderTileSHA256": "35b976950f121ed2376a0200f1c0f0b8b7d0853b9891ca21bff72d917c42bafe"
+    },
+    "-10_-4": {
+      "id": "sky",
+      "source": "osm:w1166044651",
+      "row": 0,
+      "buildingCount": 3,
+      "canonicalRowSHA256": "5c002c6bee6181262ee41a122dd394ba6e578626cbfec39ff89574e0e4748be9",
+      "canonicalListSHA256": "50ef67a57e3a181bd196bea77cc904092dbfcbb7fcd19bd317801be13b492242",
+      "signedBlobSHA256": "95a1c50bd7e7e252969579fc8fd71a4d24c845f652695c15465c599f8aa13aea",
+      "orderTileSHA256": "60fa6b965803b18d9f9c7f8b2dad825bdfbaf238b154f47c90958295f10ba93a"
+    }
+  }
+}

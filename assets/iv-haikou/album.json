@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "hk-century-bridge",
+  "name": "世纪大桥",
+  "description": "两座桥塔和斜拉索，从海甸岛看过去正好横在海口湾上。",
+  "view": [
+   -8009.5,
+   2.6,
+   -2912
+  ],
+  "viewRadius": 65,
+  "target": [
+   -8012,
+   56.2,
+   -2587
+  ],
+  "targetRadius": 12,
+  "occlusionRadius": 60,
+  "targetLabel": "桥塔",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-qilou",
+  "name": "骑楼老街",
+  "description": "沿街的拱廊和老招牌，下雨天也能一路走过去。",
+  "view": [
+   -5720.4,
+   3.32,
+   -1716.7
+  ],
+  "viewRadius": 30,
+  "target": [
+   -5684,
+   12.48,
+   -1707
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "骑楼立面",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-clock-tower",
+  "name": "海口钟楼",
+  "description": "老街口江边的钟楼，海口人约见面常说的地方。",
+  "view": [
+   -5752.9,
+   3.2,
+   -1861.8
+  ],
+  "viewRadius": 30,
+  "target": [
+   -5732,
+   21.34,
+   -1905
+  ],
+  "targetRadius": 6.0,
+  "occlusionRadius": 21.6,
+  "targetLabel": "钟楼",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-zhongshan",
+  "name": "中山路步行街",
+  "description": "老街里最热闹的一段，抬头看山墙上的花纹。",
+  "view": [
+   -5667.4,
+   3.5,
+   -1699.6
+  ],
+  "viewRadius": 30,
+  "target": [
+   -5642,
+   12.57,
+   -1735
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "中山路骑楼",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-tianhou",
+  "name": "海口天后宫",
+  "description": "藏在骑楼中间的老庙，出海的人从前先到这里。",
+  "view": [
+   -5600.6,
+   3.73,
+   -1785.2
+  ],
+  "viewRadius": 30,
+  "target": [
+   -5571,
+   10.7,
+   -1760
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "天后宫",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-renmin-park",
+  "name": "人民公园",
+  "description": "市中心的老公园，早上打拳，傍晚散步。",
+  "view": [
+   -5366.1,
+   6.7,
+   -580.9
+  ],
+  "viewRadius": 65,
+  "target": [
+   -5482,
+   14.21,
+   -716
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "公园大门",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-mingzhu",
+  "name": "明珠广场",
+  "description": "海秀东路的老商圈，周末人最多。",
+  "view": [
+   -5651.3,
+   6.3,
+   -208.5
+  ],
+  "viewRadius": 40,
+  "target": [
+   -5598,
+   26.5,
+   -267
+  ],
+  "targetRadius": 6.7,
+  "occlusionRadius": 24.0,
+  "targetLabel": "明珠广场",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-wanghai",
+  "name": "望海国际广场",
+  "description": "明珠广场对面的大商场，夜里灯最亮。",
+  "view": [
+   -5334.2,
+   6.4,
+   -395.2
+  ],
+  "viewRadius": 38,
+  "target": [
+   -5391,
+   31.4,
+   -346
+  ],
+  "targetRadius": 8.3,
+  "occlusionRadius": 30.0,
+  "targetLabel": "商场立面",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-wugongci",
+  "name": "五公祠",
+  "description": "五座小楼围着老树，海口最老的院子之一。",
+  "view": [
+   -3904.4,
+   11.12,
+   2139
+  ],
+  "viewRadius": 38,
+  "target": [
+   -3850,
+   16.02,
+   2192
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "五公祠",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-hairui-home",
+  "name": "海瑞故居",
+  "description": "府城里的小院子，门口的路很安静。",
+  "view": [
+   -4861,
+   14.39,
+   2636.7
+  ],
+  "viewRadius": 30,
+  "target": [
+   -4899,
+   20.12,
+   2661
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "故居大门",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-qiongtai",
+  "name": "琼台书院",
+  "description": "府城的老书院，红柱子的奎星楼。",
+  "view": [
+   -4208,
+   14.59,
+   3140.5
+  ],
+  "viewRadius": 30,
+  "target": [
+   -4179,
+   23.52,
+   3114
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "奎星楼",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-museum",
+  "name": "海南省博物馆",
+  "description": "国兴大道边的大平顶，看海岛的来历。",
+  "view": [
+   -1830,
+   5.2,
+   1230.7
+  ],
+  "viewRadius": 50,
+  "target": [
+   -1826,
+   17.2,
+   1332
+  ],
+  "targetRadius": 4.0,
+  "occlusionRadius": 14.4,
+  "targetLabel": "博物馆",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-theater",
+  "name": "海南省歌舞剧院",
+  "description": "博物馆旁边的剧院，傍晚前坪很好拍。",
+  "view": [
+   -2214,
+   4.76,
+   1231.6
+  ],
+  "viewRadius": 58,
+  "target": [
+   -2214,
+   20.7,
+   1347
+  ],
+  "targetRadius": 5.3,
+  "occlusionRadius": 19.2,
+  "targetLabel": "剧院",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-haikou-tower",
+  "name": "海口塔",
+  "description": "国兴大道上的高楼，抬头才看得到顶。",
+  "view": [
+   -3452.8,
+   8.34,
+   1602.4
+  ],
+  "viewRadius": 38,
+  "target": [
+   -3425,
+   129.14,
+   1532
+  ],
+  "targetRadius": 12,
+  "occlusionRadius": 60,
+  "targetLabel": "塔楼",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-riyue",
+  "name": "日月广场",
+  "description": "围成一圈的星座商场，国兴的中心。",
+  "view": [
+   -4694.1,
+   14.6,
+   1290.1
+  ],
+  "viewRadius": 48,
+  "target": [
+   -4789,
+   25.7,
+   1284
+  ],
+  "targetRadius": 5.3,
+  "occlusionRadius": 19.2,
+  "targetLabel": "日月广场",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-honghu",
+  "name": "红城湖公园",
+  "description": "府城边上的湖，傍晚绕着走一圈。",
+  "view": [
+   -4908,
+   12.76,
+   2553
+  ],
+  "viewRadius": 65,
+  "target": [
+   -4990,
+   12.2,
+   2436
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "湖面",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-city-museum",
+  "name": "海口市博物馆",
+  "description": "五公祠边上的小博物馆。",
+  "view": [
+   -3652,
+   8,
+   2260.7
+  ],
+  "viewRadius": 30,
+  "target": [
+   -3695,
+   15.2,
+   2245
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "博物馆",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-wanlv",
+  "name": "万绿园",
+  "description": "滨海大道边的大草坪和椰子树，放风筝的地方。",
+  "view": [
+   -8501.6,
+   3.48,
+   -305.1
+  ],
+  "viewRadius": 65,
+  "target": [
+   -8530,
+   12,
+   -650
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "椰林草坪",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-binhai-park",
+  "name": "滨海公园",
+  "description": "世纪大桥南头的老公园。",
+  "view": [
+   -7730.6,
+   3.48,
+   -1389.9
+  ],
+  "viewRadius": 30,
+  "target": [
+   -7722,
+   9.41,
+   -1353
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "滨海公园",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-century-park",
+  "name": "世纪公园",
+  "description": "大桥底下的球场和水边步道。",
+  "view": [
+   -8188.6,
+   4.93,
+   -1992.2
+  ],
+  "viewRadius": 49,
+  "target": [
+   -8091,
+   12.8,
+   -1988
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "世纪公园",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-yezidao",
+  "name": "椰子岛公园",
+  "description": "大同一带的小公园，椰子树成排。",
+  "view": [
+   -6671.9,
+   2.8,
+   -654.1
+  ],
+  "viewRadius": 32,
+  "target": [
+   -6653,
+   9.2,
+   -716
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "椰子树",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-evergreen-bay",
+  "name": "海口湾公园",
+  "description": "看海口湾落日的一段岸线。",
+  "view": [
+   -10370.1,
+   3.74,
+   -523
+  ],
+  "viewRadius": 30,
+  "target": [
+   -10340,
+   8.56,
+   -512
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "海口湾",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-expo-old",
+  "name": "海口会展中心",
+  "description": "国贸海边的老展馆。",
+  "view": [
+   -8941.1,
+   4.09,
+   -183.1
+  ],
+  "viewRadius": 65,
+  "target": [
+   -9098,
+   18.89,
+   -82
+  ],
+  "targetRadius": 4.7,
+  "occlusionRadius": 16.8,
+  "targetLabel": "展馆",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-mixc",
+  "name": "海口万象城",
+  "description": "国贸的大商场。",
+  "view": [
+   -8454.5,
+   3.36,
+   8.1
+  ],
+  "viewRadius": 30,
+  "target": [
+   -8484,
+   28.7,
+   -41
+  ],
+  "targetRadius": 8.3,
+  "occlusionRadius": 30.0,
+  "targetLabel": "商场立面",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-fort",
+  "name": "秀英炮台",
+  "description": "清末的海防炮台，炮口朝着琼州海峡。",
+  "view": [
+   -9225.4,
+   6.91,
+   708.3
+  ],
+  "viewRadius": 46,
+  "target": [
+   -9260,
+   11.92,
+   624
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "炮台",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-xiuying-port",
+  "name": "秀英港",
+  "description": "过海的船从这里开，听得见汽笛。",
+  "view": [
+   -11548.7,
+   3.8,
+   278.2
+  ],
+  "viewRadius": 30,
+  "target": [
+   -11605,
+   8.8,
+   294
+  ],
+  "targetRadius": 3.3,
+  "occlusionRadius": 14,
+  "targetLabel": "港口",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-niuling",
+  "name": "金牛岭公园",
+  "description": "市区里的小山，树最密的地方。",
+  "view": [
+   -8669,
+   23.39,
+   1841
+  ],
+  "viewRadius": 65,
+  "target": [
+   -8346,
+   33.62,
+   1953
+  ],
+  "targetRadius": 4.7,
+  "occlusionRadius": 16.8,
+  "targetLabel": "金牛岭",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-hairui-tomb",
+  "name": "海瑞墓",
+  "description": "滨涯村里的墓园，石马石羊排两边。",
+  "view": [
+   -10531,
+   19.89,
+   2268
+  ],
+  "viewRadius": 52,
+  "target": [
+   -10533,
+   25.11,
+   2372
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "墓园牌坊",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-qiujun",
+  "name": "丘浚墓",
+  "description": "水头村边的墓园，椰林后面。",
+  "view": [
+   -10474,
+   23.61,
+   3985.2
+  ],
+  "viewRadius": 65,
+  "target": [
+   -10477,
+   31,
+   4156
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "墓园",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-hainu",
+  "name": "海南大学",
+  "description": "海甸岛上的校园，湖边的椰子树最出名。",
+  "view": [
+   -7003.9,
+   2.9,
+   -3258.5
+  ],
+  "viewRadius": 30,
+  "target": [
+   -7000,
+   14.9,
+   -3300
+  ],
+  "targetRadius": 4.0,
+  "occlusionRadius": 14.4,
+  "targetLabel": "校园",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-dongpo-lake",
+  "name": "东坡湖",
+  "description": "海大里的湖，沿湖走一圈到南门。",
+  "view": [
+   -6349.8,
+   3.2,
+   -3650.3
+  ],
+  "viewRadius": 45,
+  "target": [
+   -6350,
+   2.8,
+   -3560
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "湖面",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-baishamen",
+  "name": "白沙门公园",
+  "description": "海甸岛最北头，草坪外面就是海。",
+  "view": [
+   -6130.7,
+   3.14,
+   -5092.7
+  ],
+  "viewRadius": 65,
+  "target": [
+   -6365,
+   11.6,
+   -5084
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "白沙门",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-baishamen-beach",
+  "name": "白沙门海滩",
+  "description": "看琼州海峡过船的沙滩。",
+  "view": [
+   -6469.3,
+   4.7,
+   -5335.7
+  ],
+  "viewRadius": 65,
+  "target": [
+   -6545,
+   -1.8,
+   -5515
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "海滩",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-duhai",
+  "name": "渡海英雄纪念碑",
+  "description": "白沙门海边的纪念碑。",
+  "view": [
+   -6403.7,
+   4.28,
+   -5365
+  ],
+  "viewRadius": 30,
+  "target": [
+   -6431,
+   18.57,
+   -5332
+  ],
+  "targetRadius": 4.7,
+  "occlusionRadius": 16.8,
+  "targetLabel": "纪念碑",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-meilisha",
+  "name": "海口湾滨水步道",
+  "description": "海甸岛西北角的新岸线，看得到大桥全身。",
+  "view": [
+   -9026.5,
+   2.87,
+   -3333.3
+  ],
+  "viewRadius": 30,
+  "target": [
+   -9031,
+   6.69,
+   -3297
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "水岸",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-cloud-books",
+  "name": "天空之山驿站",
+  "description": "海甸岛西北角的海边驿站，前面就是海。",
+  "view": [
+   -9442.9,
+   3.1,
+   -3447.1
+  ],
+  "viewRadius": 42,
+  "target": [
+   -9360,
+   9,
+   -3432
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "水岸",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-hexin-bridge",
+  "name": "和平大桥",
+  "description": "跨过海甸溪的桥，两头都是老城。",
+  "view": [
+   -4377.9,
+   3,
+   -2414.8
+  ],
+  "viewRadius": 30,
+  "target": [
+   -4344,
+   11.66,
+   -2395
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "桥面",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-xinbu",
+  "name": "新埠岛",
+  "description": "南渡江口的岛，渔船和新楼挨在一起。",
+  "view": [
+   -3255.8,
+   2.73,
+   -4653.1
+  ],
+  "viewRadius": 30,
+  "target": [
+   -3304,
+   22.52,
+   -4666
+  ],
+  "targetRadius": 6.7,
+  "occlusionRadius": 24.0,
+  "targetLabel": "新埠岛",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-heart",
+  "name": "海南之心",
+  "description": "新埠岛最北头的海边。",
+  "view": [
+   -3412.1,
+   1.3,
+   -5771.8
+  ],
+  "viewRadius": 30,
+  "target": [
+   -3420,
+   10.8,
+   -5813
+  ],
+  "targetRadius": 4.0,
+  "occlusionRadius": 14.4,
+  "targetLabel": "海边",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-east-bridge",
+  "name": "新东大桥",
+  "description": "跨南渡江入海口的大桥。",
+  "view": [
+   -1525.2,
+   2,
+   -4454.5
+  ],
+  "viewRadius": 30,
+  "target": [
+   -1553,
+   15.82,
+   -4486
+  ],
+  "targetRadius": 4.7,
+  "occlusionRadius": 16.8,
+  "targetLabel": "新东大桥",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-iron-bridge",
+  "name": "南渡江铁桥",
+  "description": "江上的老铁桥，只剩几段桁架。",
+  "view": [
+   1565.6,
+   5.28,
+   5191.9
+  ],
+  "viewRadius": 54,
+  "target": [
+   1492,
+   7.2,
+   5272
+  ],
+  "targetRadius": 3.3,
+  "occlusionRadius": 14,
+  "targetLabel": "老铁桥",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-meishe",
+  "name": "美舍河湿地公园",
+  "description": "凤翔的梯田湿地，水是一级一级流下来的。",
+  "view": [
+   -4435.1,
+   11.11,
+   4989.6
+  ],
+  "viewRadius": 65,
+  "target": [
+   -4200,
+   11.36,
+   5033
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "梯田湿地",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-east-station",
+  "name": "海口东站",
+  "description": "环岛高铁的大站。",
+  "view": [
+   -5439,
+   17.68,
+   4863.6
+  ],
+  "viewRadius": 34,
+  "target": [
+   -5507,
+   35.4,
+   4871
+  ],
+  "targetRadius": 6.0,
+  "occlusionRadius": 21.6,
+  "targetLabel": "站房",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-west-bus",
+  "name": "海口汽车西站",
+  "description": "去岛西各县的班车从这里开。",
+  "view": [
+   -11369.3,
+   19.03,
+   1773.3
+  ],
+  "viewRadius": 30,
+  "target": [
+   -11395,
+   30.18,
+   1739
+  ],
+  "targetRadius": 4.0,
+  "occlusionRadius": 14.4,
+  "targetLabel": "站房",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-sunshine",
+  "name": "西秀海滩公园",
+  "description": "西海岸第一片沙滩，帆板多。",
+  "view": [
+   -13763,
+   9.51,
+   477
+  ],
+  "viewRadius": 65,
+  "target": [
+   -13800,
+   12.1,
+   350
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "沙滩",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-holiday-beach",
+  "name": "假日海滩",
+  "description": "海口人周末下海的地方。",
+  "view": [
+   -16421,
+   9.54,
+   -847
+  ],
+  "viewRadius": 65,
+  "target": [
+   -16500,
+   12.8,
+   -1000
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "沙滩",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-crater",
+  "name": "火山口公园",
+  "description": "马鞍岭的火山口，能走到坑底。",
+  "view": [
+   -18580.8,
+   152.33,
+   11003.9
+  ],
+  "viewRadius": 65,
+  "target": [
+   -18606,
+   212.81,
+   11367
+  ],
+  "targetRadius": 4.7,
+  "occlusionRadius": 16.8,
+  "targetLabel": "火山口",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-rongtang",
+  "name": "荣堂村",
+  "description": "石头房子的老村，火山石砌的墙。",
+  "view": [
+   -19355.2,
+   95.64,
+   9614.4
+  ],
+  "viewRadius": 30,
+  "target": [
+   -19368,
+   100.41,
+   9582
+  ],
+  "targetRadius": 3,
+  "occlusionRadius": 14,
+  "targetLabel": "火山石老屋",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-movie-town",
+  "name": "电影公社",
+  "description": "老街布景搭的小镇，南洋街和1942街。",
+  "view": [
+   -4948.1,
+   36.08,
+   12449.9
+  ],
+  "viewRadius": 65,
+  "target": [
+   -4943,
+   47.48,
+   12183
+  ],
+  "targetRadius": 3.3,
+  "occlusionRadius": 14,
+  "targetLabel": "南洋街",
+  "cameraMinY": -2
+ },
+ {
+  "id": "hk-airport",
+  "name": "美兰机场",
+  "description": "到海口的第一眼，或者最后一眼。",
+  "view": [
+   7067,
+   19.69,
+   9592
+  ],
+  "viewRadius": 60,
+  "target": [
+   7037,
+   37.77,
+   9477
+  ],
+  "targetRadius": 6.0,
+  "occlusionRadius": 21.6,
+  "targetLabel": "航站楼",
+  "cameraMinY": -2
+ }
+]

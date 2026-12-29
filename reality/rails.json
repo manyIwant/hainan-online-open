@@ -1,0 +1,41 @@
+[
+  {
+    "id": "rail-haidian",
+    "x": -5933.8,
+    "z": -3388.1,
+    "eyeY": 14.08,
+    "height": 0,
+    "bearing": 201.59531,
+    "pitch": -26.65807,
+    "fov": 43,
+    "hour": 15,
+    "weather": "clear",
+    "reference": null
+  },
+  {
+    "id": "rail-fucheng",
+    "x": -3098.94,
+    "z": 3116.52,
+    "eyeY": 14.52,
+    "height": 0,
+    "bearing": 340.277722,
+    "pitch": -14.831635,
+    "fov": 43,
+    "hour": 15,
+    "weather": "clear",
+    "reference": null
+  },
+  {
+    "id": "rail-century",
+    "x": -7065.54,
+    "z": -2614.44,
+    "eyeY": 6.83,
+    "height": 0,
+    "bearing": 243.476407,
+    "pitch": -17.763524,
+    "fov": 43,
+    "hour": 15,
+    "weather": "clear",
+    "reference": null
+  }
+]

@@ -1,0 +1,5 @@
+[
+ {"id":"fucheng","road":"高登东街","osm":"w218015446","x":-3661.15,"z":3219,"bearing":76.09,"pitch":0,"height":1.65,"fov":58,"hour":15,"weather":"clear","reference":null},
+ {"id":"haidian","road":"海达路","osm":"w1408858740","x":-5432,"z":-3601.7,"bearing":163.86,"pitch":0,"height":1.65,"fov":58,"hour":15,"weather":"clear","reference":null},
+ {"id":"century","road":"渡海路","osm":"w1235492676","x":-7369.4,"z":-2135.6,"bearing":270.33,"pitch":0,"height":1.65,"fov":58,"hour":15,"weather":"clear","reference":null}
+]
